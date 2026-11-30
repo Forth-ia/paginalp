@@ -33,6 +33,51 @@
  },
  "resources": [
 {
+  "id": "5-agentes-meta-ads",
+  "slug": "5-agentes-meta-ads",
+  "title": "El prompt de los 5 agentes que vigilan tu pauta",
+  "category": "agentes",
+  "secondary": [
+    "negocio",
+    "claude"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Cinco agentes de IA revisan tu pauta de Meta Ads cada mañana: Gasto, CPM, CTR, Compras y Decisor. Tres vigilan, uno calcula y otro decide. Nada se ejecuta sin tu aprobación.",
+  "what_you_get": [
+    "El prompt maestro con los 5 agentes: Gasto, CPM, CTR, Compras y Decisor",
+    "Las 3 reglas: solo lectura, tú apruebas todo cambio de dinero y tope de gasto diario",
+    "Cuándo escalar, pausar, rotar o vigilar cada anuncio",
+    "Un reporte diario corto, como un chat de grupo, que termina en \"¿Apruebas?\""
+  ],
+  "ideal_for": [
+    "Dueños de negocio que pautan en Meta Ads",
+    "Media buyers y equipos pequeños que revisan campañas cada día"
+  ],
+  "includes": [
+    "Prompt maestro",
+    "Prompt de revisión diaria para programar",
+    "5 prompts de agentes por separado",
+    "Cómo responderle al Decisor"
+  ],
+  "tools": [
+    "Claude",
+    "Meta Ads",
+    "Conector de Meta Ads o export en CSV"
+  ],
+  "words": 1605,
+  "read_min": 8,
+  "related_tutorials": [],
+  "related_resources": [
+    "jev-analizar-anuncios-competencia",
+    "3-automatizaciones-recuperar-tiempo"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "3-sistemas-ia-contenido",
   "slug": "3-sistemas-ia-contenido",
   "title": "Los 3 sistemas de IA que tienes que construir",

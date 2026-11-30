@@ -1159,3 +1159,33 @@ test('Los 3 sistemas de IA requires all contact fields and confirmed storage bef
     assert.equal(failure.body.redirect, undefined);
   } finally { global.fetch = original; }
 });
+
+test('Los 5 agentes de Meta Ads requires all contact fields and confirmed storage before unlocking', async () => {
+  const original = global.fetch;
+  const sent = [];
+  let confirmed = true;
+  global.fetch = async (_, options) => {
+    sent.push(JSON.parse(options.body));
+    return { ok: true, json: async () => ({ ok: confirmed }) };
+  };
+  try {
+    const body = { ...valid, resource: '5-agentes-meta-ads', fuente: 'spoofed' };
+    for (const field of ['nombre', 'email', 'telefono']) {
+      const res = response();
+      await handler({ method: 'POST', body: { ...body, [field]: '' } }, res);
+      assert.equal(res.statusCode, 400);
+    }
+    assert.equal(sent.length, 0);
+    const success = response();
+    await handler({ method: 'POST', body }, success);
+    assert.equal(success.statusCode, 200);
+    assert.equal(sent[0].fuente, 'ManyChat · El prompt de los 5 agentes que vigilan tu pauta');
+    assert.equal(success.body.redirect, '/recursos/5-agentes-meta-ads/');
+    confirmed = false;
+    const failure = response();
+    await handler({ method: 'POST', body }, failure);
+    assert.equal(failure.statusCode, 502);
+    assert.equal(failure.body.ok, false);
+    assert.equal(failure.body.redirect, undefined);
+  } finally { global.fetch = original; }
+});

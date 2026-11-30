@@ -605,3 +605,20 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/3-sistemas-ia-contenido/
 
 La distinción depende de la URL enviada.
+
+
+## El prompt de los 5 agentes que vigilan tu pauta
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/5-agentes-meta-ads/
+
+Exige nombre, correo y celular en cada visita. Muestra la guía de fondo sin permitir
+interactuar con ella ni cerrar el formulario. Solo redirige después de confirmar el
+guardado, con fuente `ManyChat · El prompt de los 5 agentes que vigilan tu pauta`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/5-agentes-meta-ads/
+
+La distinción depende de la URL enviada.
