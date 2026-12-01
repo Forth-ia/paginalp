@@ -622,3 +622,20 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/5-agentes-meta-ads/
 
 La distinción depende de la URL enviada.
+
+
+## Obsidian + Nexus + Claude: Construye un Second Brain que realmente recuerda tu trabajo
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/second-brain-obsidian-claude/
+
+Exige nombre, correo y celular en cada visita. Muestra la guía de fondo sin permitir
+interactuar con ella ni cerrar el formulario. Solo redirige después de confirmar el
+guardado, con fuente `ManyChat · Obsidian + Nexus + Claude: Construye un Second Brain que realmente recuerda tu trabajo`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/second-brain-obsidian-claude/
+
+La distinción depende de la URL enviada.
