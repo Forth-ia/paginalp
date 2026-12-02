@@ -33,6 +33,51 @@
  },
  "resources": [
 {
+  "id": "seguimiento-leads-ia",
+  "slug": "seguimiento-leads-ia",
+  "title": "Cómo automatizar el seguimiento de tus leads con IA (sistema de 14 días)",
+  "category": "agentes",
+  "secondary": [
+    "negocio",
+    "claude"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Un sistema con Claude y Fathom para responder a tus leads en minutos, darles seguimiento durante 14 días con mensajes y videos, y convertir cada llamada en un mensaje personalizado.",
+  "what_you_get": [
+    "Cómo conectar Fathom con Claude para que lea tus llamadas",
+    "El brief de tu negocio para que Claude escriba como tu equipo",
+    "La secuencia de seguimiento de 14 días con mensajes, videos y plantillas",
+    "Una tarea programada que te deja borradores de seguimiento después de cada llamada"
+  ],
+  "ideal_for": [
+    "Dueños de negocio y equipos comerciales que reciben leads por WhatsApp o Instagram",
+    "Quienes hacen llamadas de venta y las graban con Fathom"
+  ],
+  "includes": [
+    "12 prompts para copiar",
+    "Plantillas de mensajes para los 14 días",
+    "Etapas para calificar leads",
+    "Métricas y feedback semanal"
+  ],
+  "tools": [
+    "Claude",
+    "Fathom",
+    "WhatsApp o Instagram"
+  ],
+  "words": 2350,
+  "read_min": 11,
+  "related_tutorials": [],
+  "related_resources": [
+    "5-agentes-meta-ads",
+    "3-automatizaciones-recuperar-tiempo"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "5-agentes-meta-ads",
   "slug": "5-agentes-meta-ads",
   "title": "El prompt de los 5 agentes que vigilan tu pauta",

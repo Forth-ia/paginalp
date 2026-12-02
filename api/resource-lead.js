@@ -2,6 +2,7 @@
 // Apps Script de agenda (apps-script-agenda.gs). URL y clave solo en Vercel.
 const { parseUtm } = require('./_lib/lead.js');
 const RESOURCES = new Map([
+  ['seguimiento-leads-ia', 'Cómo automatizar el seguimiento de tus leads con IA (sistema de 14 días)'],
   ['second-brain-obsidian-claude', 'Obsidian + Nexus + Claude: Construye un Second Brain que realmente recuerda tu trabajo'],
   ['5-agentes-meta-ads', 'El prompt de los 5 agentes que vigilan tu pauta'],
   ['3-sistemas-ia-contenido', 'Los 3 sistemas de IA que tienes que construir'],

@@ -639,3 +639,20 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/second-brain-obsidian-claude/
 
 La distinción depende de la URL enviada.
+
+
+## Cómo automatizar el seguimiento de tus leads con IA (sistema de 14 días)
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/seguimiento-leads-ia/
+
+Exige nombre, correo y celular en cada visita. Muestra la guía de fondo sin permitir
+interactuar con ella ni cerrar el formulario. Solo redirige después de confirmar el
+guardado, con fuente `ManyChat · Cómo automatizar el seguimiento de tus leads con IA (sistema de 14 días)`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/seguimiento-leads-ia/
+
+La distinción depende de la URL enviada.
