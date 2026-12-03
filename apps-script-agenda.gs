@@ -89,7 +89,8 @@ var COLUMNAS_MAESTRO = [
   ['utm_source', 'utm_source'], ['utm_medium', 'utm_medium'], ['utm_campaign', 'utm_campaign'],
   ['utm_content', 'utm_content'], ['utm_term', 'utm_term'], ['ID anuncio', 'utm_id'],
   ['fbp', 'fbp'], ['fbc', 'fbc'], ['recordatorio_24h', 'recordatorio_24h'], ['recordatorio_1h', 'recordatorio_1h'],
-  ['Pop-up', 'popup_formulario'], ['Prioridad pop-up', 'prioridad_popup'], ['Agendó desde', 'agendo_desde']
+  ['Pop-up', 'popup_formulario'], ['Prioridad pop-up', 'prioridad_popup'], ['Agendó desde', 'agendo_desde'],
+  ['¿Quién eres?', 'perfil']
 ].concat(COLUMNAS_POPUP);
 
 // Pestañas donde trabaja el agente (ver encabezado).
@@ -99,7 +100,8 @@ var COLUMNAS_ORGANICOS = [
   ['WhatsApp', 'telefono'], ['Fuente', 'fuente'], ['Recursos descargados', 'recursos'], ['Estado', 'estado'],
   ['Contenidos que lo trajeron', 'contenidos'],
   ['utm_source', 'utm_source'], ['utm_medium', 'utm_medium'], ['utm_campaign', 'utm_campaign'],
-  ['utm_content', 'utm_content'], ['utm_term', 'utm_term'], ['ID anuncio', 'utm_id'], ['Prioridad', 'prioridad_popup']
+  ['utm_content', 'utm_content'], ['utm_term', 'utm_term'], ['ID anuncio', 'utm_id'], ['Prioridad', 'prioridad_popup'],
+  ['¿Quién eres?', 'perfil']
 ].concat(COLUMNAS_POPUP);
 var HOJA_AGENDADOS = 'Página - Agendados';
 var HOJA_NO_AGENDADOS = 'Página - No agendados';
@@ -174,7 +176,8 @@ function organico_(d) {
     var actual = leerFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email);
     // Un contacto nuevo del pop-up nunca deshace uno que ya respondió las preguntas.
     if (popup.popup_formulario === 'Incompleto' && actual && actual.popup_formulario === 'Completo') popup = {};
-    var campos = { nombre: d.nombre, telefono: d.telefono, pais: d.pais, recursos_agregar: d.recurso, contenidos_agregar: contenido };
+    // perfil = respuesta a "¿Quién eres?" de los accesos de ManyChat que la piden.
+    var campos = { nombre: d.nombre, telefono: d.telefono, pais: d.pais, perfil: d.perfil || undefined, recursos_agregar: d.recurso, contenidos_agregar: contenido };
     Object.assign(campos, popup);
     // En MAESTRO los UTM son los del primer contacto: no se pisan los de un anuncio.
     if (!actual) { campos.fuente = d.fuente; campos.estado = 'Orgánico'; Object.assign(campos, utm); }
@@ -182,7 +185,7 @@ function organico_(d) {
     // Si ya está en el flujo de la página, no se le abre un segundo flujo.
     if (actual && actual.estado && actual.estado !== 'Orgánico') return;
     var previo = leerFila_(HOJA_ORGANICOS, COLUMNAS_ORGANICOS, d.email);
-    var organico = { nombre: d.nombre, telefono: d.telefono, fuente: d.fuente, recursos_agregar: d.recurso, contenidos_agregar: contenido };
+    var organico = { nombre: d.nombre, telefono: d.telefono, fuente: d.fuente, perfil: d.perfil || undefined, recursos_agregar: d.recurso, contenidos_agregar: contenido };
     Object.assign(organico, popup);
     // Solo un lead que entra por primera vez queda como incompleto; responder (o ManyChat) lo deja en "Orgánico".
     organico.estado = popup.popup_formulario === 'Incompleto' ? (previo ? undefined : 'Pop-up incompleto') : 'Orgánico';

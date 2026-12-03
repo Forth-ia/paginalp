@@ -1249,3 +1249,48 @@ test('Seguimiento de leads con IA requires all contact fields and confirmed stor
     assert.equal(failure.body.redirect, undefined);
   } finally { global.fetch = original; }
 });
+
+test('Claude Meetings requires contact fields, a valid "¿Quién eres?" answer and confirmed storage', async () => {
+  const original = global.fetch;
+  const sent = [];
+  let confirmed = true;
+  global.fetch = async (_, options) => {
+    sent.push(JSON.parse(options.body));
+    return { ok: true, json: async () => ({ ok: confirmed }) };
+  };
+  try {
+    const body = { ...valid, resource: 'claude-meetings-google-meet', perfil: 'empresa', fuente: 'spoofed' };
+    for (const field of ['nombre', 'email', 'telefono', 'perfil']) {
+      const res = response();
+      await handler({ method: 'POST', body: { ...body, [field]: '' } }, res);
+      assert.equal(res.statusCode, 400);
+    }
+    const invalid = response();
+    await handler({ method: 'POST', body: { ...body, perfil: '=HACK()' } }, invalid);
+    assert.equal(invalid.statusCode, 400);
+    assert.equal(sent.length, 0);
+    const success = response();
+    await handler({ method: 'POST', body }, success);
+    assert.equal(success.statusCode, 200);
+    assert.equal(sent[0].fuente, 'ManyChat · Cómo meter a Claude en tus reuniones de Google Meet');
+    assert.equal(sent[0].perfil, 'Trabajo en una empresa y quiero implementar IA en sus procesos');
+    assert.equal(success.body.redirect, '/recursos/claude-meetings-google-meet/');
+    confirmed = false;
+    const failure = response();
+    await handler({ method: 'POST', body }, failure);
+    assert.equal(failure.statusCode, 502);
+    assert.equal(failure.body.redirect, undefined);
+  } finally { global.fetch = original; }
+});
+
+test('Other guides still unlock without "¿Quién eres?"', async () => {
+  const original = global.fetch;
+  const sent = [];
+  global.fetch = async (_, options) => { sent.push(JSON.parse(options.body)); return { ok: true, json: async () => ({ ok: true }) }; };
+  try {
+    const res = response();
+    await handler({ method: 'POST', body: { ...valid, resource: 'seguimiento-leads-ia' } }, res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(sent[0].perfil, undefined);
+  } finally { global.fetch = original; }
+});

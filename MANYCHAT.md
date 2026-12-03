@@ -656,3 +656,23 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/seguimiento-leads-ia/
 
 La distinción depende de la URL enviada.
+
+
+## Cómo meter a Claude en tus reuniones de Google Meet
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/claude-meetings-google-meet/
+
+Exige nombre, correo, celular y la pregunta "¿Quién eres?" (Dueño de negocio, Quiero
+emprender, Trabajo en una empresa y quiero implementar IA en sus procesos, Estoy
+aprendiendo IA u Otro). La respuesta queda en la columna "¿Quién eres?" de MAESTRO y de
+"ManyChat - Orgánicos". Muestra la guía de fondo sin permitir interactuar con ella ni
+cerrar el formulario. Solo redirige después de confirmar el guardado, con fuente
+`ManyChat · Cómo meter a Claude en tus reuniones de Google Meet`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/claude-meetings-google-meet/
+
+La distinción depende de la URL enviada.

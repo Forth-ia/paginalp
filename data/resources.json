@@ -33,6 +33,50 @@
  },
  "resources": [
 {
+  "id": "claude-meetings-google-meet",
+  "slug": "claude-meetings-google-meet",
+  "title": "Cómo meter a Claude en tus reuniones de Google Meet",
+  "category": "claude",
+  "secondary": [
+    "negocio"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Activa Claude Meetings y mete a Claude a tus llamadas de Google Meet para que arme documentos, anote tareas y traiga datos de tus apps mientras ustedes hablan.",
+  "what_you_get": [
+    "Qué necesitas antes de empezar (plan, calendario y permisos)",
+    "Cómo activar Claude Meetings en tu organización",
+    "Cómo meter a Claude a una reunión desde tu calendario",
+    "Qué pedirle durante la llamada, con ejemplos para copiar"
+  ],
+  "ideal_for": [
+    "Equipos que trabajan en Google Meet y usan Claude Team o Enterprise",
+    "Quienes quieren salir de cada reunión con notas, tareas y documentos listos"
+  ],
+  "includes": [
+    "5 pedidos para copiar",
+    "Pasos para activarlo como owner",
+    "Qué queda después de la reunión",
+    "Enlace al artículo oficial"
+  ],
+  "tools": [
+    "Claude",
+    "Google Meet",
+    "Google Calendar"
+  ],
+  "words": 480,
+  "read_min": 3,
+  "related_tutorials": [],
+  "related_resources": [
+    "seguimiento-leads-ia",
+    "second-brain-obsidian-claude"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "seguimiento-leads-ia",
   "slug": "seguimiento-leads-ia",
   "title": "Cómo automatizar el seguimiento de tus leads con IA (sistema de 14 días)",

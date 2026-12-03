@@ -2,6 +2,7 @@
 // Apps Script de agenda (apps-script-agenda.gs). URL y clave solo en Vercel.
 const { parseUtm } = require('./_lib/lead.js');
 const RESOURCES = new Map([
+  ['claude-meetings-google-meet', 'Cómo meter a Claude en tus reuniones de Google Meet'],
   ['seguimiento-leads-ia', 'Cómo automatizar el seguimiento de tus leads con IA (sistema de 14 días)'],
   ['second-brain-obsidian-claude', 'Obsidian + Nexus + Claude: Construye un Second Brain que realmente recuerda tu trabajo'],
   ['5-agentes-meta-ads', 'El prompt de los 5 agentes que vigilan tu pauta'],
@@ -47,6 +48,13 @@ const RESOURCES = new Map([
   ['instagram-agent-skill-claude', 'Instagram Agent Skill en Claude']
   ,['la-maquina-de-uno', 'La máquina de UNO']
 ]);
+// Pregunta "¿Quién eres?" de los formularios que la piden (mismas opciones que el <select> del acceso).
+const PERFILES = {
+  dueno: 'Dueño de negocio', emprender: 'Quiero emprender',
+  empresa: 'Trabajo en una empresa y quiero implementar IA en sus procesos',
+  aprendiendo: 'Estoy aprendiendo IA', otro: 'Otro'
+};
+const PIDEN_PERFIL = new Set(['claude-meetings-google-meet']);
 
 function collectorError(code) {
   const error = new Error(code);
@@ -134,9 +142,12 @@ module.exports = async function (req, res) {
       !/^[+\d\s().-]+$/.test(data.telefono) || telefono.length < 7 || telefono.length > 15) {
     return res.status(400).json({ ok: false });
   }
+  const perfil = data.perfil === undefined || data.perfil === '' ? undefined : data.perfil;
+  if (perfil !== undefined && !Object.prototype.hasOwnProperty.call(PERFILES, perfil)) return res.status(400).json({ ok: false });
+  if (PIDEN_PERFIL.has(resource) && perfil === undefined) return res.status(400).json({ ok: false });
   try {
     // utm_content del link de ManyChat = qué reel o publicación trajo al lead.
-    await saveLead({ nombre, email, telefono, fuente: 'ManyChat · ' + RESOURCES.get(resource), recurso: RESOURCES.get(resource), utm: parseUtm(data.utm) });
+    await saveLead({ nombre, email, telefono, fuente: 'ManyChat · ' + RESOURCES.get(resource), recurso: RESOURCES.get(resource), perfil: perfil && PERFILES[perfil], utm: parseUtm(data.utm) });
     return res.status(200).json({ ok: true, redirect: '/recursos/' + resource + '/' });
   } catch (error) {
     const code = error.name === 'TimeoutError' || error.name === 'AbortError' || error.code === 23
