@@ -676,3 +676,23 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/claude-meetings-google-meet/
 
 La distinción depende de la URL enviada.
+
+
+## Guía de instalación: Instagram Agent Skill en Claude
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/instagram-agent-skill-claude/
+
+Exige nombre, correo, celular y la pregunta "¿Quién eres?" (Dueño de negocio, Quiero
+emprender, Trabajo en una empresa y quiero implementar IA en sus procesos, Estoy
+aprendiendo IA u Otro). La respuesta queda en la columna "¿Quién eres?" de MAESTRO y de
+"ManyChat - Orgánicos". Muestra la guía de fondo sin permitir interactuar con ella ni
+cerrar el formulario. Solo redirige después de confirmar el guardado, con fuente
+`ManyChat · Instagram Agent Skill en Claude`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/instagram-agent-skill-claude/
+
+La distinción depende de la URL enviada.
