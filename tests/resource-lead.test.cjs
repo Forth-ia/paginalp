@@ -1315,3 +1315,24 @@ test('Instagram Agent Skill requires contact fields, a valid "¿Quién eres?" an
     assert.equal(success.body.redirect, '/recursos/instagram-agent-skill-claude/');
   } finally { global.fetch = original; }
 });
+
+test('Jarvis requires contact fields, a valid "¿Quién eres?" answer and confirmed storage', async () => {
+  const original = global.fetch;
+  const sent = [];
+  global.fetch = async (_, options) => { sent.push(JSON.parse(options.body)); return { ok: true, json: async () => ({ ok: true }) }; };
+  try {
+    const body = { ...valid, resource: 'jarvis-claude-code', perfil: 'aprendiendo' };
+    for (const field of ['nombre', 'email', 'telefono', 'perfil']) {
+      const res = response();
+      await handler({ method: 'POST', body: { ...body, [field]: '' } }, res);
+      assert.equal(res.statusCode, 400);
+    }
+    assert.equal(sent.length, 0);
+    const success = response();
+    await handler({ method: 'POST', body }, success);
+    assert.equal(success.statusCode, 200);
+    assert.equal(sent[0].fuente, 'ManyChat · Cómo construir tu propio Jarvis con Claude Code y ElevenLabs');
+    assert.equal(sent[0].perfil, 'Estoy aprendiendo IA');
+    assert.equal(success.body.redirect, '/recursos/jarvis-claude-code/');
+  } finally { global.fetch = original; }
+});

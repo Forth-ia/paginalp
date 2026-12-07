@@ -47,6 +47,7 @@ const RESOURCES = new Map([
   ['fable-orquesta-codex-ejecuta', 'Fable orquesta, Codex ejecuta'],
   ['instagram-agent-skill-claude', 'Instagram Agent Skill en Claude']
   ,['la-maquina-de-uno', 'La máquina de UNO']
+  ,['jarvis-claude-code', 'Cómo construir tu propio Jarvis con Claude Code y ElevenLabs']
 ]);
 // Pregunta "¿Quién eres?" de los formularios que la piden (mismas opciones que el <select> del acceso).
 const PERFILES = {
@@ -54,7 +55,7 @@ const PERFILES = {
   empresa: 'Trabajo en una empresa y quiero implementar IA en sus procesos',
   aprendiendo: 'Estoy aprendiendo IA', otro: 'Otro'
 };
-const PIDEN_PERFIL = new Set(['claude-meetings-google-meet', 'instagram-agent-skill-claude']);
+const PIDEN_PERFIL = new Set(['claude-meetings-google-meet', 'instagram-agent-skill-claude', 'jarvis-claude-code']);
 
 function collectorError(code) {
   const error = new Error(code);
