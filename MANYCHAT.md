@@ -716,3 +716,23 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/jarvis-claude-code/
 
 La distinción depende de la URL enviada.
+
+
+## 3 skills de diseño para mejorar tus páginas web
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/3-skills-diseno-web/
+
+Exige nombre, correo, celular y la pregunta "¿Quién eres?" (Dueño de negocio, Quiero
+emprender, Trabajo en una empresa y quiero implementar IA en sus procesos, Estoy
+aprendiendo IA u Otro). La respuesta queda en la columna "¿Quién eres?" de MAESTRO y de
+"ManyChat - Orgánicos". Muestra la guía de fondo sin permitir interactuar con ella ni
+cerrar el formulario. Solo redirige después de confirmar el guardado, con fuente
+`ManyChat · 3 skills de diseño para mejorar tus páginas web`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/3-skills-diseno-web/
+
+La distinción depende de la URL enviada.

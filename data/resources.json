@@ -33,6 +33,48 @@
  },
  "resources": [
 {
+  "id": "3-skills-diseno-web",
+  "slug": "3-skills-diseno-web",
+  "title": "3 skills de diseño para mejorar tus páginas web",
+  "category": "creativo",
+  "secondary": [
+    "claude"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Instala 3 skills gratis escritos por diseñadores (apple-design, emil-design-eng y design-taste-frontend) para que Claude construya páginas con criterio: pocos colores, jerarquía clara y movimiento fino.",
+  "what_you_get": [
+    "Por qué las páginas hechas con IA se ven genéricas",
+    "Qué aporta cada skill: movimiento, pulido fino y diseño general",
+    "Los comandos para instalar los 3 skills",
+    "El prompt para construir tu landing con los 3 a la vez"
+  ],
+  "ideal_for": [
+    "Quienes construyen su página o landing con Claude Code",
+    "Quienes quieren que su web se vea premium y no de plantilla"
+  ],
+  "includes": [
+    "3 comandos para copiar",
+    "1 prompt para tu landing",
+    "Enlaces a los repos de GitHub"
+  ],
+  "tools": [
+    "Claude Code",
+    "GitHub"
+  ],
+  "words": 420,
+  "read_min": 3,
+  "related_tutorials": [],
+  "related_resources": [
+    "lm-40",
+    "lm-17"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "claude-meetings-google-meet",
   "slug": "claude-meetings-google-meet",
   "title": "Cómo meter a Claude en tus reuniones de Google Meet",
