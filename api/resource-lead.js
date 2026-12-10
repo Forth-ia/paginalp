@@ -57,7 +57,7 @@ const PERFILES = {
   empresa: 'Trabajo en una empresa y quiero implementar IA en sus procesos',
   aprendiendo: 'Estoy aprendiendo IA', otro: 'Otro'
 };
-const PIDEN_PERFIL = new Set(['empresa-agentes-ia-relay', '3-skills-diseno-web', 'claude-meetings-google-meet', 'instagram-agent-skill-claude', 'jarvis-claude-code']);
+const PIDEN_PERFIL = new Set(['second-brain-obsidian-claude', 'empresa-agentes-ia-relay', '3-skills-diseno-web', 'claude-meetings-google-meet', 'instagram-agent-skill-claude', 'jarvis-claude-code']);
 
 function collectorError(code) {
   const error = new Error(code);

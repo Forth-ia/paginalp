@@ -630,9 +630,11 @@ Enlace para ManyChat:
 
 https://www.lucianomusella.com/acceso/second-brain-obsidian-claude/
 
-Exige nombre, correo y celular en cada visita. Muestra la guía de fondo sin permitir
-interactuar con ella ni cerrar el formulario. Solo redirige después de confirmar el
-guardado, con fuente `ManyChat · Obsidian + Nexus + Claude: Construye un Second Brain que realmente recuerda tu trabajo`.
+Exige nombre, correo, celular y la pregunta "¿Quién eres?" (Dueño de negocio, Quiero
+emprender, Trabajo en una empresa y quiero implementar IA en sus procesos, Estoy
+aprendiendo IA u Otro). La respuesta queda en la columna "¿Quién eres?" de MAESTRO y de
+"ManyChat - Orgánicos". Muestra la guía de fondo sin permitir interactuar con ella ni
+cerrar el formulario. Solo redirige después de confirmar el guardado, con fuente `ManyChat · Obsidian + Nexus + Claude: Construye un Second Brain que realmente recuerda tu trabajo`.
 
 Acceso público del catálogo, sin formulario ni popup opcional:
 

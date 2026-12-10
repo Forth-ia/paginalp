@@ -1199,8 +1199,8 @@ test('Second Brain Obsidian requires all contact fields and confirmed storage be
     return { ok: true, json: async () => ({ ok: confirmed }) };
   };
   try {
-    const body = { ...valid, resource: 'second-brain-obsidian-claude', fuente: 'spoofed' };
-    for (const field of ['nombre', 'email', 'telefono']) {
+    const body = { ...valid, resource: 'second-brain-obsidian-claude', fuente: 'spoofed', perfil: 'dueno' };
+    for (const field of ['nombre', 'email', 'telefono', 'perfil']) {
       const res = response();
       await handler({ method: 'POST', body: { ...body, [field]: '' } }, res);
       assert.equal(res.statusCode, 400);
@@ -1210,6 +1210,7 @@ test('Second Brain Obsidian requires all contact fields and confirmed storage be
     await handler({ method: 'POST', body }, success);
     assert.equal(success.statusCode, 200);
     assert.equal(sent[0].fuente, 'ManyChat · Obsidian + Nexus + Claude: Construye un Second Brain que realmente recuerda tu trabajo');
+    assert.equal(sent[0].perfil, 'Dueño de negocio');
     assert.equal(success.body.redirect, '/recursos/second-brain-obsidian-claude/');
     confirmed = false;
     const failure = response();
