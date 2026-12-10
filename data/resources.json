@@ -33,6 +33,54 @@
  },
  "resources": [
 {
+  "id": "empresa-agentes-ia-relay",
+  "slug": "empresa-agentes-ia-relay",
+  "title": "Cómo montar tu propia empresa operada por agentes de IA",
+  "category": "agentes",
+  "secondary": [
+    "negocio"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Manual paso a paso de Relay: cómo armar un equipo de 40 agentes de IA en 6 áreas, coordinados por un orquestador, con su mapa 3D y conectados a tus herramientas reales.",
+  "what_you_get": [
+    "Cómo dividir tu empresa en áreas, coordinadores y un orquestador",
+    "La ficha de 6 campos que necesita cada agente",
+    "Un flujo real de punta a punta, agente por agente",
+    "El stack del mapa 3D y cómo publicarlo",
+    "Cómo conectar los agentes a tus herramientas y mantener el control"
+  ],
+  "ideal_for": [
+    "Dueños de negocio que quieren operar áreas completas con agentes de IA",
+    "Equipos que ya usan automatizaciones y quieren pasar a agentes"
+  ],
+  "includes": [
+    "9 pasos",
+    "1 flujo de 7 agentes de ejemplo",
+    "Herramientas por área",
+    "Reglas de control y seguridad"
+  ],
+  "tools": [
+    "Claude",
+    "n8n",
+    "Make",
+    "Three.js",
+    "Vercel",
+    "Supabase"
+  ],
+  "words": 1050,
+  "read_min": 6,
+  "related_tutorials": [],
+  "related_resources": [
+    "seguimiento-leads-ia",
+    "oficina-virtual-claude-code"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "3-skills-diseno-web",
   "slug": "3-skills-diseno-web",
   "title": "3 skills de diseño para mejorar tus páginas web",

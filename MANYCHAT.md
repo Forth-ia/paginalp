@@ -736,3 +736,23 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/3-skills-diseno-web/
 
 La distinción depende de la URL enviada.
+
+
+## Cómo montar tu propia empresa operada por agentes de IA
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/empresa-agentes-ia-relay/
+
+Exige nombre, correo, celular y la pregunta "¿Quién eres?" (Dueño de negocio, Quiero
+emprender, Trabajo en una empresa y quiero implementar IA en sus procesos, Estoy
+aprendiendo IA u Otro). La respuesta queda en la columna "¿Quién eres?" de MAESTRO y de
+"ManyChat - Orgánicos". Muestra la guía de fondo sin permitir interactuar con ella ni
+cerrar el formulario. Solo redirige después de confirmar el guardado, con fuente
+`ManyChat · Cómo montar tu propia empresa operada por agentes de IA`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/empresa-agentes-ia-relay/
+
+La distinción depende de la URL enviada.
