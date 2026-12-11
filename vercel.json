@@ -31,49 +31,6 @@
       "source": "/aprende-iclosed/index.html",
       "destination": "/aprende",
       "permanent": false
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.getforth.ai"
-        }
-      ],
-      "destination": "https://getforth.ai/:path*",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "getforth.ai"
-        }
-      ],
-      "destination": "/empresas/index.html"
-    },
-    {
-      "source": "/agenda",
-      "has": [
-        {
-          "type": "host",
-          "value": "getforth.ai"
-        }
-      ],
-      "destination": "/empresas/agenda/index.html"
-    },
-    {
-      "source": "/agenda/",
-      "has": [
-        {
-          "type": "host",
-          "value": "getforth.ai"
-        }
-      ],
-      "destination": "/empresas/agenda/index.html"
     }
   ]
 }
