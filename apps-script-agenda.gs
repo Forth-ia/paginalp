@@ -157,12 +157,17 @@ function doPost(e) {
 }
 
 // ?accion=instalar&clave=<AGENDA_SECRET>: corre instalar() sin abrir el editor.
+// ?accion=pestanas_empresas&clave=<AGENDA_SECRET>: crea vacías las pestañas de empresas.
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.accion === 'instalar') {
     if (!claveValida_(p.clave)) return respuesta_({ ok: false, error: 'no_autorizado' });
     try { return respuesta_({ ok: true, resultado: instalar() }); }
     catch (err) { return respuesta_({ ok: false, error: String(err && err.message || err) }); }
+  }
+  if (p.accion === 'pestanas_empresas') {
+    if (!claveValida_(p.clave)) return respuesta_({ ok: false, error: 'no_autorizado' });
+    return respuesta_({ ok: true, pestanas: crearPestanasEmpresas() });
   }
   return ContentService.createTextOutput('Agenda Acelera activa ✅');
 }
@@ -678,6 +683,19 @@ function activarRecordatorios() {
 
 // Instalación en un clic: autoriza el script, revisa calendarios, activa recordatorios
 // e importa los históricos. Ejecútala una vez desde el editor.
+// Crea (vacías, solo con encabezados) las pestañas de empresas, junto a las de la página.
+function crearPestanasEmpresas() {
+  var libro = SpreadsheetApp.getActiveSpreadsheet();
+  var ultima = HOJAS_PAGINA.map(function (h) { return libro.getSheetByName(h); }).filter(Boolean)
+    .reduce(function (m, h) { return Math.max(m, h.getIndex()); }, 0) || libro.getNumSheets();
+  return HOJAS_EMPRESAS.map(function (nombre, i) {
+    var existia = Boolean(libro.getSheetByName(nombre));
+    if (!existia) libro.insertSheet(nombre, Math.min(ultima + i, libro.getNumSheets()));
+    hoja_(nombre, COLUMNAS_PAGINA);
+    return nombre + (existia ? ' (ya existía)' : ' (creada)');
+  });
+}
+
 function instalar() {
   var calendarios = probarCalendarios();
   activarRecordatorios();
