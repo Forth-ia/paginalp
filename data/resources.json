@@ -33,6 +33,49 @@
  },
  "resources": [
 {
+  "id": "servicio-con-ia-3-piezas",
+  "slug": "servicio-con-ia-3-piezas",
+  "title": "Cómo convertir lo que ya haces en un servicio con IA",
+  "category": "negocio",
+  "secondary": [
+    "claude"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "El mapa de las 3 piezas para convertir lo que ya haces en un servicio con IA que entrega el trabajo terminado cada mes, con 3 prompts listos para copiar en Claude.",
+  "what_you_get": [
+    "Por qué el servicio con IA es el nuevo software",
+    "Cómo definir qué entregas terminado y cuánto cobrar",
+    "Qué pasos van a la IA y cuáles a tu equipo",
+    "Cómo dejar el proceso por escrito para que la IA lo ejecute",
+    "Tu servicio resumido en una línea"
+  ],
+  "ideal_for": [
+    "Freelancers y agencias que hoy cobran por horas",
+    "Dueños de negocios de servicios que quieren escalar con IA"
+  ],
+  "includes": [
+    "3 piezas",
+    "3 prompts para Claude listos para copiar",
+    "Ejemplo de cierre contable",
+    "Plantilla de tu servicio en una línea"
+  ],
+  "tools": [
+    "Claude"
+  ],
+  "words": 650,
+  "read_min": 4,
+  "related_tutorials": [],
+  "related_resources": [
+    "empresa-agentes-ia-relay",
+    "small-business-claude"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "empresa-agentes-ia-relay",
   "slug": "empresa-agentes-ia-relay",
   "title": "Cómo montar tu propia empresa operada por agentes de IA",
