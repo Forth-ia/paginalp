@@ -1,0 +1,89 @@
+// Agenda para empresas (getforth.ai): misma API que /aprende con linea "empresas".
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const empresas = require('../assets/js/empresas-qualify.js');
+const leadHandler = require('../api/aprende-lead.js');
+
+const AGENDA_URL = 'https://script.example/agenda';
+Object.assign(process.env, { META_PIXEL_ID: '123', META_CAPI_TOKEN: 'token', AGENDA_SCRIPT_URL: AGENDA_URL, AGENDA_SECRET: 's3cret' });
+
+const contact = {
+  nombre: 'Ana María Pérez', email: 'ana@ejemplo.co', telefono: '321 405 6645', pais: 'Colombia',
+  event_id: 'lead-abc12345', source_url: 'https://getforth.ai/empresas/agenda/?utm_source=fb',
+  fbp: 'fb.1.1700000000000.123456', utm: { utm_source: 'fb' }
+};
+const empresa = { cargo: 'dueno', tamano: '11_50', area: 'finanzas', inicio: 'ya' };
+const lead = { ...contact, ...empresa, reto: 'Conciliaciones bancarias', linea: 'empresas' };
+
+function response() {
+  return { headers: {}, statusCode: 200, setHeader(k, v) { this.headers[k] = v; }, status(c) { this.statusCode = c; return this; }, json(b) { this.body = b; return this; } };
+}
+async function run(body) {
+  const original = global.fetch, originalError = console.error;
+  const calls = [];
+  global.fetch = async (url, options) => {
+    calls.push({ url, body: JSON.parse(options.body) });
+    return { ok: true, json: async () => ({ ok: true }) };
+  };
+  console.error = () => {};
+  try {
+    const res = response();
+    await leadHandler({ method: 'POST', headers: { 'x-forwarded-for': '1.2.3.4', 'user-agent': 'UA' }, query: {}, body }, res);
+    res.meta = calls.filter(c => c.url.includes('graph.facebook.com')).map(c => c.body.data[0]);
+    res.agenda = calls.filter(c => c.url === AGENDA_URL).map(c => c.body);
+    return res;
+  } finally { global.fetch = original; console.error = originalError; }
+}
+
+test('only "just exploring" disqualifies; decision makers in 11+ companies are priority', () => {
+  assert.equal(empresas.qualify(empresa), true);
+  assert.equal(empresas.qualify({ ...empresa, cargo: 'otro', tamano: '1_10', area: 'no_claro', inicio: '2_3_meses' }), true);
+  assert.equal(empresas.qualify({ ...empresa, inicio: 'explorando' }), false);
+  assert.equal(empresas.priority(empresa), true);
+  assert.equal(empresas.priority({ ...empresa, tamano: '1_10' }), false);
+  assert.equal(empresas.priority({ ...empresa, cargo: 'lider' }), false);
+  assert.equal(empresas.priority({ ...empresa, inicio: '2_3_meses' }), false);
+});
+
+test('qualified company lead is saved with its line, labels and getforth.ai source', async () => {
+  const res = await run({ ...lead, step: 'calificacion' });
+  assert.deepEqual(res.body, { ok: true, qualified: true });
+  assert.equal(res.meta[0].event_name, 'Lead');
+  assert.equal(res.meta[0].custom_data.content_name, 'empresas');
+  assert.equal(res.meta[0].event_source_url, contact.source_url);
+  const saved = res.agenda[0];
+  assert.equal(saved.action, 'calificacion');
+  assert.equal(saved.linea, 'Empresas');
+  assert.equal(saved.fuente, 'Web · Empresas (getforth.ai)');
+  assert.equal(saved.cargo, 'Dueño, socio o CEO');
+  assert.equal(saved.tamano, '11 a 50');
+  assert.equal(saved.area, 'Finanzas, contabilidad o cartera');
+  assert.equal(saved.inicio, 'Lo antes posible');
+  assert.equal(saved.calificado, true);
+  assert.equal(saved.prioridad, true);
+  assert.equal(saved.aplica, undefined);
+});
+
+test('exploring company is LeadNoCalificado; program answers are rejected on this line', async () => {
+  const res = await run({ ...lead, inicio: 'explorando', step: 'calificacion' });
+  assert.deepEqual(res.body, { ok: true, qualified: false });
+  assert.equal(res.meta[0].event_name, 'LeadNoCalificado');
+  const bad = await run({ ...contact, aplica: 'dueno', inicio: 'ya', inversion: 'listo', reto: 'abc', linea: 'empresas', step: 'calificacion' });
+  assert.equal(bad.statusCode, 400);
+});
+
+test('contact step is tagged with the line', async () => {
+  const res = await run({ ...lead, step: 'contacto' });
+  assert.equal(res.meta[0].custom_data.content_name, 'empresas');
+  assert.equal(res.agenda[0].linea, 'Empresas');
+  assert.equal(res.agenda[0].fuente, 'Web · Empresas (getforth.ai)');
+});
+
+test('program leads keep their old shape (no line, no fuente)', async () => {
+  const res = await run({ ...contact, source_url: 'https://www.lucianomusella.com/aprende', aplica: 'dueno', inicio: 'ya', inversion: 'listo', reto: 'Responder correos', step: 'calificacion' });
+  assert.deepEqual(res.body, { ok: true, qualified: true });
+  assert.equal(res.meta[0].custom_data.content_name, 'aprende');
+  assert.equal(res.agenda[0].linea, undefined);
+  assert.equal(res.agenda[0].fuente, undefined);
+  assert.equal(res.agenda[0].aplica, 'Soy dueño y en mi propia empresa');
+});

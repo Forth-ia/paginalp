@@ -1,4 +1,9 @@
-const { QUESTIONS, COUNTRIES } = require('../../assets/js/aprende-qualify.js');
+const aprende = require('../../assets/js/aprende-qualify.js');
+const empresas = require('../../assets/js/empresas-qualify.js');
+const { COUNTRIES } = aprende;
+
+// Preguntas y regla de cada línea: el programa (/aprende, /agenda) o la agenda para empresas.
+const rulesFor = linea => (linea === 'empresas' ? empresas : aprende);
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'];
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -24,7 +29,7 @@ function parseContact(data) {
     telefono: typeof data.telefono === 'string' ? data.telefono.replace(/\D/g, '') : '',
     pais: '',
     event_id: clip(data.event_id, 80),
-    source_url: /^https:\/\/(www\.)?lucianomusella\.com\//.test(data.source_url) ? clip(data.source_url, 500) : '',
+    source_url: /^https:\/\/(www\.)?(lucianomusella\.com|getforth\.ai)\//.test(data.source_url) ? clip(data.source_url, 500) : '',
     fbp: /^fb\.\d\.\d+\.\d+$/.test(data.fbp) ? data.fbp : '',
     fbc: /^fb\.\d\.\d+\.[\w-]+$/.test(data.fbc) ? clip(data.fbc, 500) : '',
     utm: {}
@@ -60,18 +65,23 @@ function parseUtm(value) {
 }
 
 // Agrega las respuestas de calificación al lead. false si faltan o no son válidas.
+// lead.linea queda en "empresas" o vacío (programa).
 function addAnswers(lead, data) {
-  lead.aplica = data.aplica; lead.inicio = data.inicio; lead.inversion = data.inversion;
+  lead.linea = data.linea === 'empresas' ? 'empresas' : '';
+  const { QUESTIONS } = rulesFor(lead.linea);
+  Object.keys(QUESTIONS).forEach(key => { lead[key] = data[key]; });
   lead.reto = clip(data.reto, 1000);
-  return ['aplica', 'inicio', 'inversion'].every(key => Object.prototype.hasOwnProperty.call(QUESTIONS[key].options, lead[key])) &&
+  return Object.keys(QUESTIONS).every(key => Object.prototype.hasOwnProperty.call(QUESTIONS[key].options, lead[key])) &&
     lead.reto.length >= 3;
 }
 
-const answerLabels = lead => ({
-  aplica: QUESTIONS.aplica.options[lead.aplica],
-  inicio: QUESTIONS.inicio.options[lead.inicio],
-  inversion: QUESTIONS.inversion.options[lead.inversion]
-});
+// Textos de las respuestas para el Sheets.
+function answerLabels(lead) {
+  const { QUESTIONS } = rulesFor(lead.linea);
+  const labels = {};
+  Object.keys(QUESTIONS).forEach(key => { labels[key] = QUESTIONS[key].options[lead[key]]; });
+  return labels;
+}
 
 // Lo que se guarda en el Sheets (sin event_id ni URL).
 const sheetFields = lead => ({
@@ -79,4 +89,4 @@ const sheetFields = lead => ({
   fbp: lead.fbp, fbc: lead.fbc, utm: lead.utm
 });
 
-module.exports = { queryParam, readBody, parseContact, parseUtm, addAnswers, answerLabels, sheetFields, COUNTRIES, EMAIL_RE };
+module.exports = { queryParam, readBody, parseContact, parseUtm, addAnswers, answerLabels, sheetFields, rulesFor, COUNTRIES, EMAIL_RE };

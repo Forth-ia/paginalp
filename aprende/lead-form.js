@@ -5,13 +5,21 @@
       al instante; el servidor guarda y manda Lead / LeadNoCalificado en segundo plano.
       Prioritarios: solo horarios de admin@getforth.ai.
    3. Agenda: horario libre de los closers -> Schedule. Cada evento va por pixel + API de
-      Conversiones con el mismo event_id. */
+      Conversiones con el mismo event_id.
+   Línea: sin data-linea en el formulario son las preguntas del programa (aprende-qualify.js);
+   con data-linea="empresas", las de la agenda para empresas (empresas-qualify.js). */
 (function () {
   'use strict';
   var d = document, w = window;
   var form = d.getElementById('leadForm');
-  if (!form || !w.aprendeQualify) return;
-  var Q = w.aprendeQualify.QUESTIONS, qualify = w.aprendeQualify.qualify, priority = w.aprendeQualify.priority;
+  var LINEA = form ? form.getAttribute('data-linea') || '' : '';
+  var rules = LINEA === 'empresas' ? w.empresasQualify : w.aprendeQualify;
+  if (!form || !rules) return;
+  var Q = rules.QUESTIONS, qualify = rules.qualify, priority = rules.priority, QKEYS = Object.keys(Q);
+  // Nombre del contenido en los eventos de Meta (el del programa se queda como estaba).
+  var CONTENT = LINEA || 'aprende';
+  // Empresas se trata de usted; el programa, de tú.
+  function say(tu, usted) { return LINEA === 'empresas' ? usted : tu; }
   var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'];
   var book = d.getElementById('agenda'), summary = d.getElementById('lfSummary');
@@ -30,14 +38,14 @@
 
   // Preguntas como listas desplegables, generadas desde aprende-qualify.js.
   var holder = d.getElementById('lfQuestions');
-  Object.keys(Q).forEach(function (name) {
+  QKEYS.forEach(function (name) {
     var html = '<div class="lf__field" data-field="' + name + '"><label class="lf__label" for="lf_' + name + '">' + Q[name].label + ' <i>*</i></label>' +
       '<select id="lf_' + name + '" name="' + name + '" class="is-empty"><option value="">Selecciona</option>';
     Object.keys(Q[name].options).forEach(function (value) { html += '<option value="' + value + '">' + Q[name].options[value] + '</option>'; });
     holder.insertAdjacentHTML('beforeend', html + '</select></div>');
   });
 
-  el.pais.innerHTML = w.aprendeQualify.COUNTRIES.map(function (c) {
+  el.pais.innerHTML = rules.COUNTRIES.map(function (c) {
     return '<option value="' + c[0] + '">' + c[0] + ' +' + c[1] + '</option>';
   }).join('');
 
@@ -70,6 +78,7 @@
   function withContact(extra) {
     var data = { nombre: contact.nombre, email: contact.email, telefono: contact.telefono, pais: contact.pais,
       source_url: location.href.split('#')[0], fbp: cookie('_fbp'), fbc: fbc(), utm: utm };
+    if (LINEA) data.linea = LINEA;
     Object.keys(extra).forEach(function (k) { data[k] = extra[k]; });
     return data;
   }
@@ -109,12 +118,14 @@
     if (key === sentKey) return;
     sentKey = key;
     var id = newId('form');
-    pixel('trackCustom', 'FormularioIniciado', { content_name: 'aprende' }, id);
+    pixel('trackCustom', 'FormularioIniciado', { content_name: CONTENT }, id);
     post('/api/aprende-lead', withContact({ step: 'contacto', event_id: id })).catch(function () {});
   }
 
   function answers() {
-    return { aplica: el.aplica.value, inicio: el.inicio.value, inversion: el.inversion.value, reto: el.reto.value.trim() };
+    var a = { reto: el.reto.value.trim() };
+    QKEYS.forEach(function (k) { a[k] = el[k].value; });
+    return a;
   }
   // Si las respuestas ya lo hacen prioritario, sus horarios se van cargando.
   function prefetchPriority() { if (priority(answers())) loadSlots(false, true); }
@@ -140,13 +151,13 @@
     e.preventDefault();
     if (sending) return;
     var bad = contactErrors();
-    if (bad.length) { mark(bad); showErr('Revisa los campos marcados.'); return; }
+    if (bad.length) { mark(bad); showErr(say('Revisa los campos marcados.', 'Revise los campos marcados.')); return; }
     if (more.hidden) { more.hidden = false; loadSlots(); }
     var a = answers();
-    bad = ['aplica', 'inicio', 'inversion'].filter(function (k) { return !a[k]; });
+    bad = QKEYS.filter(function (k) { return !a[k]; });
     if (a.reto.length < 3) bad.push('reto');
     if (bad.length) {
-      mark(bad); showErr('Responde las preguntas marcadas para continuar.');
+      mark(bad); showErr(say('Responde las preguntas marcadas para continuar.', 'Responda las preguntas marcadas para continuar.'));
       var first = form.querySelector('[data-field="' + bad[0] + '"] select, [data-field="' + bad[0] + '"] textarea');
       if (first) first.focus();
       return;
@@ -160,8 +171,8 @@
     data.step = 'calificacion'; data.event_id = newId('lead'); data.website = el.website.value;
     var qualified = qualify(a);
     if (!data.website) {
-      if (qualified) pixel('track', 'Lead', { content_name: 'aprende', lead_status: 'calificado' }, data.event_id);
-      else pixel('trackCustom', 'LeadNoCalificado', { content_name: 'aprende', lead_status: 'no_calificado' }, data.event_id);
+      if (qualified) pixel('track', 'Lead', { content_name: CONTENT, lead_status: 'calificado' }, data.event_id);
+      else pixel('trackCustom', 'LeadNoCalificado', { content_name: CONTENT, lead_status: 'no_calificado' }, data.event_id);
     }
     // Se guarda en segundo plano (el Sheets acepta contacto y calificación en cualquier orden);
     // agendar espera a que termine.
@@ -226,7 +237,7 @@
     cal.classList.remove('is-locked'); cal.classList.add('is-loading'); $('[data-cal-loading]').hidden = false;
     if (w.matchMedia('(max-width: 900px)').matches) cal.scrollIntoView({ behavior: 'smooth', block: 'start' });
     loadSlots(false, prio).catch(function () { return loadSlots(true, prio); }).then(renderSlots, function () {
-      showError('No pudimos cargar los horarios. Recarga la página o escríbenos por WhatsApp para agendar.');
+      showError(say('No pudimos cargar los horarios. Recarga la página o escríbenos por WhatsApp para agendar.', 'No pudimos cargar los horarios. Recargue la página o escríbanos por WhatsApp para agendar.'));
     });
   }
 
@@ -238,7 +249,7 @@
     if (!days.length) {
       if (cal.classList.contains('is-locked')) return;
       cal.querySelector('.cal__grid').hidden = true;
-      return showError('En este momento no hay horarios libres en los próximos días. Te escribiremos por WhatsApp para agendar tu llamada.');
+      return showError(say('En este momento no hay horarios libres en los próximos días. Te escribiremos por WhatsApp para agendar tu llamada.', 'En este momento no hay horarios libres en los próximos días. Le escribiremos por WhatsApp para agendar la conversación.'));
     }
     var first = new Date(days[0] + 'T12:00:00'), last = new Date(days[days.length - 1] + 'T12:00:00');
     firstMonth = new Date(first.getFullYear(), first.getMonth(), 1);
@@ -265,7 +276,7 @@
 
   function renderTimes() {
     var times = byDay[selectedDay] || [];
-    $('[data-day-label]').textContent = times.length ? upper(fmtDay(times[0])) : 'Elige un día disponible';
+    $('[data-day-label]').textContent = times.length ? upper(fmtDay(times[0])) : say('Elige un día disponible', 'Elija un día disponible');
     $('[data-times]').innerHTML = times.map(function (t) {
       var iso = t.toISOString();
       return '<button type="button" data-slot="' + iso + '" class="' + (iso === selectedSlot ? 'is-sel' : '') + '">' + fmtTime(t) + '</button>';
@@ -297,7 +308,7 @@
     if (booking || !selectedSlot) return;
     booking = true;
     var button = $('[data-book]'), label = button.textContent, id = newId('schedule');
-    button.disabled = true; button.textContent = 'Confirmando tu llamada…'; showError('');
+    button.disabled = true; button.textContent = say('Confirmando tu llamada…', 'Confirmando…'); showError('');
     // Primero tiene que quedar guardada la calificación (normalmente ya terminó).
     // Si no se pudo guardar (sin conexión), se reintenta aquí.
     qualifyReq = (qualifyReq || Promise.resolve()).catch(function () { return retryQualify(); });
@@ -307,14 +318,14 @@
       .then(function (r) {
         if (r.status === 409) {
           selectedSlot = '';
-          showError('Ese horario se acaba de ocupar. Elige otro, por favor.');
+          showError(say('Ese horario se acaba de ocupar. Elige otro, por favor.', 'Ese horario se acaba de ocupar. Elija otro, por favor.'));
           return loadSlots(true, prioritySlots).then(renderSlots);
         }
         if (!r.body.ok) throw new Error('book');
-        pixel('track', 'Schedule', { content_name: 'aprende' }, id);
+        pixel('track', 'Schedule', { content_name: CONTENT }, id);
         done(r.body.cita);
       })
-      .catch(function () { showError('No pudimos confirmar tu llamada. Inténtalo de nuevo en unos segundos.'); })
+      .catch(function () { showError(say('No pudimos confirmar tu llamada. Inténtalo de nuevo en unos segundos.', 'No pudimos confirmar la conversación. Inténtelo de nuevo en unos segundos.')); })
       .then(function () { booking = false; button.disabled = false; button.textContent = label; });
   });
 

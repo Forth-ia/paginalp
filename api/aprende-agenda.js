@@ -74,7 +74,7 @@ function directLead(data) {
   return {
     email,
     event_id: /^[\w-]{8,80}$/.test(data.event_id) ? data.event_id : 'schedule-' + Date.now().toString(36),
-    source_url: /^https:\/\/(www\.)?lucianomusella\.com\//.test(data.source_url) ? String(data.source_url).slice(0, 500) : '',
+    source_url: /^https:\/\/(www\.)?(lucianomusella\.com|getforth\.ai)\//.test(data.source_url) ? String(data.source_url).slice(0, 500) : '',
     fbp: /^fb\.\d\.\d+\.\d+$/.test(data.fbp) ? data.fbp : '',
     fbc: /^fb\.\d\.\d+\.[\w-]+$/.test(data.fbc) ? String(data.fbc).slice(0, 500) : ''
   };

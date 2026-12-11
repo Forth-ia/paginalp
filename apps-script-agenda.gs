@@ -13,7 +13,9 @@
  *       "Página - No agendados"     /aprende: calificados sin cita o formulario a medias.
  *       "Página - Agendados"        /aprende: con cita (y luego show / venta).
  *       "Página - No calificados"   /aprende: no pasan el filtro.
- *     Un lead de la página está en una sola de esas tres y se mueve al avanzar;
+ *       "Empresas - No agendados / Agendados / No calificados"  lo mismo para los leads
+ *                                   de empresas (getforth.ai, Línea "Empresas").
+ *     Un lead de la página está en una sola de esas pestañas y se mueve al avanzar;
  *     cuando entra al formulario de la página sale de "ManyChat - Orgánicos".
  *  2. Calcula los horarios libres de los closers: el horario y quién está habilitado
  *     salen de getforth (Ventas → Configurar calendarios) y lo ocupado, de sus Google Calendar.
@@ -90,7 +92,9 @@ var COLUMNAS_MAESTRO = [
   ['utm_content', 'utm_content'], ['utm_term', 'utm_term'], ['ID anuncio', 'utm_id'],
   ['fbp', 'fbp'], ['fbc', 'fbc'], ['recordatorio_24h', 'recordatorio_24h'], ['recordatorio_1h', 'recordatorio_1h'],
   ['Pop-up', 'popup_formulario'], ['Prioridad pop-up', 'prioridad_popup'], ['Agendó desde', 'agendo_desde'],
-  ['¿Quién eres?', 'perfil']
+  ['¿Quién eres?', 'perfil'],
+  // Agenda para empresas (getforth.ai): la línea y sus respuestas. "¿Cuándo quiere empezar?" es la misma columna.
+  ['Línea', 'linea'], ['Cargo', 'cargo'], ['Tamaño empresa', 'tamano'], ['Área a mejorar', 'area']
 ].concat(COLUMNAS_POPUP);
 
 // Pestañas donde trabaja el agente (ver encabezado).
@@ -107,6 +111,23 @@ var HOJA_AGENDADOS = 'Página - Agendados';
 var HOJA_NO_AGENDADOS = 'Página - No agendados';
 var HOJA_NO_CALIFICADOS = 'Página - No calificados';
 var HOJAS_PAGINA = [HOJA_NO_AGENDADOS, HOJA_AGENDADOS, HOJA_NO_CALIFICADOS];
+// Leads de empresas (getforth.ai, Línea "Empresas"): mismo flujo, en pestañas propias para el agente de empresas.
+var HOJA_EMP_AGENDADOS = 'Empresas - Agendados';
+var HOJA_EMP_NO_AGENDADOS = 'Empresas - No agendados';
+var HOJA_EMP_NO_CALIFICADOS = 'Empresas - No calificados';
+var HOJAS_EMPRESAS = [HOJA_EMP_NO_AGENDADOS, HOJA_EMP_AGENDADOS, HOJA_EMP_NO_CALIFICADOS];
+var HOJAS_FLUJO = HOJAS_PAGINA.concat(HOJAS_EMPRESAS);
+
+// Pestaña real según la línea del lead: la de "Página - …" o su par de "Empresas - …".
+function hojaFlujo_(base, linea) {
+  if (linea !== 'Empresas') return base;
+  return HOJAS_EMPRESAS[HOJAS_PAGINA.indexOf(base)] || base;
+}
+
+// Actualiza la fila de un lead con cita en la pestaña de Agendados donde esté (página o empresas).
+function actualizarAgendado_(email, campos) {
+  [HOJA_AGENDADOS, HOJA_EMP_AGENDADOS].forEach(function (h) { escribirFila_(h, COLUMNAS_PAGINA, email, campos, true); });
+}
 var COLUMNAS_PAGINA = [
   ['Fecha de registro', 'creado'], ['Última actualización', 'actualizado'], ['Nombre', 'nombre'], ['Email', 'email'],
   ['WhatsApp', 'telefono'], ['País', 'pais'], ['Estado', 'estado'], ['Prioridad', 'prioridad'],
@@ -114,7 +135,8 @@ var COLUMNAS_PAGINA = [
   ['Principal reto', 'reto'], ['Cita (hora Colombia)', 'cita'], ['Closer', 'closer'], ['Link de Meet', 'meet'],
   ['Asistencia', 'asistencia'], ['Venta', 'venta'], ['Valor venta', 'valor'], ['Moneda', 'moneda'],
   ['utm_source', 'utm_source'], ['utm_medium', 'utm_medium'], ['utm_campaign', 'utm_campaign'],
-  ['utm_content', 'utm_content'], ['utm_term', 'utm_term'], ['ID anuncio', 'utm_id'], ['Fuente', 'fuente'], ['Agendó desde', 'agendo_desde']
+  ['utm_content', 'utm_content'], ['utm_term', 'utm_term'], ['ID anuncio', 'utm_id'], ['Fuente', 'fuente'], ['Agendó desde', 'agendo_desde'],
+  ['Línea', 'linea'], ['Cargo', 'cargo'], ['Tamaño empresa', 'tamano'], ['Área a mejorar', 'area']
 ];
 
 // Estados que una nueva visita al formulario no debe pisar.
@@ -212,7 +234,12 @@ function calificacion_(d) {
   conLock_(function () {
     var actual = leerFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email);
     var campos = camposBase_(d);
-    campos.aplica = d.aplica; campos.inicio = d.inicio; campos.inversion = d.inversion; campos.reto = d.reto;
+    if (d.linea === 'Empresas') {
+      campos.cargo = d.cargo; campos.tamano = d.tamano; campos.area = d.area;
+    } else {
+      campos.aplica = d.aplica; campos.inversion = d.inversion;
+    }
+    campos.inicio = d.inicio; campos.reto = d.reto;
     campos.calificado = d.calificado ? 'Sí' : 'No';
     campos.prioridad = d.prioridad ? 'Alta' : '';
     var avanzado = actual && ESTADOS_AVANZADOS.indexOf(actual.estado) !== -1;
@@ -220,7 +247,7 @@ function calificacion_(d) {
     if (d.evento_meta) campos.eventos_meta_agregar = d.evento_meta;
     escribirFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email, campos);
     // Con cita ya agendada se queda en "Agendados"; solo se actualizan sus respuestas.
-    if (avanzado) escribirFila_(HOJA_AGENDADOS, COLUMNAS_PAGINA, d.email, campos, true);
+    if (avanzado) actualizarAgendado_(d.email, campos);
     else ubicarEnPagina_(d.email, d.calificado ? HOJA_NO_AGENDADOS : HOJA_NO_CALIFICADOS);
     if (d.prioridad && !avanzado) {
       try { avisarPrioritario_(leerFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email)); } catch (err) { console.error('correo prioritario', err); }
@@ -229,11 +256,13 @@ function calificacion_(d) {
   return { ok: true };
 }
 
-// Deja el lead (con lo que hay en MAESTRO) en una sola pestaña del flujo de la página.
+// Deja el lead (con lo que hay en MAESTRO) en una sola pestaña del flujo: la de la página o, si su
+// Línea es "Empresas", la equivalente de "Empresas - …".
 function ubicarEnPagina_(email, destino) {
   var lead = leerFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, email);
   if (!lead) return;
-  HOJAS_PAGINA.concat([HOJA_ORGANICOS]).forEach(function (h) { if (h !== destino) borrarFila_(h, email); });
+  destino = hojaFlujo_(destino, lead.linea);
+  HOJAS_FLUJO.concat([HOJA_ORGANICOS]).forEach(function (h) { if (h !== destino) borrarFila_(h, email); });
   var campos = {};
   COLUMNAS_PAGINA.forEach(function (c) { if (c[1] !== 'email' && lead[c[1]] !== '') campos[c[1]] = lead[c[1]]; });
   escribirFila_(destino, COLUMNAS_PAGINA, email, campos);
@@ -241,6 +270,7 @@ function ubicarEnPagina_(email, destino) {
 
 function camposBase_(d) {
   var c = { nombre: d.nombre, telefono: d.telefono, pais: d.pais, fuente: d.fuente || 'Web · /aprende', fbp: d.fbp, fbc: d.fbc };
+  if (d.linea) c.linea = d.linea;
   var utm = d.utm || {};
   ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'].forEach(function (k) { if (utm[k]) c[k] = utm[k]; });
   return c;
@@ -261,7 +291,7 @@ function marcar_(d) {
   conLock_(function () {
     if (!leerFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email)) throw new Error('no_existe');
     escribirFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email, campos);
-    escribirFila_(HOJA_AGENDADOS, COLUMNAS_PAGINA, d.email, campos, true);
+    actualizarAgendado_(d.email, campos);
     fila = leerFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email);
   });
   return { ok: true, lead: fila };
@@ -460,7 +490,7 @@ function agendar_(d) {
       : elegirCloser_(libres);
     var fin = new Date(inicio.getTime() + AG.duracionMin * 60000);
     var evento = Calendar.Events.insert({
-      summary: lead.nombre + ' - Inteligencia Artificial',
+      summary: lead.nombre + (lead.linea === 'Empresas' ? ' - Diagnóstico empresa' : ' - Inteligencia Artificial'),
       colorId: AG.colorEvento,
       description: descripcionCita_(lead),
       start: { dateTime: inicio.toISOString(), timeZone: AG.zona },
@@ -510,13 +540,15 @@ function citaDe_(lead) {
 }
 
 function descripcionCita_(lead) {
-  return [
-    'Lead de lucianomusella.com/aprende', '',
-    'Nombre: ' + lead.nombre, 'Email: ' + lead.email, 'WhatsApp: ' + lead.telefono + (lead.pais ? ' (' + lead.pais + ')' : ''), '',
-    '¿Dónde aplicará IA? ' + lead.aplica, '¿Cuándo quiere empezar? ' + lead.inicio,
-    'Inversión: ' + lead.inversion, 'Principal reto: ' + lead.reto, '',
-    'utm_campaign: ' + (lead.utm_campaign || '-') + ' · utm_content: ' + (lead.utm_content || '-')
-  ].join('\n');
+  var contacto = ['Nombre: ' + lead.nombre, 'Email: ' + lead.email, 'WhatsApp: ' + lead.telefono + (lead.pais ? ' (' + lead.pais + ')' : ''), ''];
+  var respuestas = lead.linea === 'Empresas'
+    ? ['Cargo: ' + lead.cargo, 'Tamaño de la empresa: ' + lead.tamano, 'Área a mejorar: ' + lead.area,
+       '¿Cuándo quieren empezar? ' + lead.inicio, 'Proceso que les quita tiempo: ' + lead.reto, '']
+    : ['¿Dónde aplicará IA? ' + lead.aplica, '¿Cuándo quiere empezar? ' + lead.inicio,
+       'Inversión: ' + lead.inversion, 'Principal reto: ' + lead.reto, ''];
+  return [lead.linea === 'Empresas' ? 'Lead de empresa (getforth.ai)' : 'Lead de lucianomusella.com/aprende', '']
+    .concat(contacto, respuestas, ['utm_campaign: ' + (lead.utm_campaign || '-') + ' · utm_content: ' + (lead.utm_content || '-')])
+    .join('\n');
 }
 
 /* ----------------------------- correos ----------------------------- */
@@ -631,7 +663,7 @@ function sincronizarCitas_() {
           meet: c.meet, recordatorio_24h: '', recordatorio_1h: ''
         };
         escribirFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, c.email, campos);
-        escribirFila_(HOJA_AGENDADOS, COLUMNAS_PAGINA, c.email, campos, true);
+        actualizarAgendado_(c.email, campos);
       }
     });
   });
