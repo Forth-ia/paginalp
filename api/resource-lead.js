@@ -2,6 +2,7 @@
 // Apps Script de agenda (apps-script-agenda.gs). URL y clave solo en Vercel.
 const { parseUtm } = require('./_lib/lead.js');
 const RESOURCES = new Map([
+  ['agente-ia-whatsapp-prompt', 'Ten tu propio agente de IA en WhatsApp: prompt'],
   ['servicio-con-ia-3-piezas', 'Cómo convertir lo que ya haces en un servicio con IA'],
   ['empresa-agentes-ia-relay', 'Cómo montar tu propia empresa operada por agentes de IA'],
   ['3-skills-diseno-web', '3 skills de diseño para mejorar tus páginas web'],
@@ -58,7 +59,7 @@ const PERFILES = {
   empresa: 'Trabajo en una empresa y quiero implementar IA en sus procesos',
   aprendiendo: 'Estoy aprendiendo IA', otro: 'Otro'
 };
-const PIDEN_PERFIL = new Set(['servicio-con-ia-3-piezas', 'second-brain-obsidian-claude', 'empresa-agentes-ia-relay', '3-skills-diseno-web', 'claude-meetings-google-meet', 'instagram-agent-skill-claude', 'jarvis-claude-code']);
+const PIDEN_PERFIL = new Set(['agente-ia-whatsapp-prompt', 'servicio-con-ia-3-piezas', 'second-brain-obsidian-claude', 'empresa-agentes-ia-relay', '3-skills-diseno-web', 'claude-meetings-google-meet', 'instagram-agent-skill-claude', 'jarvis-claude-code']);
 
 function collectorError(code) {
   const error = new Error(code);

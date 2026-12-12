@@ -33,6 +33,50 @@
  },
  "resources": [
 {
+  "id": "agente-ia-whatsapp-prompt",
+  "slug": "agente-ia-whatsapp-prompt",
+  "title": "Ten tu propio agente de IA en WhatsApp: prompt",
+  "category": "agentes",
+  "secondary": [
+    "negocio"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Los 3 pasos para montar un agente de IA que responde tu WhatsApp como tú: conecta la API de Meta, entrénalo con el prompt listo para copiar y ponlo a prueba.",
+  "what_you_get": [
+    "Qué número necesitas y cómo conectarlo a la API de WhatsApp de Meta",
+    "El prompt completo para que el agente hable como tú",
+    "Qué hacer en el primer mensaje y durante la conversación",
+    "Cuándo pasar la conversación a una persona",
+    "Cómo probarlo antes de usarlo con clientes"
+  ],
+  "ideal_for": [
+    "Negocios que venden por WhatsApp",
+    "Dueños que no alcanzan a responder a todos los interesados"
+  ],
+  "includes": [
+    "3 pasos",
+    "Prompt listo para copiar",
+    "Prueba antes de soltarlo",
+    "La ventana de 24 horas"
+  ],
+  "tools": [
+    "WhatsApp",
+    "API de Meta"
+  ],
+  "words": 450,
+  "read_min": 3,
+  "related_tutorials": [],
+  "related_resources": [
+    "seguimiento-leads-ia",
+    "servicio-con-ia-3-piezas"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "servicio-con-ia-3-piezas",
   "slug": "servicio-con-ia-3-piezas",
   "title": "Cómo convertir lo que ya haces en un servicio con IA",
