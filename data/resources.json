@@ -33,6 +33,51 @@
  },
  "resources": [
 {
+  "id": "checklist-geo-chatgpt",
+  "slug": "checklist-geo-chatgpt",
+  "title": "Checklist GEO: cómo aparecer en las recomendaciones de ChatGPT",
+  "category": "negocio",
+  "secondary": [
+    "agentes"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Los 5 pasos para que ChatGPT te recomiende: descubre qué preguntan tus clientes, prueba esas búsquedas, publica lo que las responde, haz que otros hablen de ti y mide cada mes.",
+  "what_you_get": [
+    "Cómo descubrir qué le preguntan tus clientes a la IA",
+    "Cómo probar esas búsquedas en ChatGPT, Perplexity y Claude",
+    "Qué publicar en tu web, tu ficha de Google y una página para la IA",
+    "Cómo conseguir que otros hablen de ti",
+    "Cómo medir y repetir cada mes"
+  ],
+  "ideal_for": [
+    "Negocios que quieren aparecer cuando sus clientes le preguntan a la IA",
+    "Negocios locales con ficha de Google"
+  ],
+  "includes": [
+    "5 pasos",
+    "Checklist para marcar",
+    "Ejemplo real de recomendación"
+  ],
+  "tools": [
+    "ChatGPT",
+    "Perplexity",
+    "Claude",
+    "Google"
+  ],
+  "words": 300,
+  "read_min": 2,
+  "related_tutorials": [],
+  "related_resources": [
+    "agente-ia-whatsapp-prompt",
+    "servicio-con-ia-3-piezas"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "agente-ia-whatsapp-prompt",
   "slug": "agente-ia-whatsapp-prompt",
   "title": "Ten tu propio agente de IA en WhatsApp: prompt",

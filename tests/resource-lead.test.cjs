@@ -1421,3 +1421,24 @@ test('Agente de IA en WhatsApp requires contact fields, a valid "¿Quién eres?"
     assert.equal(success.body.redirect, '/recursos/agente-ia-whatsapp-prompt/');
   } finally { global.fetch = original; }
 });
+
+test('Checklist GEO requires contact fields, a valid "¿Quién eres?" answer and confirmed storage', async () => {
+  const original = global.fetch;
+  const sent = [];
+  global.fetch = async (_, options) => { sent.push(JSON.parse(options.body)); return { ok: true, json: async () => ({ ok: true }) }; };
+  try {
+    const body = { ...valid, resource: 'checklist-geo-chatgpt', perfil: 'dueno' };
+    for (const field of ['nombre', 'email', 'telefono', 'perfil']) {
+      const res = response();
+      await handler({ method: 'POST', body: { ...body, [field]: '' } }, res);
+      assert.equal(res.statusCode, 400);
+    }
+    assert.equal(sent.length, 0);
+    const success = response();
+    await handler({ method: 'POST', body }, success);
+    assert.equal(success.statusCode, 200);
+    assert.equal(sent[0].fuente, 'ManyChat · Checklist GEO: cómo aparecer en las recomendaciones de ChatGPT');
+    assert.equal(sent[0].perfil, 'Dueño de negocio');
+    assert.equal(success.body.redirect, '/recursos/checklist-geo-chatgpt/');
+  } finally { global.fetch = original; }
+});
