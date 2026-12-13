@@ -1442,3 +1442,24 @@ test('Checklist GEO requires contact fields, a valid "¿Quién eres?" answer and
     assert.equal(success.body.redirect, '/recursos/checklist-geo-chatgpt/');
   } finally { global.fetch = original; }
 });
+
+test('Mapa de 5 agentes de contenido requires contact fields, a valid "¿Quién eres?" answer and confirmed storage', async () => {
+  const original = global.fetch;
+  const sent = [];
+  global.fetch = async (_, options) => { sent.push(JSON.parse(options.body)); return { ok: true, json: async () => ({ ok: true }) }; };
+  try {
+    const body = { ...valid, resource: 'mapa-5-agentes-contenido', perfil: 'dueno' };
+    for (const field of ['nombre', 'email', 'telefono', 'perfil']) {
+      const res = response();
+      await handler({ method: 'POST', body: { ...body, [field]: '' } }, res);
+      assert.equal(res.statusCode, 400);
+    }
+    assert.equal(sent.length, 0);
+    const success = response();
+    await handler({ method: 'POST', body }, success);
+    assert.equal(success.statusCode, 200);
+    assert.equal(sent[0].fuente, 'ManyChat · El mapa de mis 5 agentes de contenido');
+    assert.equal(sent[0].perfil, 'Dueño de negocio');
+    assert.equal(success.body.redirect, '/recursos/mapa-5-agentes-contenido/');
+  } finally { global.fetch = original; }
+});

@@ -33,6 +33,51 @@
  },
  "resources": [
 {
+  "id": "mapa-5-agentes-contenido",
+  "slug": "mapa-5-agentes-contenido",
+  "title": "El mapa de mis 5 agentes de contenido",
+  "category": "agentes",
+  "secondary": [
+    "contenido",
+    "claude"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Cómo armar en Claude una máquina de contenido que aprende cada semana: 5 agentes (investigador, guionista, hooks, editor y revisor) con su prompt listo para copiar y un loop semanal para que mejoren solos.",
+  "what_you_get": [
+    "Qué poner en tu documento MIS REGLAS",
+    "El prompt del investigador para encontrar temas que ya funcionan",
+    "Los prompts del guionista, el de hooks y el editor",
+    "El prompt del revisor para aprobar o devolver cada video",
+    "El loop semanal para que los agentes mejoren solos"
+  ],
+  "ideal_for": [
+    "Creadores que publican reels o videos cortos cada semana",
+    "Negocios que quieren un sistema de contenido con IA"
+  ],
+  "includes": [
+    "5 agentes",
+    "6 prompts listos para copiar",
+    "Loop semanal",
+    "Métricas a revisar"
+  ],
+  "tools": [
+    "Claude",
+    "Claude Code"
+  ],
+  "words": 650,
+  "read_min": 4,
+  "related_tutorials": [],
+  "related_resources": [
+    "3-sistemas-ia-contenido",
+    "agente-ia-whatsapp-prompt"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "checklist-geo-chatgpt",
   "slug": "checklist-geo-chatgpt",
   "title": "Checklist GEO: cómo aparecer en las recomendaciones de ChatGPT",

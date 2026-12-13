@@ -818,3 +818,23 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/checklist-geo-chatgpt/
 
 La distinción depende de la URL enviada.
+
+
+## El mapa de mis 5 agentes de contenido
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/mapa-5-agentes-contenido/
+
+Exige nombre, correo, celular y la pregunta "¿Quién eres?" (Dueño de negocio, Quiero
+emprender, Trabajo en una empresa y quiero implementar IA en sus procesos, Estoy
+aprendiendo IA u Otro). La respuesta queda en la columna "¿Quién eres?" de MAESTRO y de
+"ManyChat - Orgánicos". Muestra la guía de fondo sin permitir interactuar con ella ni
+cerrar el formulario. Solo redirige después de confirmar el guardado, con fuente
+`ManyChat · El mapa de mis 5 agentes de contenido`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/mapa-5-agentes-contenido/
+
+La distinción depende de la URL enviada.
