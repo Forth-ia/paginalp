@@ -113,7 +113,8 @@ async function mark(req, res, user) {
     try {
       await sendEvent({
         ...event,
-        person: { email, nombre: lead.nombre, telefonoMeta: telefono && country ? country[1] + telefono : telefono, fbp: lead.fbp, fbc: lead.fbc }
+        person: { email, nombre: lead.nombre, telefonoMeta: telefono && country ? country[1] + telefono : telefono, fbp: lead.fbp, fbc: lead.fbc, ip: lead.ip, ua: lead.ua },
+        linea: empresa ? 'empresas' : ''
       });
       sent = event.name;
     } catch (error) { console.error('admin_meta_failed', { event: event.name, error: error.message }); }

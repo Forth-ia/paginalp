@@ -1,5 +1,5 @@
 const { readBody, parseContact, addAnswers, answerLabels, sheetFields, rulesFor } = require('./_lib/lead.js');
-const { sendEvent } = require('./_lib/meta.js');
+const { sendEvent, clientOf } = require('./_lib/meta.js');
 const { callAgenda } = require('./_lib/agenda.js');
 
 // Paso "contacto": el lead queda guardado en MAESTRO aunque abandone el formulario.
@@ -21,13 +21,15 @@ module.exports = async function (req, res) {
   const linea = data.linea === 'empresas' ? 'empresas' : '';
   const content = linea || 'aprende';
   const fuente = linea ? 'Web · Empresas (getforth.ai)' : undefined;
-  const meta = { person, req, id: lead.event_id, url: lead.source_url, custom: { content_name: content } };
+  const meta = { person, req, id: lead.event_id, url: lead.source_url, custom: { content_name: content }, linea };
+  // Empresas: IP y navegador quedan con el lead para mandar el Purchase desde el panel.
+  const client = linea ? clientOf(req) : {};
 
   if (data.step === 'contacto') {
     // Meta primero, para dejar anotado en el Sheets si el evento salió.
     const [event] = await Promise.allSettled([sendEvent({ ...meta, name: 'FormularioIniciado' })]);
     const [sheet] = await Promise.allSettled([
-      callAgenda('contacto', { ...sheetFields(lead), fuente, linea: linea ? 'Empresas' : undefined, evento_meta: event.status === 'fulfilled' ? 'FormularioIniciado' : undefined })
+      callAgenda('contacto', { ...sheetFields(lead), ...client, fuente, linea: linea ? 'Empresas' : undefined, evento_meta: event.status === 'fulfilled' ? 'FormularioIniciado' : undefined })
         .then(r => { if (!r.ok) throw new Error(r.error); })
     ]);
     logFailures('contacto', event, sheet);
@@ -45,7 +47,7 @@ module.exports = async function (req, res) {
   ]);
   const [sheet] = await Promise.allSettled([
     callAgenda('calificacion', {
-      ...sheetFields(lead), ...answerLabels(lead), reto: lead.reto, calificado: qualified, prioridad: priority(lead),
+      ...sheetFields(lead), ...client, ...answerLabels(lead), reto: lead.reto, calificado: qualified, prioridad: priority(lead),
       fuente, linea: linea ? 'Empresas' : undefined,
       evento_meta: event.status === 'fulfilled' ? eventName : undefined
     }).then(r => { if (!r.ok) throw new Error(r.error); })

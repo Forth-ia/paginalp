@@ -94,7 +94,9 @@ var COLUMNAS_MAESTRO = [
   ['Pop-up', 'popup_formulario'], ['Prioridad pop-up', 'prioridad_popup'], ['Agendó desde', 'agendo_desde'],
   ['¿Quién eres?', 'perfil'],
   // Agenda para empresas (getforth.ai): la línea y sus respuestas. "¿Cuándo quiere empezar?" es la misma columna.
-  ['Línea', 'linea'], ['Cargo', 'cargo'], ['Inversión mensual (empresas)', 'presupuesto']
+  ['Línea', 'linea'], ['Cargo', 'cargo'], ['Inversión mensual (empresas)', 'presupuesto'],
+  // Empresas: IP y navegador del formulario, para el Purchase por API de Conversiones (solo en MAESTRO).
+  ['IP', 'ip'], ['Navegador', 'ua']
 ].concat(COLUMNAS_POPUP);
 
 // Pestañas donde trabaja el agente (ver encabezado).
@@ -276,6 +278,8 @@ function ubicarEnPagina_(email, destino) {
 function camposBase_(d) {
   var c = { nombre: d.nombre, telefono: d.telefono, pais: d.pais, fuente: d.fuente || 'Web · /aprende', fbp: d.fbp, fbc: d.fbc };
   if (d.linea) c.linea = d.linea;
+  if (d.ip) c.ip = d.ip;
+  if (d.ua) c.ua = d.ua;
   var utm = d.utm || {};
   ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'].forEach(function (k) { if (utm[k]) c[k] = utm[k]; });
   return c;

@@ -5,7 +5,7 @@ const empresas = require('../assets/js/empresas-qualify.js');
 const leadHandler = require('../api/aprende-lead.js');
 
 const AGENDA_URL = 'https://script.example/agenda';
-Object.assign(process.env, { META_PIXEL_ID: '123', META_CAPI_TOKEN: 'token', AGENDA_SCRIPT_URL: AGENDA_URL, AGENDA_SECRET: 's3cret' });
+Object.assign(process.env, { META_PIXEL_ID: '123', META_CAPI_TOKEN: 'token', META_PIXEL_ID_EMPRESAS: '999', META_CAPI_TOKEN_EMPRESAS: 'token-emp', AGENDA_SCRIPT_URL: AGENDA_URL, AGENDA_SECRET: 's3cret' });
 
 const contact = {
   nombre: 'Ana María Pérez', email: 'ana@ejemplo.co', telefono: '321 405 6645', pais: 'Colombia',
@@ -30,6 +30,7 @@ async function run(body) {
     const res = response();
     await leadHandler({ method: 'POST', headers: { 'x-forwarded-for': '1.2.3.4', 'user-agent': 'UA' }, query: {}, body }, res);
     res.meta = calls.filter(c => c.url.includes('graph.facebook.com')).map(c => c.body.data[0]);
+    res.pixels = calls.filter(c => c.url.includes('graph.facebook.com')).map(c => c.url.split('/')[4]);
     res.agenda = calls.filter(c => c.url === AGENDA_URL).map(c => c.body);
     return res;
   } finally { global.fetch = original; console.error = originalError; }
@@ -54,6 +55,8 @@ test('qualified company lead is saved with its line, labels and getforth.ai sour
   assert.equal(res.meta[0].event_name, 'Lead');
   assert.equal(res.meta[0].custom_data.content_name, 'empresas');
   assert.equal(res.meta[0].event_source_url, contact.source_url);
+  assert.deepEqual(res.pixels, ['999']);
+  assert.equal(res.meta[0].user_data.client_ip_address, '1.2.3.4');
   const saved = res.agenda[0];
   assert.equal(saved.action, 'calificacion');
   assert.equal(saved.linea, 'Empresas');
@@ -65,6 +68,8 @@ test('qualified company lead is saved with its line, labels and getforth.ai sour
   assert.equal(saved.calificado, true);
   assert.equal(saved.prioridad, true);
   assert.equal(saved.aplica, undefined);
+  assert.equal(saved.ip, '1.2.3.4');
+  assert.equal(saved.ua, 'UA');
 });
 
 test('exploring company is LeadNoCalificado; program answers are rejected on this line', async () => {
@@ -89,4 +94,17 @@ test('program leads keep their old shape (no line, no fuente)', async () => {
   assert.equal(res.agenda[0].linea, undefined);
   assert.equal(res.agenda[0].fuente, undefined);
   assert.equal(res.agenda[0].aplica, 'Soy dueño y en mi propia empresa');
+  assert.deepEqual(res.pixels, ['123']);
+  assert.equal(res.agenda[0].ip, undefined);
+});
+
+test('without the Forth token configured, company events are not sent to the program pixel', async () => {
+  const saved = { id: process.env.META_CAPI_TOKEN_EMPRESAS };
+  delete process.env.META_CAPI_TOKEN_EMPRESAS;
+  try {
+    const res = await run({ ...lead, step: 'calificacion' });
+    assert.deepEqual(res.body, { ok: true, qualified: true });
+    assert.deepEqual(res.pixels, []);
+    assert.equal(res.agenda[0].evento_meta, undefined);
+  } finally { process.env.META_CAPI_TOKEN_EMPRESAS = saved.id; }
 });

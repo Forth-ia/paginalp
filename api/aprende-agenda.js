@@ -50,12 +50,13 @@ module.exports = async function (req, res) {
   if (result.ya_agendado) return res.status(200).json({ ok: true, ya_agendado: true, cita: result.cita, ...nombre });
   // Con el link solo llega el email: el nombre y el WhatsApp para Meta salen del Sheets.
   if (directo) { lead.nombre = result.nombre || ''; lead.telefonoMeta = phoneForMeta(result.telefono, result.pais); }
+  const linea = !directo && data.linea === 'empresas' ? 'empresas' : '';
   // El lead ve su confirmación ya; Meta y los correos (closer y lead) salen justo después.
   const followUp = () => Promise.allSettled([
     sendEvent({
       name: 'Schedule', id: lead.event_id, req, url: lead.source_url,
       person: { email: lead.email, nombre: lead.nombre, telefonoMeta: lead.telefonoMeta, fbp: lead.fbp, fbc: lead.fbc },
-      custom: { content_name: directo ? 'agendar' : 'aprende' }
+      custom: { content_name: directo ? 'agendar' : linea || 'aprende' }, linea
     }).catch(error => console.error('aprende_agenda_meta_failed', { error: error.message })),
     callAgenda('avisar_cita', { email: lead.email }).catch(error => console.error('aprende_agenda_mail_failed', { error: error.message }))
   ]);
