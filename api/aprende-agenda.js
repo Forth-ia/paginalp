@@ -9,8 +9,10 @@ const { readToken } = require('./_lib/booking-link.js');
 module.exports = async function (req, res) {
   if (req.method === 'GET') {
     try {
-      // ?p=1: lead prioritario, solo horarios del closer principal.
-      const result = await callAgenda('horarios', { prioridad: queryParam(req, 'p') === '1' });
+      // ?p=1: lead prioritario, solo horarios del closer principal (si no tiene, los de todos).
+      // ?p=2: empresas (getforth.ai), siempre y solo los del closer principal.
+      const p = queryParam(req, 'p');
+      const result = await callAgenda('horarios', { prioridad: p === '1', soloPrincipal: p === '2' });
       if (!result.ok) throw new Error(result.error);
       // El CDN de Vercel la sirve sin esperar a Apps Script (1-3 s por consulta). Si un horario
       // ya se ocupó, agendar responde 409 y la página recarga los horarios.

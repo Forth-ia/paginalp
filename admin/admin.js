@@ -301,7 +301,7 @@
             ? '<dt>Cargo</dt><dd>' + esc(l.cargo || '—') + '</dd>' +
               '<dt>Inversión mensual</dt><dd>' + esc(l.presupuesto || '—') + '</dd>' +
               '<dt>Cuándo pueden empezar</dt><dd>' + esc(l.inicio || '—') + '</dd>' +
-              '<dt>Proceso que les quita tiempo</dt><dd>' + esc(l.reto || '—') + '</dd>'
+              '<dt>Qué quiere implementar con IA</dt><dd>' + esc(l.reto || '—') + '</dd>'
             : '<dt>Dónde aplicará IA</dt><dd>' + esc(l.aplica || '—') + '</dd>' +
               '<dt>Cuándo empieza</dt><dd>' + esc(l.inicio || '—') + '</dd>' +
               '<dt>Inversión</dt><dd>' + esc(l.inversion || '—') + '</dd>' +

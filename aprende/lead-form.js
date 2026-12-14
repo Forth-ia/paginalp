@@ -205,9 +205,11 @@
   // sola vez y antes de que la persona termine el formulario. force: saltar el caché (409).
   var slotsReq = {}, prioritySlots = false;
   function loadSlots(force, prio) {
-    var key = prio ? 'p' : 'g';
+    // Empresas: las llamadas son solo con el closer principal, califique como prioritario o no.
+    if (LINEA === 'empresas') prio = 'principal';
+    var key = prio === 'principal' ? 'e' : prio ? 'p' : 'g';
     if (slotsReq[key] && !force) return slotsReq[key];
-    var qs = [prio ? 'p=1' : '', force ? 't=' + Date.now() : ''].filter(Boolean).join('&');
+    var qs = [prio === 'principal' ? 'p=2' : prio ? 'p=1' : '', force ? 't=' + Date.now() : ''].filter(Boolean).join('&');
     var req = fetch('/api/aprende-agenda' + (qs ? '?' + qs : ''))
       .then(function (r) { if (!r.ok) throw new Error('slots'); return r.json(); })
       .then(function (r) { return r.slots || []; });

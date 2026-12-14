@@ -318,15 +318,17 @@ function listar_() {
 /* ---------------------------- horarios ---------------------------- */
 
 function horarios_(d) {
-  var prioridad = Boolean(d && d.prioridad);
-  var clave = prioridad ? 'horarios_prioridad' : 'horarios';
+  // soloPrincipal: empresas (getforth.ai), las llamadas son solo con el closer principal (Luciano).
+  var soloPrincipal = Boolean(d && d.soloPrincipal);
+  var prioridad = soloPrincipal || Boolean(d && d.prioridad);
+  var clave = soloPrincipal ? 'horarios_principal' : prioridad ? 'horarios_prioridad' : 'horarios';
   var cache = CacheService.getScriptCache();
   var guardado = cache.get(clave);
   if (guardado) return JSON.parse(guardado);
   var libres = ventana_(new Date()).libres;
   var slots = Object.keys(libres).filter(function (s) { return !prioridad || libres[s].indexOf(AG.prioritario) !== -1; }).sort();
   // Si el closer principal no tiene espacio en la ventana, el prioritario ve los de todos.
-  if (prioridad && !slots.length) slots = Object.keys(libres).sort();
+  if (prioridad && !soloPrincipal && !slots.length) slots = Object.keys(libres).sort();
   var resultado = { ok: true, zona: AG.zona, duracion: AG.duracionMin, slots: slots };
   cache.put(clave, JSON.stringify(resultado), 60);
   return resultado;
@@ -490,7 +492,9 @@ function agendar_(d) {
     var libres = ventana_(new Date()).libres[inicio.toISOString()] || [];
     if (!libres.length) { resultado = { ok: false, error: 'no_disponible' }; return; }
 
-    var closer = lead.prioridad === 'Alta' && libres.indexOf(AG.prioritario) !== -1
+    // Empresas: la llamada es solo con el closer principal (Luciano).
+    if (lead.linea === 'Empresas' && libres.indexOf(AG.prioritario) === -1) { resultado = { ok: false, error: 'no_disponible' }; return; }
+    var closer = (lead.prioridad === 'Alta' || lead.linea === 'Empresas') && libres.indexOf(AG.prioritario) !== -1
       ? AG.closers.filter(function (c) { return c.email === AG.prioritario; })[0]
       : elegirCloser_(libres);
     var fin = new Date(inicio.getTime() + AG.duracionMin * 60000);
@@ -548,7 +552,7 @@ function descripcionCita_(lead) {
   var contacto = ['Nombre: ' + lead.nombre, 'Email: ' + lead.email, 'WhatsApp: ' + lead.telefono + (lead.pais ? ' (' + lead.pais + ')' : ''), ''];
   var respuestas = lead.linea === 'Empresas'
     ? ['Cargo: ' + lead.cargo, 'Inversión mensual: ' + lead.presupuesto,
-       '¿Cuándo pueden empezar? ' + lead.inicio, 'Proceso que les quita tiempo: ' + lead.reto, '']
+       '¿Cuándo pueden empezar? ' + lead.inicio, 'Qué quiere implementar con IA: ' + lead.reto, '']
     : ['¿Dónde aplicará IA? ' + lead.aplica, '¿Cuándo quiere empezar? ' + lead.inicio,
        'Inversión: ' + lead.inversion, 'Principal reto: ' + lead.reto, ''];
   return [lead.linea === 'Empresas' ? 'Lead de empresa (getforth.ai)' : 'Lead de lucianomusella.com/aprende', '']
