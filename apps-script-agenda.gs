@@ -94,7 +94,7 @@ var COLUMNAS_MAESTRO = [
   ['Pop-up', 'popup_formulario'], ['Prioridad pop-up', 'prioridad_popup'], ['Agendó desde', 'agendo_desde'],
   ['¿Quién eres?', 'perfil'],
   // Agenda para empresas (getforth.ai): la línea y sus respuestas. "¿Cuándo quiere empezar?" es la misma columna.
-  ['Línea', 'linea'], ['Cargo', 'cargo'], ['Tamaño empresa', 'tamano'], ['Área a mejorar', 'area']
+  ['Línea', 'linea'], ['Cargo', 'cargo'], ['Inversión mensual (empresas)', 'presupuesto']
 ].concat(COLUMNAS_POPUP);
 
 // Pestañas donde trabaja el agente (ver encabezado).
@@ -136,7 +136,7 @@ var COLUMNAS_PAGINA = [
   ['Asistencia', 'asistencia'], ['Venta', 'venta'], ['Valor venta', 'valor'], ['Moneda', 'moneda'],
   ['utm_source', 'utm_source'], ['utm_medium', 'utm_medium'], ['utm_campaign', 'utm_campaign'],
   ['utm_content', 'utm_content'], ['utm_term', 'utm_term'], ['ID anuncio', 'utm_id'], ['Fuente', 'fuente'], ['Agendó desde', 'agendo_desde'],
-  ['Línea', 'linea'], ['Cargo', 'cargo'], ['Tamaño empresa', 'tamano'], ['Área a mejorar', 'area']
+  ['Línea', 'linea'], ['Cargo', 'cargo'], ['Inversión mensual (empresas)', 'presupuesto']
 ];
 
 // Estados que una nueva visita al formulario no debe pisar.
@@ -240,7 +240,7 @@ function calificacion_(d) {
     var actual = leerFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email);
     var campos = camposBase_(d);
     if (d.linea === 'Empresas') {
-      campos.cargo = d.cargo; campos.tamano = d.tamano; campos.area = d.area;
+      campos.cargo = d.cargo; campos.presupuesto = d.presupuesto;
     } else {
       campos.aplica = d.aplica; campos.inversion = d.inversion;
     }
@@ -547,8 +547,8 @@ function citaDe_(lead) {
 function descripcionCita_(lead) {
   var contacto = ['Nombre: ' + lead.nombre, 'Email: ' + lead.email, 'WhatsApp: ' + lead.telefono + (lead.pais ? ' (' + lead.pais + ')' : ''), ''];
   var respuestas = lead.linea === 'Empresas'
-    ? ['Cargo: ' + lead.cargo, 'Tamaño de la empresa: ' + lead.tamano, 'Área a mejorar: ' + lead.area,
-       '¿Cuándo quieren empezar? ' + lead.inicio, 'Proceso que les quita tiempo: ' + lead.reto, '']
+    ? ['Cargo: ' + lead.cargo, 'Inversión mensual: ' + lead.presupuesto,
+       '¿Cuándo pueden empezar? ' + lead.inicio, 'Proceso que les quita tiempo: ' + lead.reto, '']
     : ['¿Dónde aplicará IA? ' + lead.aplica, '¿Cuándo quiere empezar? ' + lead.inicio,
        'Inversión: ' + lead.inversion, 'Principal reto: ' + lead.reto, ''];
   return [lead.linea === 'Empresas' ? 'Lead de empresa (getforth.ai)' : 'Lead de lucianomusella.com/aprende', '']

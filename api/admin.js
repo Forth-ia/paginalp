@@ -8,7 +8,7 @@ const CURRENCIES = ['USD', 'COP'];
 // Campos que el panel muestra; fbp/fbc se quedan en el servidor.
 const VISIBLE = ['email', 'creado', 'nombre', 'telefono', 'pais', 'estado', 'calificado', 'prioridad', 'aplica', 'inicio', 'inversion', 'reto',
   'cita', 'cita_inicio', 'closer', 'meet', 'asistencia', 'venta', 'valor', 'moneda', 'eventos_meta', 'marcado_por',
-  'utm_source', 'utm_campaign', 'utm_content'];
+  'utm_source', 'utm_campaign', 'utm_content', 'linea', 'cargo', 'presupuesto'];
 const visible = lead => Object.fromEntries(VISIBLE.map(k => [k, lead[k] || '']));
 
 // /api/admin?a=login|logout|me|list|mark
@@ -50,6 +50,8 @@ module.exports = async function (req, res) {
 
 // Valor que se le reporta a Meta por un "buen lead" si el closer no escribe uno (precio del programa).
 const BUEN_LEAD_VALOR = 500;
+// Lo mismo para empresas (getforth.ai): el ticket mensual ideal de Forth.
+const BUEN_LEAD_VALOR_EMPRESAS = 1500;
 
 // Asistencia -> ShowUp / NoShow. Venta o buen lead con valor -> Purchase. No calificado en la
 // llamada -> LeadNoCalificado. Todo por servidor
@@ -96,6 +98,12 @@ async function mark(req, res, user) {
   const found = await callAgenda('lead', { email });
   if (!found.ok) return res.status(404).json({ ok: false });
   const lead = found.lead;
+  // Leads de getforth.ai: a Meta le llegan como "empresas" y con el valor de empresas.
+  const empresa = lead.linea === 'Empresas';
+  if (empresa && event && event.custom && event.custom.content_name === 'programa-ia') {
+    event.custom.content_name = 'empresas';
+    if (data.venta === 'Buen lead' && !(Number(data.valor) > 0)) event.custom.value = BUEN_LEAD_VALOR_EMPRESAS;
+  }
   // Corrige un "No calificado" marcado por error: al volver a marcar asistencia deja de serlo.
   if (data.asistencia && lead.venta === 'No calificado') campos.venta = '';
   let sent;
@@ -112,6 +120,7 @@ async function mark(req, res, user) {
   }
   const result = await callAgenda('marcar', { email, campos, evento_meta: sent });
   if (!result.ok) throw new Error(result.error);
-  await notifyAgent(email, campos.estado);
+  // El agente de WhatsApp todavía no tiene flujo de empresas: solo se le avisa de los del programa.
+  if (!empresa) await notifyAgent(email, campos.estado);
   return res.status(200).json({ ok: true, lead: visible(result.lead), meta: event ? Boolean(sent) : null });
 }

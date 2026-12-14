@@ -12,7 +12,7 @@ const contact = {
   event_id: 'lead-abc12345', source_url: 'https://getforth.ai/empresas/agenda/?utm_source=fb',
   fbp: 'fb.1.1700000000000.123456', utm: { utm_source: 'fb' }
 };
-const empresa = { cargo: 'dueno', tamano: '11_50', area: 'finanzas', inicio: 'ya' };
+const empresa = { cargo: 'dueno', presupuesto: '1000_3000', inicio: 'ya' };
 const lead = { ...contact, ...empresa, reto: 'Conciliaciones bancarias', linea: 'empresas' };
 
 function response() {
@@ -35,12 +35,15 @@ async function run(body) {
   } finally { global.fetch = original; console.error = originalError; }
 }
 
-test('only "just exploring" disqualifies; decision makers in 11+ companies are priority', () => {
+test('"just exploring" or under USD 1.000/month disqualifies; deciders starting soon are priority', () => {
   assert.equal(empresas.qualify(empresa), true);
-  assert.equal(empresas.qualify({ ...empresa, cargo: 'otro', tamano: '1_10', area: 'no_claro', inicio: '2_3_meses' }), true);
+  assert.equal(empresas.qualify({ ...empresa, cargo: 'otro', inicio: '2_3_meses' }), true);
+  assert.equal(empresas.qualify({ ...empresa, presupuesto: 'mas_5000' }), true);
   assert.equal(empresas.qualify({ ...empresa, inicio: 'explorando' }), false);
+  assert.equal(empresas.qualify({ ...empresa, presupuesto: 'menos_1000' }), false);
   assert.equal(empresas.priority(empresa), true);
-  assert.equal(empresas.priority({ ...empresa, tamano: '1_10' }), false);
+  assert.equal(empresas.priority({ ...empresa, cargo: 'gerente', inicio: 'este_mes' }), true);
+  assert.equal(empresas.priority({ ...empresa, presupuesto: 'menos_1000' }), false);
   assert.equal(empresas.priority({ ...empresa, cargo: 'lider' }), false);
   assert.equal(empresas.priority({ ...empresa, inicio: '2_3_meses' }), false);
 });
@@ -56,8 +59,8 @@ test('qualified company lead is saved with its line, labels and getforth.ai sour
   assert.equal(saved.linea, 'Empresas');
   assert.equal(saved.fuente, 'Web · Empresas (getforth.ai)');
   assert.equal(saved.cargo, 'Dueño, socio o CEO');
-  assert.equal(saved.tamano, '11 a 50');
-  assert.equal(saved.area, 'Finanzas, contabilidad o cartera');
+  assert.equal(saved.presupuesto, 'USD 1.000 a 3.000 al mes');
+  assert.equal(saved.tamano, undefined);
   assert.equal(saved.inicio, 'Lo antes posible');
   assert.equal(saved.calificado, true);
   assert.equal(saved.prioridad, true);

@@ -12,6 +12,14 @@
   var FULL_MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
   var MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
+  // getforth.ai/admin muestra solo los leads de empresas; lucianomusella.com/admin, los del programa.
+  var EMPRESAS = /(^|\.)getforth\.ai$/.test(location.hostname);
+  if (EMPRESAS) {
+    d.title = 'Agenda de llamadas | Forth Empresas';
+    var loginTitle = d.querySelector('#loginForm h1'); if (loginTitle) loginTitle.textContent = 'Agenda de llamadas · Empresas';
+    var brand = d.querySelector('.brand'); if (brand) brand.innerHTML = '<b class="brand__logo">Forth</b> Empresas';
+  }
+  function ofThisSite(l) { return EMPRESAS ? l.linea === 'Empresas' : l.linea !== 'Empresas'; }
   var leads = [], busy = {}, hidden = {}, query = '', selected = '', sideTab = 'marcar';
   var view = matchMedia('(max-width: 700px)').matches ? 'day' : 'week';
   var anchor = dayKey(Date.now()), miniMonth = anchor.slice(0, 7);
@@ -66,7 +74,7 @@
     api('list').then(function (r) {
       if (r.status === 401) return showLogin();
       if (!r.ok) { toast('No se pudo cargar la agenda. Intenta de nuevo.'); return; }
-      leads = r.leads; render();
+      leads = r.leads.filter(ofThisSite); render();
       if (scrollToNow) scrollNow();
     }, function () { toast('Sin conexión. Intenta de nuevo.'); });
   }
@@ -289,10 +297,15 @@
         '</div>' +
         result +
         '<div class="cols"><div class="box"><h3>Respuestas</h3><dl>' +
-          '<dt>Dónde aplicará IA</dt><dd>' + esc(l.aplica || '—') + '</dd>' +
-          '<dt>Cuándo empieza</dt><dd>' + esc(l.inicio || '—') + '</dd>' +
-          '<dt>Inversión</dt><dd>' + esc(l.inversion || '—') + '</dd>' +
-          '<dt>Reto</dt><dd>' + esc(l.reto || '—') + '</dd>' +
+          (l.linea === 'Empresas'
+            ? '<dt>Cargo</dt><dd>' + esc(l.cargo || '—') + '</dd>' +
+              '<dt>Inversión mensual</dt><dd>' + esc(l.presupuesto || '—') + '</dd>' +
+              '<dt>Cuándo pueden empezar</dt><dd>' + esc(l.inicio || '—') + '</dd>' +
+              '<dt>Proceso que les quita tiempo</dt><dd>' + esc(l.reto || '—') + '</dd>'
+            : '<dt>Dónde aplicará IA</dt><dd>' + esc(l.aplica || '—') + '</dd>' +
+              '<dt>Cuándo empieza</dt><dd>' + esc(l.inicio || '—') + '</dd>' +
+              '<dt>Inversión</dt><dd>' + esc(l.inversion || '—') + '</dd>' +
+              '<dt>Reto</dt><dd>' + esc(l.reto || '—') + '</dd>') +
         '</dl></div>' +
         '<div class="box"><h3>Contacto y origen</h3><dl>' +
           '<dt>Email</dt><dd>' + esc(l.email) + '</dd>' +

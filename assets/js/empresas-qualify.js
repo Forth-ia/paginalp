@@ -13,29 +13,17 @@
         otro: 'Otro cargo'
       }
     },
-    tamano: {
-      label: '¿Cuántas personas trabajan en la empresa?',
+    presupuesto: {
+      label: '¿Qué inversión mensual tienen pensada para este proyecto?',
       options: {
-        '1_10': '1 a 10',
-        '11_50': '11 a 50',
-        '51_200': '51 a 200',
-        '201_mas': 'Más de 200'
-      }
-    },
-    area: {
-      label: '¿En qué área quiere aplicar IA primero?',
-      options: {
-        atencion: 'Atención al cliente',
-        ventas: 'Ventas y seguimiento comercial',
-        finanzas: 'Finanzas, contabilidad o cartera',
-        operaciones: 'Operaciones, inventario o compras',
-        personas: 'Recursos humanos o nómina',
-        capacitacion: 'Capacitar a nuestro equipo en IA',
-        no_claro: 'Todavía no lo tenemos claro'
+        menos_1000: 'Menos de USD 1.000 al mes',
+        '1000_3000': 'USD 1.000 a 3.000 al mes',
+        '3000_5000': 'USD 3.000 a 5.000 al mes',
+        mas_5000: 'Más de USD 5.000 al mes'
       }
     },
     inicio: {
-      label: '¿Cuándo quieren empezar?',
+      label: '¿Cuándo pueden empezar?',
       options: {
         ya: 'Lo antes posible',
         este_mes: 'Este mes',
@@ -54,16 +42,16 @@
     ['España', '34'], ['Estados Unidos', '1']
   ];
 
-  // Calificado = quiere empezar en los próximos meses. El diagnóstico es gratis: cargo, tamaño y
-  // área no descalifican, son contexto para la llamada y para el agente.
+  // Calificado = puede empezar en los próximos meses y piensa invertir USD 1.000 al mes o más
+  // (el ticket ideal de Forth es ~USD 1.500 al mes). El cargo no descalifica.
   function qualify(a) {
-    return a.inicio !== 'explorando';
+    return a.inicio !== 'explorando' && a.presupuesto !== 'menos_1000';
   }
 
-  // Prioritario: quien decide (dueño o gerente), empresa de 11 personas o más y quiere empezar ya.
+  // Prioritario: quien decide (dueño o gerente) y puede empezar este mes o antes.
   // Solo ve los horarios de admin@getforth.ai y le llega un aviso por correo al calificar.
   function priority(a) {
-    return qualify(a) && (a.cargo === 'dueno' || a.cargo === 'gerente') && a.tamano !== '1_10' &&
+    return qualify(a) && (a.cargo === 'dueno' || a.cargo === 'gerente') &&
       (a.inicio === 'ya' || a.inicio === 'este_mes');
   }
 
