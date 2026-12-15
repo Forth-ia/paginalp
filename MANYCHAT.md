@@ -838,3 +838,25 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/mapa-5-agentes-contenido/
 
 La distinción depende de la URL enviada.
+
+
+## Instala y usa el skill para Editar Reels con Claude
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/editar-reels-claude/
+
+Exige nombre, correo, celular y la pregunta "¿Quién eres?" (Dueño de negocio, Quiero
+emprender, Trabajo en una empresa y quiero implementar IA en sus procesos, Estoy
+aprendiendo IA u Otro). La respuesta queda en la columna "¿Quién eres?" de MAESTRO y de
+"ManyChat - Orgánicos". Muestra la guía de fondo sin permitir interactuar con ella ni
+cerrar el formulario. Solo redirige después de confirmar el guardado, con fuente
+`ManyChat · Instala y usa el skill para Editar Reels con Claude`. La guía abre con un botón
+grande para descargar `editar-reels-claude.zip` (servido en
+https://www.lucianomusella.com/recursos/editar-reels-claude.zip).
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/editar-reels-claude/
+
+La distinción depende de la URL enviada.

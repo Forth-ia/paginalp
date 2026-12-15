@@ -33,6 +33,53 @@
  },
  "resources": [
 {
+  "id": "editar-reels-claude",
+  "slug": "editar-reels-claude",
+  "title": "Instala y usa el skill para Editar Reels con Claude",
+  "category": "contenido",
+  "secondary": [
+    "claude",
+    "creativo"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Descarga el skill y deja que Claude Code edite tus reels: corta silencios y tomas falsas, pone subtítulos, motion graphics, zooms, efectos y música, y deja el audio listo para Instagram y TikTok.",
+  "what_you_get": [
+    "El skill editar-reels-claude listo para descargar (.zip)",
+    "Cómo instalarlo con un mensaje o a mano",
+    "El mensaje para comprobar tu equipo e instalar lo que falta",
+    "Cómo editar tu primer reel por pasadas, con vista previa en cada una",
+    "La revisión final antes de publicar"
+  ],
+  "ideal_for": [
+    "Creadores que graban reels y no quieren editarlos a mano",
+    "Negocios que publican video corto en Instagram y TikTok"
+  ],
+  "includes": [
+    "Skill descargable (.zip)",
+    "6 pasos",
+    "Mensajes listos para copiar",
+    "Problemas frecuentes"
+  ],
+  "tools": [
+    "Claude Code",
+    "ffmpeg",
+    "Whisper"
+  ],
+  "words": 900,
+  "read_min": 5,
+  "related_tutorials": [],
+  "related_resources": [
+    "mapa-5-agentes-contenido",
+    "3-sistemas-ia-contenido"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview",
+  "download": "/recursos/editar-reels-claude.zip"
+},
+{
   "id": "mapa-5-agentes-contenido",
   "slug": "mapa-5-agentes-contenido",
   "title": "El mapa de mis 5 agentes de contenido",
