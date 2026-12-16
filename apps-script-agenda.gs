@@ -517,12 +517,12 @@ function agendar_(d) {
       estado: 'Agendado', cita: Utilities.formatDate(inicio, AG.zona, 'dd/MM/yyyy HH:mm'),
       cita_inicio: inicio.toISOString(), closer: closer.email, meet: evento.hangoutLink || '',
       evento_calendario: evento.id, recordatorio_24h: '', recordatorio_1h: '',
-      agendo_desde: d.directo ? 'Link directo' : '/aprende'
+      agendo_desde: d.directo ? 'Link directo' : lead.linea === 'Empresas' ? 'getforth.ai/agenda' : '/aprende'
     };
     if (d.evento_meta) campos.eventos_meta_agregar = d.evento_meta;
     escribirFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email, campos);
     ubicarEnPagina_(d.email, HOJA_AGENDADOS);
-    CacheService.getScriptCache().removeAll(['horarios', 'horarios_prioridad']);
+    CacheService.getScriptCache().removeAll(['horarios', 'horarios_prioridad', 'horarios_principal']);
     Object.keys(campos).forEach(function (k) { lead[k] = campos[k]; });
     resultado = Object.assign({ ok: true, cita: citaDe_(lead) }, contacto);
     // avisos_aparte: Vercel responde al lead primero y pide los correos con "avisar_cita".
@@ -680,7 +680,7 @@ function sincronizarCitas_() {
       }
     });
   });
-  if (cambios.length) CacheService.getScriptCache().removeAll(['horarios', 'horarios_prioridad']);
+  if (cambios.length) CacheService.getScriptCache().removeAll(['horarios', 'horarios_prioridad', 'horarios_principal']);
   console.log('Citas al día con el calendario: ' + cambios.length + ' cambios');
 }
 
@@ -716,7 +716,7 @@ function instalar() {
 // (la primera vez pide autorizar la conexión a getforth).
 function probarCalendarios() {
   var ocupado = ocupadoPorCloser_(new Date(), new Date(Date.now() + 7 * 86400000));
-  CacheService.getScriptCache().removeAll(['calendarios_panel', 'horarios', 'horarios_prioridad']);
+  CacheService.getScriptCache().removeAll(['calendarios_panel', 'horarios', 'horarios_prioridad', 'horarios_principal']);
   var panel = calendariosPanel_();
   var estado = {};
   AG.closers.forEach(function (c) {
