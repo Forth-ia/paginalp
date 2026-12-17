@@ -33,6 +33,51 @@
  },
  "resources": [
 {
+  "id": "automatizar-trabajo-claude",
+  "slug": "automatizar-trabajo-claude",
+  "title": "Cómo automatizar tu trabajo con Claude",
+  "category": "claude",
+  "secondary": [
+    "agentes",
+    "negocio"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Las 3 piezas de toda automatización (rutinas, skills y app de escritorio) y 6 pasos para construirla, convertirla en skill, mejorarla y decidir si vale la pena, con 9 prompts listos para copiar.",
+  "what_you_get": [
+    "Las 3 piezas de toda automatización: disparador, lógica y monitoreo",
+    "El prompt para probar rápido si se puede automatizar",
+    "Cómo convertirla en skill para que la rutina se actualice sola",
+    "4 formas de mejorarla: calibrar, nuevas funciones, formato y autocorrección",
+    "Cómo prepararla para escalar y qué vale la pena automatizar"
+  ],
+  "ideal_for": [
+    "Profesionales que repiten las mismas tareas cada semana",
+    "Negocios que quieren automatizar procesos con Claude"
+  ],
+  "includes": [
+    "3 piezas",
+    "6 pasos",
+    "9 prompts listos para copiar"
+  ],
+  "tools": [
+    "Claude",
+    "Rutinas de Claude",
+    "Skills"
+  ],
+  "words": 700,
+  "read_min": 4,
+  "related_tutorials": [],
+  "related_resources": [
+    "mapa-5-agentes-contenido",
+    "servicio-con-ia-3-piezas"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "editar-reels-claude",
   "slug": "editar-reels-claude",
   "title": "Instala y usa el skill para Editar Reels con Claude",

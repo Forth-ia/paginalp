@@ -1484,3 +1484,24 @@ test('Editar Reels con Claude requires contact fields, a valid "¿Quién eres?" 
     assert.equal(success.body.redirect, '/recursos/editar-reels-claude/');
   } finally { global.fetch = original; }
 });
+
+test('Automatizar tu trabajo con Claude requires contact fields, a valid "¿Quién eres?" answer and confirmed storage', async () => {
+  const original = global.fetch;
+  const sent = [];
+  global.fetch = async (_, options) => { sent.push(JSON.parse(options.body)); return { ok: true, json: async () => ({ ok: true }) }; };
+  try {
+    const body = { ...valid, resource: 'automatizar-trabajo-claude', perfil: 'empresa' };
+    for (const field of ['nombre', 'email', 'telefono', 'perfil']) {
+      const res = response();
+      await handler({ method: 'POST', body: { ...body, [field]: '' } }, res);
+      assert.equal(res.statusCode, 400);
+    }
+    assert.equal(sent.length, 0);
+    const success = response();
+    await handler({ method: 'POST', body }, success);
+    assert.equal(success.statusCode, 200);
+    assert.equal(sent[0].fuente, 'ManyChat · Cómo automatizar tu trabajo con Claude');
+    assert.equal(sent[0].perfil, 'Trabajo en una empresa y quiero implementar IA en sus procesos');
+    assert.equal(success.body.redirect, '/recursos/automatizar-trabajo-claude/');
+  } finally { global.fetch = original; }
+});
