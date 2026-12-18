@@ -33,6 +33,50 @@
  },
  "resources": [
 {
+  "id": "sistema-operativo-agentes-ia",
+  "slug": "sistema-operativo-agentes-ia",
+  "title": "Cómo crear tu propio sistema operativo de agentes de IA (Content OS)",
+  "category": "agentes",
+  "secondary": [
+    "claude"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Construye con Claude Code una plataforma web con tus agentes de IA en un solo lugar: oficina 3D (Bot City), Brain, Skills, workflows con aprobaciones y control de costos. 7 prompts listos para copiar.",
+  "what_you_get": [
+    "Cómo preparar la app de escritorio de Claude y la carpeta del proyecto",
+    "Prompt 1 y 2: base, dashboard, datos de demo, agentes y AI Hub",
+    "Prompt 3 y 4: Brain, Skills, workflows, aprobaciones y Bot City 3D",
+    "Prompt 5 y 6: el workflow De prospecto a propuesta, tools, analytics y conexiones",
+    "Prompt 7: Presentation Mode, pruebas, documentación y cómo publicarlo o conectarlo a IA real"
+  ],
+  "ideal_for": [
+    "Empresas que quieren gestionar un equipo de agentes de IA",
+    "Creadores y consultores que quieren mostrar un sistema de agentes en video"
+  ],
+  "includes": [
+    "18 pasos",
+    "7 prompts listos para copiar",
+    "Revisión después de cada prompt"
+  ],
+  "tools": [
+    "Claude Code",
+    "App de escritorio de Claude",
+    "Next.js"
+  ],
+  "words": 2600,
+  "read_min": 12,
+  "related_tutorials": [],
+  "related_resources": [
+    "ejercito-7-agentes-contenido",
+    "empresa-agentes-ia-relay"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "ejercito-7-agentes-contenido",
   "slug": "ejercito-7-agentes-contenido",
   "title": "El ejército de 7 agentes que crea contenido por ti",

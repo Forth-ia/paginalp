@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cómo crear tu propio sistema operativo de agentes de IA (Content OS) | Forth · Luciano Musella</title><meta name="description" content="Construye con Claude Code una plataforma web con tus agentes de IA en un solo lugar: oficina 3D (Bot City), Brain, Skills, workflows con aprobaciones y control de costos. 7 prompts listos para copiar."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/forth.css">
+<link rel="stylesheet" href="/assets/css/guia-visual.css">
+<link rel="canonical" href="https://www.lucianomusella.com/recursos/sistema-operativo-agentes-ia/">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/img/brand/icon-192.png"><link rel="apple-touch-icon" href="/assets/img/brand/icon-192.png">
+<meta property="og:url" content="https://www.lucianomusella.com/recursos/sistema-operativo-agentes-ia/"><meta property="og:site_name" content="Luciano Musella · Forth"><meta property="og:locale" content="es_CO"><meta property="og:image" content="https://www.lucianomusella.com/assets/img/brand/og-luciano-musella.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.lucianomusella.com/assets/img/brand/og-luciano-musella.jpg">
+</head><body class="gv" data-lead-popup="off" data-page="resource" data-page-props='{"resource":"sistema-operativo-agentes-ia","category":"agentes","type":"guia-paso-a-paso"}'>
+<a class="sr" href="#main">Ir al contenido</a><header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="nav__brand" href="/" aria-label="Forth, inicio">Forth</a>
+    <ul class="nav__links"><li><a href="/#servicios">Empresas</a></li><li><a href="/programa/">Programa</a></li><li><a href="/tutoriales/">Tutoriales</a></li><li><a href="/recursos/">Recursos</a></li><li><a class="nav__free" href="/biblioteca/">Aprende gratis</a></li></ul>
+    <div class="nav__cta">
+      <a class="btn btn--accent btn--sm" href="/agenda/" data-track="agenda_click" data-track-props='{"from": "nav"}'><span class="btn__t">Agenda tu llamada</span></a>
+      <button class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu"><nav class="wrap"><div class="menu__list"><a href="/">Inicio</a><a href="/#servicios">Empresas</a><a href="/programa/">Programa</a><a href="/tutoriales/">Tutoriales</a><a href="/recursos/">Recursos</a><a href="/biblioteca/">Aprende gratis</a></div><div class="menu__foot"><a class="btn btn--light" href="/agenda/" data-track="agenda_click" data-track-props='{"from": "menu"}'><span class="btn__t">Agenda tu llamada</span></a></div></nav></div><main id="main"><div class="progress" aria-hidden="true"></div>
+<section class="gv-hero" data-bg="ink"><div class="gv-wrap gv-hero__grid">
+<div><nav class="gv-crumbs" aria-label="Ruta"><a href="/recursos/">Recursos</a><span>/</span><a href="/recursos/?c=agentes">Agentes</a></nav>
+<h1>Crea tu propio sistema operativo <em>de agentes de IA.</em></h1>
+<p class="gv-hero__lead">Una plataforma web con todos tus agentes en un solo lugar: oficina 3D de agentes (Bot City), cerebro de conocimiento (Brain), biblioteca de Skills, workflows con aprobaciones y control de costos. La construyes con Claude Code pegando 7 prompts.</p>
+<div class="gv-hero__cta"><a class="gv-btn gv-btn--solid" href="#antes">Empezar</a><a class="gv-btn gv-btn--line" href="#prompt-1">Ir a los prompts</a></div></div>
+<div class="gv-mock" aria-label="Los 7 prompts"><div class="gv-mock__bar"><span class="gv-mock__name"><span class="gv-mock__dot"></span>Content OS</span><span class="gv-mock__pill">7 prompts · Modo Demo</span></div><table><thead><tr><th>Prompt</th><th>Qué construye</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>Base, diseño, dashboard y datos de demo</td></tr><tr><td><strong>2</strong></td><td>Agentes, plantillas, tareas y AI Hub</td></tr><tr><td><strong>3</strong></td><td>Brain (cerebro de conocimiento) y Skills</td></tr><tr><td><strong>4</strong></td><td>Workflows, aprobaciones y Bot City 3D</td></tr><tr><td><strong>5</strong></td><td>El workflow "De prospecto a propuesta"</td></tr><tr><td><strong>6</strong></td><td>Tools, tracker, analytics y conexiones</td></tr><tr><td><strong>7</strong></td><td>Presentation Mode, pruebas y documentación</td></tr></tbody></table><div class="gv-mock__foot"><b>✓</b> Funciona sin API keys y sin pagar nada</div></div>
+</div></section>
+<section class="gv-body" data-bg="paper"><div class="gv-wrap"><div class="gv-col" data-resource="sistema-operativo-agentes-ia">
+<section class="gv-sec" id="antes"><h2>Antes de empezar</h2>
+<p class="gv-sec__lead"><strong>Funciona en Modo Demo, sin API keys y sin pagar nada.</strong> Cuando lo conectes a IA real, deberás tener tu cuenta de Claude Code paga.</p>
+<div class="gv-cards gv-cards--2"><div class="gv-card"><h4>Qué vas a construir</h4><p>Bot City (oficina 3D de agentes), Brain, Skills Library, workflows con aprobaciones, AI Hub, analytics y control de costos. Todos los módulos comparten los mismos datos.</p></div><div class="gv-card"><h4>Cómo se usa esta guía</h4><p>Pegas un prompt, esperas a que Claude Code termine, revisas el resultado en el navegador y sigues con el siguiente. Siempre en la misma conversación.</p></div></div>
+</section>
+<section class="gv-sec" id="paso-1"><h2>Paso 1 · Descarga la app de escritorio de Claude</h2>
+<ol class="gv-steps">
+<li class="gv-step"><span class="gv-step__n">1</span><h3>Descárgala</h3><div class="gv-step__body"><p>Descarga la app de escritorio de Claude desde <a href="https://claude.ai/download" target="_blank" rel="noopener">claude.ai/download</a> e instálala.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">2</span><h3>Inicia sesión</h3><div class="gv-step__body"><p>Ábrela e inicia sesión con tu cuenta.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">3</span><h3>Entra a Claude Code</h3><div class="gv-step__body"><p>Entra a la sección de Claude Code (Code) dentro de la app.</p></div></li>
+</ol>
+</section>
+<section class="gv-sec" id="paso-2"><h2>Paso 2 · Crea la carpeta del proyecto</h2>
+<ol class="gv-steps">
+<li class="gv-step"><span class="gv-step__n">1</span><h3>Crea la carpeta</h3><div class="gv-step__body"><p>En tu computador, crea una carpeta vacía llamada <strong>forth-os</strong> (por ejemplo, en Documentos).</p></div></li>
+<li class="gv-step"><span class="gv-step__n">2</span><h3>Elígela en Claude Code</h3><div class="gv-step__body"><p>En Claude Code, elige esa carpeta como carpeta del proyecto.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">3</span><h3>Abre una conversación nueva</h3><div class="gv-step__body"><p>Ábrela dentro de esa carpeta. Todos los prompts se pegan en esa misma conversación.</p></div></li>
+</ol>
+</section>
+<section class="gv-sec" id="prompt-1"><h2>Paso 3 · Prompt 1: base, diseño y datos de demo</h2>
+<p class="gv-sec__lead">Pega este prompt en la conversación y presiona Enter. Crea el proyecto, el shell de la app, el Overview y el workspace de demo.</p>
+<div style="margin-top:16px"><div class="codeblock"><div class="codeblock__bar"><span>Prompt 1 · Base, diseño y datos de demo</span><button class="copy" type="button" aria-label="Copiar comando o prompt">Copiar</button></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Actúa como un equipo senior de desarrollo (Product Manager, Software Architect, Full-Stack Developer, AI Engineer, UI/UX Designer, 3D Web Developer, Security Engineer y QA).
+
+Vamos a construir "FORTH OS": un sistema operativo de agentes de inteligencia artificial para empresas. Es una plataforma web funcional, interactiva y visualmente impresionante, que se va a mostrar en un video público. No quiero un plan, una landing ni un dashboard estático: quiero el producto implementado.
+
+Visión: un centro de operaciones desde el cual una empresa puede usar distintos modelos de IA, crear agentes especializados y equipos de agentes, asignarles tareas, coordinar workflows, consultar el conocimiento de la empresa, conectar herramientas, crear Skills, aprobar acciones y controlar el costo de la IA. El usuario debe sentir que gestiona un equipo digital, no que usa otro chatbot. Todos los módulos comparten los mismos datos: no son páginas independientes.
+
+Stack: Next.js (App Router), React, TypeScript, Tailwind, shadcn/ui, Lucide, Motion, React Flow, React Three Fiber + Drei, Recharts, Zod, SQLite con Drizzle. Sin servicios de pago.
+
+Reglas:
+
+- Capa de servicios separada y adaptadores para proveedores de IA (Anthropic, OpenAI, Gemini, xAI, Ollama).
+- Una sola fuente de verdad para los estados: si se crea un agente o termina una tarea, todo el sistema se actualiza.
+- Prohibidos los números decorativos, los botones falsos y las métricas aleatorias. Si algo no está disponible, debe decir claramente "Coming soon" o "Not connected".
+- Nunca expongas API keys en el frontend, logs o datos de ejemplo.
+- La app debe funcionar después de recargar (datos persistentes).
+- Identidad visual propia, estilo centro de operaciones empresarial: fondo grafito oscuro, verde menta como color de actividad, acentos azules, tipografía moderna, bordes sutiles, animaciones discretas. Evita el look de plantilla SaaS genérica, el exceso de gradientes y el neón. Prioriza la resolución 1920x1080 y que sea responsive.
+
+Ahora haz esto:
+
+1. Crea el proyecto desde cero. Si falta alguna herramienta en mi computador (por ejemplo Node.js), dime qué falta e instálala.
+2. Define la arquitectura modular y el modelo de datos (Workspace, Department, Agent, Skill, KnowledgeDocument, Task, Workflow, WorkflowRun, StepRun, Approval, ActivityEvent, UsageRecord, Connection, Project, Milestone).
+3. Escribe un archivo ARCHITECTURE.md con las decisiones técnicas.
+4. Construye el shell de la aplicación: sidebar colapsable (Overview, AI Hub, Bot City, Agents, Brain, Connections, Skills Library, Workflows, Tools, Product Studio, Progress Tracker, Analytics, Settings), topbar (selector de workspace, búsqueda global, estado del sistema, notificaciones, perfil e indicador Demo Mode / Connected Mode) y una command palette con teclado (Cmd/Ctrl+K).
+5. Construye el Overview con datos reales del estado: agentes, tareas pendientes/completadas/fallidas, aprobaciones, conexiones, consumo y actividad reciente.
+6. Crea el workspace de demostración con datos ficticios claramente identificados: 7 departamentos (Sales, Marketing, Operations, Finance, Customer Support, Product &amp; Engineering, Management), un equipo de agentes, documentos del Brain coherentes, tareas en distintos estados y actividad histórica. Incluye un botón para restablecer la demo.
+
+Al terminar: ejecuta la app, verifica que funciona, corrige errores y dime el link para abrirla en mi navegador.</pre></div></div>
+<h3 style="margin-top:36px">Paso 4 · Revisa el resultado del Prompt 1</h3>
+<ol class="gv-steps">
+<li class="gv-step"><span class="gv-step__n">1</span><h3>Espera y acepta los permisos</h3><div class="gv-step__body"><p>Puede tardar varios minutos y te irá pidiendo permisos: acepta.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">2</span><h3>Abre el link</h3><div class="gv-step__body"><p>Cuando termine, te dará un link para abrir la app (normalmente <strong>http://localhost:3000</strong>). Ábrelo en tu navegador.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">3</span><h3>Verifica lo básico</h3><div class="gv-step__body"><p>Debes ver el sidebar a la izquierda, el dashboard y los datos de demo.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">4</span><h3>Si algo falla, díselo</h3><div class="gv-step__body"><p>Escríbele a Claude Code lo que ves, por ejemplo: "el sidebar no se contrae" o "sale un error en pantalla". Él lo corrige.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">5</span><h3>Sigue</h3><div class="gv-step__body"><p>Cuando todo se vea bien, pasa al Prompt 2.</p></div></li>
+</ol>
+</section>
+<section class="gv-sec" id="prompt-2"><h2>Paso 5 · Prompt 2: agentes, tareas y AI Hub</h2>
+<p class="gv-sec__lead">En la misma conversación de Claude Code, pega este prompt y presiona Enter.</p>
+<div style="margin-top:16px"><div class="codeblock"><div class="codeblock__bar"><span>Prompt 2 · Agentes, tareas y AI Hub</span><button class="copy" type="button" aria-label="Copiar comando o prompt">Copiar</button></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Continúa con la Fase 2.
+
+1. Módulo Agents: crear, editar, duplicar, archivar, eliminar, activar y desactivar agentes. Formulario con nombre, avatar, descripción, departamento, rol, system prompt, objetivos, modelo/proveedor, Skills, herramientas, documentos del Brain accesibles, permisos, nivel de autonomía y límites de consumo. Soporte de subagentes con un diagrama interactivo (React Flow).
+2. Plantillas editables y funcionales: Sales Researcher, Lead Qualification, Sales Follow-up, Marketing Strategist, Content Researcher, Scriptwriter, Copywriter, Market Research, Customer Support, Financial Analyst, Operations Manager, Software Developer, QA Agent y Executive Coordinator.
+3. Motor de ejecución de tareas con estados: Idle, Working, Waiting, Reviewing, Awaiting approval, Completed, Error. Cada ejecución guarda su registro.
+4. Interfaz común de proveedores de IA (adaptadores). En Demo Mode, un adaptador simulado claramente identificado que da respuestas coherentes con el input. En Connected Mode, adaptadores reales que leen la API key desde variables de entorno. Si una llamada real falla, muestra el error: nunca la reemplaces en silencio por una simulación.
+5. AI Hub: chat con historial, selector manual de modelo y modo automático, modos Ask / Work / Delegate, adjuntar contexto, elegir Skills y enviar tareas a agentes. Incluye un router que clasifica la solicitud (tipo, complejidad, costo) y permite ver qué modelo eligió y por qué.
+
+Al terminar: prueba el flujo "crear un agente, asignarle una tarea y ver el resultado". Corrige errores y dime qué probar.</pre></div></div>
+<h3 style="margin-top:36px">Paso 6 · Revisa el resultado del Prompt 2</h3>
+<ol class="gv-steps">
+<li class="gv-step"><span class="gv-step__n">1</span><h3>Recarga</h3><div class="gv-step__body"><p>Recarga la app en el navegador.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">2</span><h3>Crea un agente</h3><div class="gv-step__body"><p>Entra a Agents y crea un agente nuevo desde una plantilla.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">3</span><h3>Asígnale una tarea</h3><div class="gv-step__body"><p>Dale una tarea a ese agente.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">4</span><h3>Revisa el Overview</h3><div class="gv-step__body"><p>Verifica que la tarea aparece en el dashboard (Overview).</p></div></li>
+<li class="gv-step"><span class="gv-step__n">5</span><h3>Si algo falla, díselo</h3><div class="gv-step__body"><p>Explícaselo a Claude Code en lenguaje normal. Cuando funcione, pasa al Prompt 3.</p></div></li>
+</ol>
+</section>
+<section class="gv-sec" id="prompt-3"><h2>Paso 7 · Prompt 3: Brain y Skills</h2>
+<p class="gv-sec__lead">En la misma conversación de Claude Code, pega este prompt y presiona Enter.</p>
+<div style="margin-top:16px"><div class="codeblock"><div class="codeblock__bar"><span>Prompt 3 · Brain y Skills</span><button class="copy" type="button" aria-label="Copiar comando o prompt">Copiar</button></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Continúa con la Fase 3.
+
+1. Brain: cerebro empresarial compartido. Carpetas (Company, Brand, Products, Customers, Sales, Marketing, Operations, Finance, Processes, Policies, Agent Memory, Skills, Research), documentos en Markdown, crear/editar/eliminar/importar, búsqueda, etiquetas, versiones y permisos por agente. Interfaz de tres paneles: árbol de archivos, editor y contexto (versiones, permisos, relaciones). Además, una vista de mapa de conocimiento en 3D, con los documentos como nodos que se pueden rotar, buscar y abrir.
+2. Memoria compartida: los agentes recuperan documentos relevantes al ejecutar, y debe poder verse qué documentos consultó cada agente. Un agente puede proponer una actualización del Brain, que pasa por aprobación humana. Incluye un botón "Reproducir consultas" que anima el recorrido de documentos de una ejecución.
+3. Adaptador opcional de GitHub para importar y sincronizar documentos. El Brain debe funcionar localmente sin GitHub.
+4. Skills Library con formato compatible con SKILL.md. Cada Skill tiene nombre, descripción, categoría, instrucciones, inputs, output esperado, herramientas, modelos compatibles, versión y agentes que la usan. Permite crear, editar, duplicar, importar, exportar, asignar a agentes, ejecutar y versionar.
+5. Incluye entre 12 y 15 Skills originales y realmente funcionales (ideas de contenido, guiones, análisis de competidores, investigación de clientes, ofertas comerciales, calificación de leads, seguimiento comercial, análisis de reseñas, propuestas, reportes, análisis financiero básico, revisión de código, control de calidad). Calidad antes que cantidad: nada de Skills vacías.
+
+Al terminar: prueba que un agente consulta un documento del Brain y usa una Skill. Corrige errores y dime qué probar.</pre></div></div>
+<h3 style="margin-top:36px">Paso 8 · Revisa el resultado del Prompt 3</h3>
+<ol class="gv-steps">
+<li class="gv-step"><span class="gv-step__n">1</span><h3>Recarga</h3><div class="gv-step__body"><p>Recarga la app en el navegador.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">2</span><h3>Edita un documento</h3><div class="gv-step__body"><p>Entra a Brain y edita un documento.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">3</span><h3>Asigna una Skill</h3><div class="gv-step__body"><p>Entra a Skills Library y asígnale una Skill a un agente.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">4</span><h3>Ejecuta una tarea</h3><div class="gv-step__body"><p>Ejecuta una tarea con ese agente.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">5</span><h3>Si algo falla, díselo</h3><div class="gv-step__body"><p>Cuando funcione, pasa al Prompt 4.</p></div></li>
+</ol>
+</section>
+<section class="gv-sec" id="prompt-4"><h2>Paso 9 · Prompt 4: workflows, aprobaciones y Bot City</h2>
+<p class="gv-sec__lead">En la misma conversación de Claude Code, pega este prompt y presiona Enter.</p>
+<div style="margin-top:16px"><div class="codeblock"><div class="codeblock__bar"><span>Prompt 4 · Workflows, aprobaciones y Bot City</span><button class="copy" type="button" aria-label="Copiar comando o prompt">Copiar</button></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Continúa con las Fases 4 y 5.
+
+1. Workflow Builder con React Flow. Nodos: Trigger, AI Model, Agent, Skill, Brain Retrieval, Tool, Condition, Human Approval, Output y Notification. Crear, arrastrar, conectar, configurar, eliminar, guardar, duplicar y ejecutar.
+2. Motor de ejecución: secuencial, condiciones simples, paso de resultados entre nodos, validación de inputs, manejo de errores, reintentos limitados, aprobaciones humanas, pausa y cancelación, sin ciclos infinitos. Cada ejecución deja un registro consultable.
+3. Ejecución visual: nodo activo resaltado, nodos completados, condiciones evaluadas y resultado de cada paso inspeccionable.
+4. Bandeja de aprobaciones: aprobar, rechazar o dejar en espera, con el detalle de lo que se propone hacer. Una aprobación cambia realmente el estado de la ejecución. Nada se envía a personas reales.
+5. Bot City: oficina virtual 3D (React Three Fiber) con los 7 departamentos como zonas. Cada agente es un personaje con nombre, rol, estado, modelo, tarea actual y progreso. Cámara con zoom, rotación y desplazamiento; seleccionar agentes y departamentos; asignar tareas; filtrar por estado. Incluye una vista alternativa en lista o tarjetas.
+6. Regla clave: las animaciones reflejan estados reales del sistema. Un agente solo "trabaja" si tiene una tarea asociada. Optimiza el 3D para que se vea fluido al grabar pantalla.
+
+Al terminar: ejecuta un workflow de prueba, apruébalo y verifica que Bot City y el dashboard se actualizan. Corrige errores y dime qué probar.</pre></div></div>
+<h3 style="margin-top:36px">Paso 10 · Revisa el resultado del Prompt 4</h3>
+<ol class="gv-steps">
+<li class="gv-step"><span class="gv-step__n">1</span><h3>Recarga</h3><div class="gv-step__body"><p>Recarga la app en el navegador.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">2</span><h3>Ejecuta un workflow</h3><div class="gv-step__body"><p>Entra a Workflows y ejecuta uno.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">3</span><h3>Mira Bot City</h3><div class="gv-step__body"><p>Abre Bot City y mira cómo cambian los estados de los agentes.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">4</span><h3>Aprueba</h3><div class="gv-step__body"><p>Entra a Aprobaciones y aprueba el resultado.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">5</span><h3>Si algo falla, díselo</h3><div class="gv-step__body"><p>Por ejemplo, si Bot City va lento. Cuando funcione, pasa al Prompt 5.</p></div></li>
+</ol>
+</section>
+<section class="gv-sec" id="prompt-5"><h2>Paso 11 · Prompt 5: el workflow "De prospecto a propuesta"</h2>
+<p class="gv-sec__lead">El workflow estrella de la demo. En la misma conversación de Claude Code, pega este prompt y presiona Enter.</p>
+<div style="margin-top:16px"><div class="codeblock"><div class="codeblock__bar"><span>Prompt 5 · De prospecto a propuesta</span><button class="copy" type="button" aria-label="Copiar comando o prompt">Copiar</button></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Construye el workflow principal de demostración, "De prospecto a propuesta".
+
+Input: una empresa interesada en implementar IA envía una solicitud comercial.
+
+1. Coordinator: recibe la tarea y decide qué agentes activar.
+2. Research Agent: analiza la información del prospecto.
+3. Sales Qualification Agent: consulta el perfil de cliente ideal en el Brain y clasifica la oportunidad.
+4. Offer Builder: usa una Skill comercial para construir la oferta.
+5. Proposal Agent: genera la propuesta estructurada.
+6. QA Agent: revisa la propuesta, detecta información faltante y posibles problemas.
+7. Human Approval: la propuesta queda pendiente de revisión humana.
+8. Final Output: el resultado se guarda en el sistema y se puede exportar.
+
+Mientras corre debe verse: los agentes activándose en Bot City, el progreso de los nodos, los documentos consultados del Brain, las Skills usadas, el resultado de cada agente, la aprobación pendiente y el dashboard actualizándose.
+
+En Demo Mode usa adaptadores simulados identificados como tales. En Connected Mode usa los resultados reales de los proveedores configurados. No envíes nada a personas reales.
+
+Al terminar: ejecútalo completo, de principio a fin, y confirma que cada paso funciona.</pre></div></div>
+<h3 style="margin-top:36px">Paso 12 · Revisa el resultado del Prompt 5</h3>
+<ol class="gv-steps">
+<li class="gv-step"><span class="gv-step__n">1</span><h3>Recarga</h3><div class="gv-step__body"><p>Recarga la app en el navegador.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">2</span><h3>Ejecútalo</h3><div class="gv-step__body"><p>Entra a Workflows, abre "De prospecto a propuesta" y ejecútalo. Mira cómo se van iluminando los nodos.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">3</span><h3>Abre Bot City</h3><div class="gv-step__body"><p>Los agentes deben activarse a medida que avanza el flujo.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">4</span><h3>Reproduce las consultas</h3><div class="gv-step__body"><p>Abre Brain y pulsa "Reproducir consultas".</p></div></li>
+<li class="gv-step"><span class="gv-step__n">5</span><h3>Aprueba la propuesta</h3><div class="gv-step__body"><p>Entra a Aprobaciones, revisa la propuesta y apruébala.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">6</span><h3>Revisa el Overview</h3><div class="gv-step__body"><p>Los números deben haberse actualizado. Si algo falla, díselo a Claude Code. Cuando funcione, pasa al Prompt 6.</p></div></li>
+</ol>
+</section>
+<section class="gv-sec" id="prompt-6"><h2>Paso 13 · Prompt 6: herramientas, tracker, analytics y conexiones</h2>
+<p class="gv-sec__lead">En la misma conversación de Claude Code, pega este prompt y presiona Enter.</p>
+<div style="margin-top:16px"><div class="codeblock"><div class="codeblock__bar"><span>Prompt 6 · Herramientas, tracker, analytics y conexiones</span><button class="copy" type="button" aria-label="Copiar comando o prompt">Copiar</button></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Continúa con las Fases 6 y 7.
+
+1. Tools: Offer Builder, ICP Research, Competitor Analyzer, Content Idea Generator, Script Builder, Proposal Generator, Meeting Analyzer y Business Report Generator. Cada una con formulario de entrada, contexto del Brain, Skill usada, modelo seleccionado, resultado estructurado, historial, exportación a Markdown/JSON y opción de guardar el resultado en el Brain.
+2. Product Studio: proceso guiado de 7 etapas (oportunidad, cliente objetivo, necesidades, propuesta de valor, diseño del producto, contenido comercial, lanzamiento) y un Thumbnail Studio con vista previa 16:9 y exportación PNG.
+3. Progress Tracker: objetivos, retos de duración configurable (por ejemplo, 100 días), hitos, responsables, checklists diarios y vistas de calendario, timeline, kanban, heatmap y OKRs. Conectado a tareas, agentes y workflows.
+4. Analytics: ejecuciones, tareas completadas y fallidas, tiempos, actividad por agente y departamento, uso por modelo, tokens y costos. Separa claramente costos reales, costos estimados y datos de demo. Permite fijar límites de presupuesto que frenen nuevas ejecuciones.
+5. Connections: centro de integraciones por categorías (proveedores de IA, comunicación, herramientas de negocio, desarrollo, investigación). Cada una muestra estado, método de autenticación, permisos, última prueba, errores y agentes autorizados. No marques nada como conectado si solo existe la tarjeta: usa "Available to configure", "Not connected" o "Coming soon".
+6. Seguridad: credenciales solo en variables de entorno, API keys enmascaradas, validación en servidor, permisos por agente/documento/herramienta, registro de acciones y confirmación en acciones sensibles.
+
+Al terminar: verifica que las métricas de Analytics salgan de ejecuciones reales y que Connections muestre estados honestos.</pre></div></div>
+<h3 style="margin-top:36px">Paso 14 · Revisa el resultado del Prompt 6</h3>
+<ol class="gv-steps">
+<li class="gv-step"><span class="gv-step__n">1</span><h3>Recarga</h3><div class="gv-step__body"><p>Recarga la app en el navegador.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">2</span><h3>Prueba una herramienta</h3><div class="gv-step__body"><p>Entra a Tools y ejecuta una herramienta (por ejemplo, Offer Builder).</p></div></li>
+<li class="gv-step"><span class="gv-step__n">3</span><h3>Crea un reto</h3><div class="gv-step__body"><p>Entra a Progress Tracker y crea un reto de 100 días.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">4</span><h3>Revisa Analytics</h3><div class="gv-step__body"><p>Verifica que muestra las ejecuciones que hiciste.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">5</span><h3>Revisa Connections</h3><div class="gv-step__body"><p>Ninguna debe aparecer como "conectada" si no la configuraste. Si algo falla, díselo a Claude Code. Cuando funcione, pasa al Prompt 7.</p></div></li>
+</ol>
+</section>
+<section class="gv-sec" id="prompt-7"><h2>Paso 15 · Prompt 7: presentación, pruebas y documentación</h2>
+<p class="gv-sec__lead">En la misma conversación de Claude Code, pega este prompt y presiona Enter.</p>
+<div style="margin-top:16px"><div class="codeblock"><div class="codeblock__bar"><span>Prompt 7 · Presentación, pruebas y documentación</span><button class="copy" type="button" aria-label="Copiar comando o prompt">Copiar</button></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Continúa con la Fase 8.
+
+1. Presentation Mode: oculta información sensible, reduce distracciones, amplía lo importante y permite ver un workflow a pantalla completa. Cambia la presentación, nunca los resultados.
+2. Pruebas: unit tests, integration tests y Playwright para los flujos críticos (crear y editar agentes, persistencia de tareas, documentos del Brain, ejecución de workflows, paso de resultados entre nodos, aprobar y rechazar, protección de credenciales y reset de la demo). Ejecuta type check, lint y build de producción. No digas que algo fue probado si no ejecutaste la prueba.
+3. Documentación: README.md, .env.example sin secretos, instrucciones para Demo Mode y Connected Mode, lista de funcionalidades completas, parciales y limitaciones conocidas.
+4. VIDEO_DEMO_GUIDE.md: recorrido recomendado, qué es real, qué es simulado, qué requiere conexiones externas y qué afirmaciones NO hacer en una grabación.</pre></div></div>
+<h3 style="margin-top:36px">Paso 16 · Revisa el resultado del Prompt 7</h3>
+<ol class="gv-steps">
+<li class="gv-step"><span class="gv-step__n">1</span><h3>Recarga</h3><div class="gv-step__body"><p>Recarga la app en el navegador.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">2</span><h3>Activa el Presentation Mode</h3><div class="gv-step__body"><p>En Settings o en la topbar. Verifica que la pantalla se ve más limpia.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">3</span><h3>Restablece la demo</h3><div class="gv-step__body"><p>Entra a Settings y prueba el botón para restablecer la demo.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">4</span><h3>Repite el recorrido</h3><div class="gv-step__body"><p>Workflows, ejecutar "De prospecto a propuesta", Bot City, Brain, Aprobaciones y Overview.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">5</span><h3>Listo</h3><div class="gv-step__body"><p>Tu sistema ya está terminado en Modo Demo. Si quieres publicarlo o conectarlo a IA real, sigue con los pasos opcionales.</p></div></li>
+</ol>
+</section>
+<section class="gv-sec" id="publicar"><h2>Paso 17 · Publícalo en internet (opcional)</h2>
+<p class="gv-sec__lead">En Claude Code escribe:</p>
+<div style="margin-top:16px"><div class="codeblock"><div class="codeblock__bar"><span>Mensaje · Publicar</span><button class="copy" type="button" aria-label="Copiar comando o prompt">Copiar</button></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Sube este proyecto a un repositorio de GitHub y despliégalo en Vercel. Dime qué necesitas de mi parte.</pre></div></div>
+<p style="margin-top:16px">Sigue las indicaciones que te dé (por ejemplo, iniciar sesión en GitHub y Vercel).</p>
+<div class="gv-card gv-card--accent" style="margin-top:16px"><p><strong>Importante:</strong> SQLite no guarda datos en Vercel entre ejecuciones. Para que los datos persistan en internet, escribe el mensaje de abajo.</p></div>
+<div style="margin-top:16px"><div class="codeblock"><div class="codeblock__bar"><span>Mensaje · Migrar la base de datos</span><button class="copy" type="button" aria-label="Copiar comando o prompt">Copiar</button></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Migra la base de datos a Postgres (Supabase o Neon) manteniendo el mismo esquema.</pre></div></div>
+</section>
+<section class="gv-sec" id="conectado"><h2>Paso 18 · Pasa a Modo Conectado con IA real (opcional)</h2>
+<ol class="gv-steps">
+<li class="gv-step"><span class="gv-step__n">1</span><h3>Crea tus API keys</h3><div class="gv-step__body"><p>En cada proveedor que quieras usar: Anthropic (console.anthropic.com), OpenAI (platform.openai.com), Google Gemini (aistudio.google.com) o xAI (console.x.ai).</p></div></li>
+<li class="gv-step"><span class="gv-step__n">2</span><h3>Pon un límite de gasto</h3><div class="gv-step__body"><p>En el panel de cada proveedor, pon un límite de gasto mensual antes de usar la key.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">3</span><h3>Pregunta dónde van</h3><div class="gv-step__body"><p>En Claude Code escribe: "Dime en qué archivo debo pegar mis API keys y cómo reiniciar la app". Pega las keys SOLO en ese archivo, nunca en el chat.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">4</span><h3>Activa Connected Mode</h3><div class="gv-step__body"><p>Entra a Settings y cambia a Connected Mode.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">5</span><h3>Prueba cada proveedor</h3><div class="gv-step__body"><p>Entra a Connections y prueba cada proveedor.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">6</span><h3>Define un presupuesto</h3><div class="gv-step__body"><p>En Analytics define un presupuesto máximo antes de ejecutar workflows reales.</p></div></li>
+</ol>
+<div class="gv-card gv-card--accent" style="margin-top:16px"><p><strong>Nunca pegues tus API keys en el chat.</strong> Solo en el archivo que te indique Claude Code.</p></div>
+</section>
+<p class="gv-foot"><a href="https://www.instagram.com/lucianomusellaa/" target="_blank" rel="noopener">@lucianomusellaa</a></p>
+</div></div></section></main><footer class="f-foot">
+  <div class="f-wrap">
+    <div class="f-foot__top">
+      <div><a class="f-logo" href="/">Forth</a><p>Automatización con IA para empresas y un programa para profesionales. Con Luciano Musella.</p></div>
+      <div><h4>Forth</h4><ul><li><a href="/#servicios">Empresas</a></li><li><a href="/programa/">Programa</a></li><li><a href="/#casos">Casos</a></li><li><a href="/agenda/">Agenda tu llamada</a></li></ul></div>
+      <div><h4>Aprende gratis</h4><ul><li><a href="/biblioteca/">Biblioteca</a></li><li><a href="/tutoriales/">Tutoriales</a></li><li><a href="/recursos/">Recursos</a></li><li><a href="/retos/">Retos</a></li></ul></div>
+      <div><h4>Canales</h4><ul><li><a href="https://www.youtube.com/@LucianoMusellaa" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.linkedin.com/in/luciano-parra-m" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/lucianomusellaa/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    </div>
+    <div class="f-foot__legal"><span>&copy; 2026 Forth. <a href="/politica-de-privacidad/">Política de privacidad</a></span><span><b>Think human.</b> Operate AI.</span></div>
+  </div>
+</footer><script src="/assets/js/site.js?v=obscura-access-1" defer></script></body></html>

@@ -1526,3 +1526,24 @@ test('El ejército de 7 agentes requires contact fields, a valid "¿Quién eres?
     assert.equal(success.body.redirect, '/recursos/ejercito-7-agentes-contenido/');
   } finally { global.fetch = original; }
 });
+
+test('Sistema operativo de agentes de IA requires contact fields, a valid "¿Quién eres?" answer and confirmed storage', async () => {
+  const original = global.fetch;
+  const sent = [];
+  global.fetch = async (_, options) => { sent.push(JSON.parse(options.body)); return { ok: true, json: async () => ({ ok: true }) }; };
+  try {
+    const body = { ...valid, resource: 'sistema-operativo-agentes-ia', perfil: 'empresa' };
+    for (const field of ['nombre', 'email', 'telefono', 'perfil']) {
+      const res = response();
+      await handler({ method: 'POST', body: { ...body, [field]: '' } }, res);
+      assert.equal(res.statusCode, 400);
+    }
+    assert.equal(sent.length, 0);
+    const success = response();
+    await handler({ method: 'POST', body }, success);
+    assert.equal(success.statusCode, 200);
+    assert.equal(sent[0].fuente, 'ManyChat · Cómo crear tu propio sistema operativo de agentes de IA (Content OS)');
+    assert.equal(sent[0].perfil, 'Trabajo en una empresa y quiero implementar IA en sus procesos');
+    assert.equal(success.body.redirect, '/recursos/sistema-operativo-agentes-ia/');
+  } finally { global.fetch = original; }
+});
