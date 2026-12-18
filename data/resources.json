@@ -33,6 +33,50 @@
  },
  "resources": [
 {
+  "id": "ejercito-7-agentes-contenido",
+  "slug": "ejercito-7-agentes-contenido",
+  "title": "El ejército de 7 agentes que crea contenido por ti",
+  "category": "contenido",
+  "secondary": [
+    "agentes"
+  ],
+  "type": "prompts",
+  "type_label": "Prompts",
+  "summary": "7 prompts encadenados que encuentran las quejas reales de tu audiencia, escriben hooks y briefs, buscan creadores, planifican cuentas, leen tus métricas y eligen qué videos promocionar.",
+  "what_you_get": [
+    "Los datos que llenas una sola vez y pegas en todos los prompts",
+    "Angle Miner y Hook Writer: de las quejas reales a 10 hooks por ángulo",
+    "Brief Writer: un guion por ángulo listo para que el creador grabe",
+    "Creator Scout y Account Planner: creadores, DMs y calendario de cuentas",
+    "Numbers Bot y Ad Picker: qué cortar, qué copiar y qué promocionar"
+  ],
+  "ideal_for": [
+    "Apps y negocios que quieren contenido UGC en TikTok, Reels o Shorts",
+    "Equipos de marketing que trabajan con creadores"
+  ],
+  "includes": [
+    "7 bots",
+    "7 prompts listos para copiar",
+    "4 consejos para que funcione"
+  ],
+  "tools": [
+    "Claude",
+    "ChatGPT",
+    "TikTok, Reels o Shorts"
+  ],
+  "words": 1800,
+  "read_min": 8,
+  "related_tutorials": [],
+  "related_resources": [
+    "mapa-5-agentes-contenido",
+    "ugc-arcads-claude-code"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "automatizar-trabajo-claude",
   "slug": "automatizar-trabajo-claude",
   "title": "Cómo automatizar tu trabajo con Claude",

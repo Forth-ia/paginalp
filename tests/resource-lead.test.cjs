@@ -1505,3 +1505,24 @@ test('Automatizar tu trabajo con Claude requires contact fields, a valid "¿Qui�
     assert.equal(success.body.redirect, '/recursos/automatizar-trabajo-claude/');
   } finally { global.fetch = original; }
 });
+
+test('El ejército de 7 agentes requires contact fields, a valid "¿Quién eres?" answer and confirmed storage', async () => {
+  const original = global.fetch;
+  const sent = [];
+  global.fetch = async (_, options) => { sent.push(JSON.parse(options.body)); return { ok: true, json: async () => ({ ok: true }) }; };
+  try {
+    const body = { ...valid, resource: 'ejercito-7-agentes-contenido', perfil: 'dueno' };
+    for (const field of ['nombre', 'email', 'telefono', 'perfil']) {
+      const res = response();
+      await handler({ method: 'POST', body: { ...body, [field]: '' } }, res);
+      assert.equal(res.statusCode, 400);
+    }
+    assert.equal(sent.length, 0);
+    const success = response();
+    await handler({ method: 'POST', body }, success);
+    assert.equal(success.statusCode, 200);
+    assert.equal(sent[0].fuente, 'ManyChat · El ejército de 7 agentes que crea contenido por ti');
+    assert.equal(sent[0].perfil, 'Dueño de negocio');
+    assert.equal(success.body.redirect, '/recursos/ejercito-7-agentes-contenido/');
+  } finally { global.fetch = original; }
+});

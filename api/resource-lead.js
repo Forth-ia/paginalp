@@ -2,6 +2,7 @@
 // Apps Script de agenda (apps-script-agenda.gs). URL y clave solo en Vercel.
 const { parseUtm } = require('./_lib/lead.js');
 const RESOURCES = new Map([
+  ['ejercito-7-agentes-contenido', 'El ejército de 7 agentes que crea contenido por ti'],
   ['automatizar-trabajo-claude', 'Cómo automatizar tu trabajo con Claude'],
   ['editar-reels-claude', 'Instala y usa el skill para Editar Reels con Claude'],
   ['mapa-5-agentes-contenido', 'El mapa de mis 5 agentes de contenido'],
@@ -63,7 +64,7 @@ const PERFILES = {
   empresa: 'Trabajo en una empresa y quiero implementar IA en sus procesos',
   aprendiendo: 'Estoy aprendiendo IA', otro: 'Otro'
 };
-const PIDEN_PERFIL = new Set(['automatizar-trabajo-claude', 'editar-reels-claude', 'mapa-5-agentes-contenido', 'checklist-geo-chatgpt', 'agente-ia-whatsapp-prompt', 'servicio-con-ia-3-piezas', 'second-brain-obsidian-claude', 'empresa-agentes-ia-relay', '3-skills-diseno-web', 'claude-meetings-google-meet', 'instagram-agent-skill-claude', 'jarvis-claude-code']);
+const PIDEN_PERFIL = new Set(['ejercito-7-agentes-contenido', 'automatizar-trabajo-claude', 'editar-reels-claude', 'mapa-5-agentes-contenido', 'checklist-geo-chatgpt', 'agente-ia-whatsapp-prompt', 'servicio-con-ia-3-piezas', 'second-brain-obsidian-claude', 'empresa-agentes-ia-relay', '3-skills-diseno-web', 'claude-meetings-google-meet', 'instagram-agent-skill-claude', 'jarvis-claude-code']);
 
 function collectorError(code) {
   const error = new Error(code);
