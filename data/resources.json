@@ -33,6 +33,51 @@
  },
  "resources": [
 {
+  "id": "jefe-operaciones-ia",
+  "slug": "jefe-operaciones-ia",
+  "title": "Construye tu jefe de operaciones con IA en Code",
+  "category": "negocio",
+  "secondary": [
+    "claude"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Así construí el panel interno de Forth con Claude Code: métricas, leads, llamadas evaluadas por IA, equipo con tareas y OKRs, reporte diario y Jarvis, un asistente de IA. 10 prompts listos para copiar.",
+  "what_you_get": [
+    "Qué módulos tiene el panel y con qué stack se construye",
+    "Paso 0: login, roles y barra lateral",
+    "Paso 1: conectar llamadas de venta, Meta Ads y tu CRM",
+    "Paso 2 y 3: módulos Equipo, Métricas y Leads con llamadas evaluadas por IA",
+    "Paso 4 y 5: reporte diario, Jarvis, pruebas y despliegue"
+  ],
+  "ideal_for": [
+    "Dueños de negocio que quieren ver el estado real de su empresa y su equipo en un solo lugar",
+    "Equipos de venta y contenido que quieren hacer seguimiento sin perseguir a nadie"
+  ],
+  "includes": [
+    "6 pasos",
+    "10 prompts listos para copiar",
+    "Consejos para que funcione"
+  ],
+  "tools": [
+    "Claude Code",
+    "Next.js",
+    "Supabase",
+    "Vercel"
+  ],
+  "words": 1500,
+  "read_min": 8,
+  "related_tutorials": [],
+  "related_resources": [
+    "jarvis-claude-code",
+    "seguimiento-leads-ia"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "sistema-operativo-agentes-ia",
   "slug": "sistema-operativo-agentes-ia",
   "title": "Cómo crear tu propio sistema operativo de agentes de IA (Content OS)",
