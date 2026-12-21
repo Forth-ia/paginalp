@@ -60,6 +60,8 @@
   function firstName() { return contact.nombre.split(' ')[0]; }
   function names(root) { root.querySelectorAll('[data-name]').forEach(function (x) { x.textContent = firstName(); }); }
   function pixel(kind, name, params, id) {
+    // Los mismos pasos van a PostHog (solo getforth.ai lo carga), para el embudo por versión.
+    if (w.posthog && w.posthog.capture) try { w.posthog.capture(name, params || {}); } catch (err) {}
     if (typeof w.fbq !== 'function') return;
     try { w.fbq(kind, name, params, { eventID: id }); } catch (err) {}
   }
