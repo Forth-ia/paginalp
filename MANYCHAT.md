@@ -940,3 +940,23 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/jefe-operaciones-ia/
 
 La distinción depende de la URL enviada.
+
+
+## ARM: un CRM con un agente de IA que lee tus chats y ordena tus leads solo
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/arm-crm-agente-ia/
+
+Exige nombre, correo, celular y la pregunta "¿Quién eres?" (Dueño de negocio, Quiero
+emprender, Trabajo en una empresa y quiero implementar IA en sus procesos, Estoy
+aprendiendo IA u Otro). La respuesta queda en la columna "¿Quién eres?" de MAESTRO y de
+"ManyChat - Orgánicos". Muestra la guía de fondo sin permitir interactuar con ella ni
+cerrar el formulario. Solo redirige después de confirmar el guardado, con fuente
+`ManyChat · ARM: un CRM con un agente de IA que lee tus chats y ordena tus leads solo`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/arm-crm-agente-ia/
+
+La distinción depende de la URL enviada.

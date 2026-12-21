@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Accede a la guía ARM: un CRM con un agente de IA | Forth</title>
+  <meta name="description" content="Desbloquea gratis la guía paso a paso y los 2 prompts para construir un CRM con un agente de IA que lee tus chats de WhatsApp y ordena tus leads solo.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="ARM: un CRM con un agente de IA · 7 pasos y 2 prompts">
+  <meta property="og:description" content="Completa tus datos y accede gratis a la guía.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/forth.css"><link rel="stylesheet" href="/assets/css/resource-access.css"><link rel="stylesheet" href="/assets/css/leads-access.css"><link rel="stylesheet" href="/assets/css/guia-visual.css">
+  <script src="/assets/js/resource-access.js?v=arm-crm-agente-ia-1" defer></script>
+</head>
+<body class="resource-access-locked leads-access gv">
+  <div class="resource-access__preview" inert aria-hidden="true">
+    <header class="nav"><div class="nav__in"><a tabindex="-1" class="nav__brand" href="/">Forth</a><ul class="nav__links"><li><a tabindex="-1" href="/">Inicio</a></li><li><a tabindex="-1" href="/tutoriales/">Tutoriales</a></li><li><a tabindex="-1" href="/recursos/">Recursos</a></li><li><a tabindex="-1" href="/retos/">Retos</a></li><li><a tabindex="-1" href="/programa/">Programa</a></li></ul></div></header>
+    <main id="guide-preview">
+<section class="gv-hero" data-bg="ink"><div class="gv-wrap gv-hero__grid">
+<div><nav class="gv-crumbs" aria-label="Ruta"><a tabindex="-1" href="/recursos/">Recursos</a><span>/</span><a tabindex="-1" href="/recursos/?c=negocio">Negocio</a></nav>
+<h1>ARM: un CRM con un agente de IA <em>que ordena tus leads solo.</em></h1>
+<p class="gv-hero__lead">Un agente de IA lee cada chat de WhatsApp, llena la ficha del cliente y te ordena la bandeja por intención de compra. Tu equipo abre la vista y ya sabe a quién escribirle primero y qué decirle.</p>
+<div class="gv-hero__cta"><a tabindex="-1" class="gv-btn gv-btn--solid" href="#que-necesitas">Empezar</a><a tabindex="-1" class="gv-btn gv-btn--line" href="#paso-4">Ir a los prompts</a></div></div>
+<div class="gv-mock" aria-label="Los pasos del ARM"><div class="gv-mock__bar"><span class="gv-mock__name"><span class="gv-mock__dot"></span>ARM</span><span class="gv-mock__pill">2 prompts · 7 pasos</span></div><table><thead><tr><th>Paso</th><th>Qué haces</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>Define la ficha del cliente</td></tr><tr><td><strong>2</strong></td><td>Conecta WhatsApp por API</td></tr><tr><td><strong>3</strong></td><td>Crea la base de leads</td></tr><tr><td><strong>4</strong></td><td>El agente lee y llena la ficha</td></tr><tr><td><strong>5</strong></td><td>Ordena la bandeja por intención</td></tr><tr><td><strong>6</strong></td><td>Respuestas simples (opcional)</td></tr><tr><td><strong>7</strong></td><td>Revisa y afina la primera semana</td></tr></tbody></table><div class="gv-mock__foot"><b>✓</b> WhatsApp Business API + Claude + tu base de datos</div></div>
+</div></section>
+<section class="gv-body" data-bg="paper"><div class="gv-wrap"><div class="gv-col" data-resource="arm-crm-agente-ia">
+<section class="gv-sec" id="que-necesitas"><h2>Qué necesitas</h2>
+<div class="gv-cards gv-cards--2">
+<div class="gv-card"><h4>WhatsApp Business por API</h4><p>Meta Cloud API o un proveedor como 360dialog o Twilio. La app normal de WhatsApp no sirve para esto.</p></div>
+<div class="gv-card"><h4>Dónde guardar las fichas</h4><p>Airtable, Notion, Google Sheets o una base de datos como Supabase.</p></div>
+<div class="gv-card"><h4>Un agente de IA</h4><p>Claude, que lee cada conversación y llena la ficha.</p></div>
+<div class="gv-card"><h4>Una forma de unir todo</h4><p>Código, si lo construyes con Claude Code.</p></div>
+</div>
+</section>
+<section class="gv-sec" id="paso-1"><h2>Paso 1 · Define la ficha del cliente</h2>
+<p class="gv-sec__lead">Decide qué quieres saber de cada lead sin abrir el chat. Mínimo:</p>
+<ol class="gv-steps">
+<li class="gv-step"><span class="gv-step__n">1</span><h3>Nombre y teléfono</h3></li>
+<li class="gv-step"><span class="gv-step__n">2</span><h3>Interés</h3><div class="gv-step__body"><p>Qué producto o plan quiere.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">3</span><h3>Etapa</h3><div class="gv-step__body"><p>Nuevo, En seguimiento, Interesado, Listo para comprar, Cliente, Perdido.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">4</span><h3>Prioridad</h3><div class="gv-step__body"><p>Alta, Media, Baja.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">5</span><h3>Última acción</h3><div class="gv-step__body"><p>Qué pasó en la última interacción.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">6</span><h3>Próxima acción sugerida</h3></li>
+<li class="gv-step"><span class="gv-step__n">7</span><h3>Fecha de seguimiento acordada</h3><div class="gv-step__body"><p>Si el cliente dijo “escríbeme el lunes”.</p></div></li>
+</ol>
+</section>
+<section class="gv-sec" id="paso-2"><h2>Paso 2 · Conecta WhatsApp</h2>
+<div class="gv-cards gv-cards--2">
+<div class="gv-card"><h4>Línea por API</h4><p>Configura tu línea de WhatsApp Business por API.</p></div>
+<div class="gv-card"><h4>Webhook</h4><p>Configura un webhook para que cada mensaje nuevo (entrante y saliente) llegue a tu sistema.</p></div>
+<div class="gv-card"><h4>Guarda cada mensaje</h4><p>Con el número del cliente, la fecha y quién lo escribió (cliente, agente o tu equipo).</p></div>
+</div>
+</section>
+<section class="gv-sec" id="paso-3"><h2>Paso 3 · Crea la base de leads</h2>
+<div class="gv-cards gv-cards--2">
+<div class="gv-card"><h4>Tabla de Leads</h4><p>Una fila por cliente, con los campos del Paso 1.</p></div>
+<div class="gv-card"><h4>Tabla de Mensajes</h4><p>Todos los chats, ligados al lead.</p></div>
+</div>
+<div class="gv-card gv-card--accent" style="margin-top:16px"><p>Si un número escribe por primera vez, <strong>se crea el lead automáticamente en etapa “Nuevo”.</strong></p></div>
+</section>
+<section class="gv-sec" id="paso-4"><h2>Paso 4 · Pon al agente a leer y llenar la ficha</h2>
+<p class="gv-sec__lead">Cada vez que entra un mensaje nuevo, el sistema le manda al agente la conversación completa y la ficha actual. El agente devuelve la ficha actualizada.</p>
+<div style="margin-top:16px"><div class="codeblock"><div class="codeblock__bar"><span>Prompt base del agente (cámbialo a tu negocio)</span><button class="copy" type="button" tabindex="-1" aria-label="Copiar comando o prompt">Copiar</button></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Eres el asistente de ventas de [NOMBRE DEL NEGOCIO]. Te voy a pasar la conversación de WhatsApp con un cliente y su ficha actual. Lee todo y devuelve SOLO un JSON con estos campos:
+
+- interes: qué producto o servicio quiere (o &#x27;sin definir&#x27;)
+- etapa: una de [Nuevo, En seguimiento, Interesado, Listo para comprar, Cliente, Perdido]
+- prioridad: Alta, Media o Baja
+- ultima_accion: una frase con lo último que pasó
+- proxima_accion: qué debe hacer mi equipo ahora, en una frase
+- fecha_seguimiento: fecha si el cliente acordó una, si no, null
+- resumen: máximo 2 líneas de lo que quiere el cliente
+
+Reglas:
+- &#x27;Listo para comprar&#x27; solo si el cliente pregunta cómo pagar, pide factura, pide el link de pago o confirma que quiere comprar.
+- &#x27;Interesado&#x27; si pregunta precios, características o compara, pero no ha decidido.
+- No inventes datos. Si algo no aparece en el chat, déjalo como estaba en la ficha.
+- Si el cliente pide hablar con una persona o está molesto, prioridad Alta y dilo en proxima_accion.</pre></div></div>
+</section>
+<section class="gv-sec" id="paso-5"><h2>Paso 5 · Ordena la bandeja por intención</h2>
+<ol class="gv-steps">
+<li class="gv-step"><span class="gv-step__n">1</span><h3>Vista de Leads por etapa</h3><div class="gv-step__body"><p>Primero “Listo para comprar”, luego “Interesado”, luego “En seguimiento”.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">2</span><h3>Dentro de cada etapa</h3><div class="gv-step__body"><p>Ordena por prioridad y luego por el mensaje más reciente.</p></div></li>
+<li class="gv-step"><span class="gv-step__n">3</span><h3>Vista “Hoy”</h3><div class="gv-step__body"><p>Con los leads que tienen fecha de seguimiento para hoy.</p></div></li>
+</ol>
+<div class="gv-card gv-card--accent" style="margin-top:16px"><p>Así tu equipo abre la vista y <strong>ya sabe a quién escribirle primero y qué decirle.</strong></p></div>
+</section>
+<section class="gv-sec" id="paso-6"><h2>Paso 6 · Deja que el agente responda solo lo simple (opcional)</h2>
+<p class="gv-sec__lead">Empieza solo con avisar y sugerir. Cuando confíes en las fichas, puedes dejar que el agente responda preguntas básicas (horarios, precios, ubicación) y pase a una persona todo lo demás.</p>
+<div class="gv-card" style="margin-top:16px"><p>Marca en la bandeja quién atiende cada chat: <strong>“Lo atiende el agente”</strong> o <strong>“Lo atiende tu equipo”</strong>.</p></div>
+</section>
+<section class="gv-sec" id="paso-7"><h2>Paso 7 · Revisa y afina la primera semana</h2>
+<div class="gv-cards gv-cards--2">
+<div class="gv-card"><h4>10 fichas al día</h4><p>Cada día, revisa 10 fichas al azar y compáralas con el chat real.</p></div>
+<div class="gv-card"><h4>Corrige el prompt</h4><p>Donde el agente se equivoque, ajústalo (por ejemplo, qué cuenta como “Listo para comprar”).</p></div>
+</div>
+<div class="gv-card gv-card--accent" style="margin-top:16px"><p>Mide una cosa: <strong>cuánto tarda tu equipo en responder a un lead que ya quería comprar.</strong> Ese número debe bajar.</p></div>
+</section>
+<section class="gv-sec" id="claude-code"><h2>Para construirlo con Claude Code</h2>
+<p class="gv-sec__lead">Pégale esto a Claude Code y te arma la primera versión.</p>
+<div style="margin-top:16px"><div class="codeblock"><div class="codeblock__bar"><span>Prompt · Construye tu ARM</span><button class="copy" type="button" tabindex="-1" aria-label="Copiar comando o prompt">Copiar</button></div><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Quiero construir un ARM (CRM con agente de IA) para mi negocio. Recibe mensajes de WhatsApp por webhook, los guarda en una base de datos (leads y mensajes), y cada vez que llega un mensaje nuevo le pasa la conversación a Claude para que llene la ficha del lead (interés, etapa, prioridad, última acción, próxima acción, fecha de seguimiento, resumen). Debe tener una bandeja web con los leads ordenados por intención de compra, filtros (todas, no leídas, atendidas por el agente, atendidas por mi equipo) y una vista &#x27;Hoy&#x27;. Empieza por el modelo de datos y el webhook, y pregúntame lo que necesites antes de escribir código.</pre></div></div>
+</section>
+<section class="gv-sec" id="antes-de-lanzar"><h2>Antes de lanzar</h2>
+<div class="gv-cards gv-cards--2">
+<div class="gv-card"><h4>Privacidad</h4><p>Avisa en tu política de privacidad que usas IA para organizar las conversaciones.</p></div>
+<div class="gv-card"><h4>Claves fuera del código</h4><p>Guarda las claves de API fuera del código.</p></div>
+</div>
+<div class="gv-card gv-card--accent" style="margin-top:16px"><p><strong>Que el agente sugiera y tu equipo decida en lo importante,</strong> sobre todo cobros y reclamos.</p></div>
+</section>
+<p class="gv-foot"><a tabindex="-1" href="https://www.instagram.com/lucianomusellaa/" target="_blank" rel="noopener">@lucianomusellaa</a></p>
+</div></div></section></main>
+  </div>
+  <div class="resource-access lead-pop" role="dialog" aria-modal="true" aria-labelledby="access-title">
+    <section class="lead-pop__card" aria-labelledby="access-title">
+      <span class="lead-pop__eyebrow">Guía paso a paso · Gratis</span>
+      <h2 id="access-title">Desbloquea la guía y los 2 prompts</h2>
+      <p>Déjame tus datos para acceder gratis a <strong>ARM: un CRM con un agente de IA que lee tus chats y ordena tus leads solo</strong>: la guía paso a paso y los 2 prompts para que un agente de IA lea tus chats de WhatsApp, llene la ficha de cada cliente y ordene tus leads por intención de compra.</p>
+      <form id="resource-access-form" class="lead-pop__form" method="post" action="/api/resource-lead">
+        <input type="hidden" name="resource" value="arm-crm-agente-ia">
+        <label>Nombre<input name="nombre" autocomplete="name" required minlength="2" maxlength="120" placeholder="Tu nombre"></label>
+        <label>Email<input name="email" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="email" required maxlength="254" placeholder="tu@email.com"></label>
+        <label>Celular<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="+57 300 000 0000" aria-describedby="phone-help"></label>
+        <small id="phone-help">Incluye el indicativo de tu país.</small>
+        <label>¿Quién eres?<select name="perfil" required><option value="" disabled selected>Elige una opción</option><option value="dueno">Dueño de negocio</option><option value="emprender">Quiero emprender</option><option value="empresa">Trabajo en una empresa y quiero implementar IA en sus procesos</option><option value="aprendiendo">Estoy aprendiendo IA</option><option value="otro">Otro</option></select></label>
+        <button class="btn btn--accent" type="submit"><span class="btn__t">Ver la guía gratis</span></button>
+        <p id="access-status" class="resource-access__status" role="status" aria-live="polite"></p>
+        <small>Al enviar tus datos, recibirás recursos e ideas de IA de Luciano Musella. Sin spam. Puedes dejar de recibirlos cuando quieras.</small>
+      </form>
+      <noscript><p>Activa JavaScript en tu navegador para enviar tus datos y abrir la guía.</p></noscript>
+    </section>
+  </div>
+</body>
+</html>

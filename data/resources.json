@@ -33,6 +33,51 @@
  },
  "resources": [
 {
+  "id": "arm-crm-agente-ia",
+  "slug": "arm-crm-agente-ia",
+  "title": "ARM: un CRM con un agente de IA que lee tus chats y ordena tus leads solo",
+  "category": "negocio",
+  "secondary": [
+    "agentes"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Un agente de IA lee cada chat de WhatsApp, llena la ficha del cliente (interés, etapa, prioridad, próxima acción) y ordena la bandeja por intención de compra. 7 pasos y 2 prompts listos para copiar.",
+  "what_you_get": [
+    "Qué necesitas: WhatsApp Business por API, una base de datos y Claude",
+    "Paso 1 a 3: la ficha del cliente, el webhook de WhatsApp y la base de leads",
+    "Paso 4: el prompt del agente que lee el chat y llena la ficha",
+    "Paso 5 y 6: la bandeja ordenada por intención y respuestas simples",
+    "Paso 7: cómo revisar y afinar la primera semana"
+  ],
+  "ideal_for": [
+    "Negocios que venden por WhatsApp y pierden leads entre tantos chats",
+    "Equipos de venta que quieren saber a quién escribirle primero y qué decirle"
+  ],
+  "includes": [
+    "7 pasos",
+    "2 prompts listos para copiar",
+    "Checklist antes de lanzar"
+  ],
+  "tools": [
+    "WhatsApp Business API",
+    "Claude",
+    "Claude Code",
+    "Supabase"
+  ],
+  "words": 800,
+  "read_min": 5,
+  "related_tutorials": [],
+  "related_resources": [
+    "seguimiento-leads-ia",
+    "agente-ia-whatsapp-prompt"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "jefe-operaciones-ia",
   "slug": "jefe-operaciones-ia",
   "title": "Construye tu jefe de operaciones con IA en Code",
