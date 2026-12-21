@@ -15,6 +15,8 @@
   var LINEA = form ? form.getAttribute('data-linea') || '' : '';
   var rules = LINEA === 'empresas' ? w.empresasQualify : w.aprendeQualify;
   if (!form || !rules) return;
+  // El campo trampa se quita: el autocompletado del celular lo llenaba y el lead se perdía.
+  if (form.elements.website) form.elements.website.remove();
   var Q = rules.QUESTIONS, qualify = rules.qualify, priority = rules.priority, QKEYS = Object.keys(Q);
   // Nombre del contenido en los eventos de Meta (el del programa se queda como estaba).
   var CONTENT = LINEA || 'aprende';
@@ -40,7 +42,7 @@
   var holder = d.getElementById('lfQuestions');
   QKEYS.forEach(function (name) {
     var html = '<div class="lf__field" data-field="' + name + '"><label class="lf__label" for="lf_' + name + '">' + Q[name].label + ' <i>*</i></label>' +
-      '<select id="lf_' + name + '" name="' + name + '" class="is-empty"><option value="">Selecciona</option>';
+      '<select id="lf_' + name + '" name="' + name + '" class="is-empty"><option value="">' + say('Selecciona', 'Seleccione') + '</option>';
     Object.keys(Q[name].options).forEach(function (value) { html += '<option value="' + value + '">' + Q[name].options[value] + '</option>'; });
     holder.insertAdjacentHTML('beforeend', html + '</select></div>');
   });
@@ -60,6 +62,14 @@
   function pixel(kind, name, params, id) {
     if (typeof w.fbq !== 'function') return;
     try { w.fbq(kind, name, params, { eventID: id }); } catch (err) {}
+  }
+  // Pasos del embudo de empresas en el pixel (el programa se queda como estaba).
+  var stepsSent = {};
+  function funnel(name, params) {
+    var key = name + JSON.stringify(params || {});
+    if (LINEA !== 'empresas' || stepsSent[key]) return;
+    stepsSent[key] = true;
+    pixel('trackCustom', name, Object.assign({ content_name: CONTENT }, params), newId('paso'));
   }
   function post(url, body) {
     return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true });
@@ -112,7 +122,7 @@
   }
   // FormularioIniciado + guardado en MAESTRO, una vez por cada contacto distinto.
   function saveContact() {
-    if (contactErrors().length || el.website.value) return;
+    if (contactErrors().length) return;
     contact = readContact();
     var key = [contact.nombre, contact.email, contact.telefono, contact.pais].join('|');
     if (key === sentKey) return;
@@ -130,7 +140,11 @@
   // Si las respuestas ya lo hacen prioritario, sus horarios se van cargando.
   function prefetchPriority() { if (priority(answers())) loadSlots(false, true); }
 
+  // El autocompletado puede dejar el país en blanco: vuelve al primero de la lista.
+  function fixCountry() { if (!el.pais.value) el.pais.selectedIndex = 0; }
+
   form.addEventListener('input', function (e) {
+    fixCountry(); funnel('FormularioTocado');
     var f = e.target.closest('[data-field]');
     if (f) f.classList.remove('is-invalid');
     showErr('');
@@ -150,13 +164,15 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (sending) return;
+    fixCountry();
     var bad = contactErrors();
-    if (bad.length) { mark(bad); showErr(say('Revisa los campos marcados.', 'Revise los campos marcados.')); return; }
+    if (bad.length) { funnel('ErrorFormulario', { campos: bad.join(',') }); mark(bad); showErr(say('Revisa los campos marcados.', 'Revise los campos marcados.')); return; }
     if (more.hidden) { more.hidden = false; loadSlots(); }
     var a = answers();
     bad = QKEYS.filter(function (k) { return !a[k]; });
     if (a.reto.length < 3) bad.push('reto');
     if (bad.length) {
+      funnel('ErrorFormulario', { campos: bad.join(',') });
       mark(bad); showErr(say('Responde las preguntas marcadas para continuar.', 'Responda las preguntas marcadas para continuar.'));
       var first = form.querySelector('[data-field="' + bad[0] + '"] select, [data-field="' + bad[0] + '"] textarea');
       if (first) first.focus();
@@ -168,20 +184,22 @@
     sending = true;
 
     var data = withContact(a);
-    data.step = 'calificacion'; data.event_id = newId('lead'); data.website = el.website.value;
+    data.step = 'calificacion'; data.event_id = newId('lead');
     var qualified = qualify(a);
-    if (!data.website) {
-      if (qualified) pixel('track', 'Lead', { content_name: CONTENT, lead_status: 'calificado' }, data.event_id);
-      else pixel('trackCustom', 'LeadNoCalificado', { content_name: CONTENT, lead_status: 'no_calificado' }, data.event_id);
-    }
+    if (qualified) pixel('track', 'Lead', { content_name: CONTENT, lead_status: 'calificado' }, data.event_id);
+    else pixel('trackCustom', 'LeadNoCalificado', { content_name: CONTENT, lead_status: 'no_calificado' }, data.event_id);
     // Se guarda en segundo plano (el Sheets acepta contacto y calificación en cualquier orden);
     // agendar espera a que termine.
     var sendQualify = function () {
-      return post('/api/aprende-lead', data).then(function (r) { if (!r.ok) throw new Error('lead'); return r.json(); });
+      return post('/api/aprende-lead', data).then(function (r) {
+        if (!r.ok) throw new Error(r.status === 400 ? 'datos' : 'lead');
+        return r.json();
+      });
     };
     retryQualify = sendQualify;
     qualifyReq = sendQualify().catch(function () { return sendQualify(); });
-    qualifyReq.catch(function () {});
+    // Si el servidor no acepta los datos, vuelve al formulario en vez de dejar elegir una hora que no se puede confirmar.
+    qualifyReq.catch(function (err) { if (err.message === 'datos') backToForm(); });
 
     form.hidden = true;
     if (qualified) return openCalendar(priority(a));
@@ -190,6 +208,16 @@
     names(notFit); notFit.hidden = false;
     book.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+
+  function backToForm() {
+    funnel('ErrorFormulario', { campos: 'servidor' });
+    sending = false; form.hidden = false; summary.hidden = true; bookStep(1);
+    d.getElementById('lfNotFit').hidden = true; book.classList.remove('book--single');
+    cal.hidden = false; cal.classList.add('is-locked');
+    mark(['telefono', 'email']);
+    showErr(say('No pudimos guardar tus datos. Revisa tu WhatsApp y tu email, por favor.', 'No pudimos guardar sus datos. Revise su WhatsApp y su email, por favor.'));
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   /* ---------- paso 3: calendario ---------- */
   var cal = d.getElementById('lfCal');
@@ -259,6 +287,7 @@
     if (!monthCursor || monthCursor < firstMonth || monthCursor > lastMonth) monthCursor = firstMonth;
     if (!byDay[selectedDay]) { selectedDay = days[0]; selectedSlot = ''; }
     renderMonth(); renderTimes();
+    if (!cal.classList.contains('is-locked')) funnel('HorariosVistos');
   }
 
   function renderMonth() {
@@ -301,7 +330,7 @@
   $('[data-times]').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-slot]');
     if (!b) return;
-    selectedSlot = b.getAttribute('data-slot'); showError('');
+    selectedSlot = b.getAttribute('data-slot'); showError(''); funnel('HorarioElegido');
     renderTimes();
     $('[data-book]').focus({ preventScroll: true });
   });
@@ -327,7 +356,7 @@
         pixel('track', 'Schedule', { content_name: CONTENT }, id);
         done(r.body.cita);
       })
-      .catch(function () { showError(say('No pudimos confirmar tu llamada. Inténtalo de nuevo en unos segundos.', 'No pudimos confirmar la conversación. Inténtelo de nuevo en unos segundos.')); })
+      .catch(function () { funnel('ErrorAgendar'); showError(say('No pudimos confirmar tu llamada. Inténtalo de nuevo en unos segundos.', 'No pudimos confirmar la conversación. Inténtelo de nuevo en unos segundos.')); })
       .then(function () { booking = false; button.disabled = false; button.textContent = label; });
   });
 

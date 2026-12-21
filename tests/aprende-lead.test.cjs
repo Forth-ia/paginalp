@@ -108,16 +108,26 @@ test('keeps the national number and sends Meta the country code', async () => {
   assert.deepEqual(res.meta[0].user_data.ph, [sha('525512345678')]);
 });
 
-test('rejects invalid submissions and ignores bots without contacting anyone', async () => {
+test('rejects invalid submissions without contacting anyone', async () => {
   for (const body of [null, '{', {}, { ...valid, aplica: 'otro' }, { ...valid, reto: '' }, { ...valid, email: 'x' },
-    { ...valid, telefono: '123' }, { ...valid, nombre: '=CMD()' }, { ...valid, event_id: 'bad id' }, { ...valid, pais: 'Narnia' }]) {
+    { ...valid, telefono: '123' }, { ...valid, nombre: '=CMD()' }, { ...valid, event_id: 'bad id' }]) {
     const res = await run(leadHandler, { method: 'POST', body });
     assert.equal(res.statusCode, 400);
     assert.equal(res.calls.length, 0);
   }
-  const bot = await run(leadHandler, { method: 'POST', body: { ...valid, website: 'spam.com' } });
-  assert.equal(bot.statusCode, 200);
-  assert.equal(bot.calls.length, 0);
+});
+
+test('never drops a real lead because of phone autofill (hidden field, country or prefix)', async () => {
+  for (const [extra, telefono, pais] of [[{ website: 'https://empresa.co' }, '3214056645', 'Colombia'],
+    [{ pais: '' }, '3214056645', ''], [{ pais: 'Narnia' }, '3214056645', ''],
+    [{ pais: '', telefono: '+57 321 405 6645' }, '3214056645', 'Colombia'],
+    [{ telefono: '0057 321 405 6645' }, '3214056645', 'Colombia']]) {
+    const res = await run(leadHandler, { method: 'POST', body: { ...valid, ...extra } });
+    assert.equal(res.statusCode, 200, JSON.stringify(extra));
+    assert.equal(res.agenda.length, 1);
+    assert.equal(res.agenda[0].telefono, telefono);
+    assert.equal(res.agenda[0].pais, pais);
+  }
 });
 
 test('still answers the visitor when Meta and the sheet fail, without recording the event', async () => {

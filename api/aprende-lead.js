@@ -1,4 +1,4 @@
-const { readBody, parseContact, addAnswers, answerLabels, sheetFields, rulesFor } = require('./_lib/lead.js');
+const { readBody, parseContact, contactIssues, addAnswers, answerLabels, sheetFields, rulesFor } = require('./_lib/lead.js');
 const { sendEvent, clientOf } = require('./_lib/meta.js');
 const { callAgenda } = require('./_lib/agenda.js');
 
@@ -12,10 +12,12 @@ module.exports = async function (req, res) {
     return res.status(405).json({ ok: false });
   }
   const data = readBody(req);
-  // Campo trampa invisible: los bots lo llenan, las personas no.
-  if (data && data.website) return res.status(200).json({ ok: true, qualified: false });
+  // Sin campo trampa: el autocompletado de los celulares lo llenaba y se perdían leads reales.
   const lead = parseContact(data);
-  if (!lead) return res.status(400).json({ ok: false });
+  if (!lead) {
+    console.warn('aprende_lead_rejected', { step: data && data.step, linea: data && data.linea === 'empresas' ? 'empresas' : '', campos: contactIssues(data) });
+    return res.status(400).json({ ok: false, error: 'contacto' });
+  }
   const person = { email: lead.email, nombre: lead.nombre, telefonoMeta: lead.telefonoMeta, fbp: lead.fbp, fbc: lead.fbc };
   // Línea "empresas": agenda de getforth.ai (preguntas de empresas-qualify.js). Sin línea: el programa.
   const linea = data.linea === 'empresas' ? 'empresas' : '';

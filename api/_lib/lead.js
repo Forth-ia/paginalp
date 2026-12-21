@@ -39,11 +39,17 @@ function parseContact(data) {
   // Sin país (página en caché de antes del selector) el número se usa tal como llegó.
   lead.telefonoMeta = lead.telefono;
   if (data.pais !== undefined) {
-    const country = COUNTRIES.find(c => c[0] === data.pais);
-    if (!country) return null;
-    if (lead.telefono.startsWith(country[1]) && lead.telefono.length > 10) lead.telefono = lead.telefono.slice(country[1].length);
-    lead.telefonoMeta = country[1] + lead.telefono;
-    lead.pais = country[0];
+    // Un país vacío o raro (el autocompletado del celular puede dejarlo así) nunca bota el lead:
+    // se deduce del indicativo o queda sin país.
+    lead.telefono = lead.telefono.replace(/^00/, '');
+    const country = COUNTRIES.find(c => c[0] === data.pais) ||
+      (lead.telefono.length > 10 && COUNTRIES.find(c => lead.telefono.startsWith(c[1])));
+    lead.telefonoMeta = lead.telefono;
+    if (country) {
+      if (lead.telefono.startsWith(country[1]) && lead.telefono.length > 10) lead.telefono = lead.telefono.slice(country[1].length);
+      if ((country[1] + lead.telefono).length <= 15) lead.telefonoMeta = country[1] + lead.telefono;
+      lead.pais = country[0];
+    }
   }
   const valid = lead.nombre.length >= 2 && !/^[=+@-]/.test(lead.nombre) &&
     EMAIL_RE.test(lead.email) && !/^[=+@-]/.test(lead.email) &&
@@ -51,6 +57,14 @@ function parseContact(data) {
     lead.telefono.length >= 6 && lead.telefonoMeta.length <= 15 &&
     /^[\w-]{8,80}$/.test(lead.event_id);
   return valid ? lead : null;
+}
+
+// Qué campos hicieron que parseContact rechazara el lead: solo nombres de campo, para los
+// registros de Vercel (nunca los datos de la persona).
+function contactIssues(data) {
+  if (!data || typeof data !== 'object') return ['cuerpo'];
+  const ok = { nombre: 'Nombre Prueba', email: 'a@b.co', telefono: '3000000000', event_id: 'prueba-0000' };
+  return Object.keys(ok).filter(key => !parseContact({ ...ok, [key]: data[key] }));
 }
 
 // UTMs que llegan del navegador (anuncios, links de ManyChat). Solo texto corto y seguro.
@@ -89,4 +103,4 @@ const sheetFields = lead => ({
   fbp: lead.fbp, fbc: lead.fbc, utm: lead.utm
 });
 
-module.exports = { queryParam, readBody, parseContact, parseUtm, addAnswers, answerLabels, sheetFields, rulesFor, COUNTRIES, EMAIL_RE };
+module.exports = { queryParam, readBody, parseContact, contactIssues, parseUtm, addAnswers, answerLabels, sheetFields, rulesFor, COUNTRIES, EMAIL_RE };
