@@ -485,10 +485,13 @@ function agendar_(d) {
     // exige calificar. Desde /aprende sí.
     if (!d.directo && lead.calificado !== 'Sí') { resultado = { ok: false, error: 'no_calificado' }; return; }
     var contacto = { nombre: lead.nombre, telefono: String(lead.telefono || ''), pais: lead.pais };
-    if (lead.cita_inicio && new Date(lead.cita_inicio).getTime() > Date.now() && lead.estado === 'Agendado') {
+    var inicio = new Date(d.inicio);
+    var vigente = lead.cita_inicio && new Date(lead.cita_inicio).getTime() > Date.now() && lead.estado === 'Agendado' && citaViva_(lead);
+    // Misma hora (o reintento de Vercel porque se perdió la respuesta): la cita ya está hecha.
+    // Con otra hora se mueve la cita (cambiar_hora); el link personal conserva la que tenía.
+    if (vigente && (!d.cambiar_hora || d.directo || new Date(lead.cita_inicio).getTime() === inicio.getTime())) {
       resultado = Object.assign({ ok: true, ya_agendado: true, cita: citaDe_(lead) }, contacto); return;
     }
-    var inicio = new Date(d.inicio);
     var minimo = Date.now() + AG.avisoMinimoMin * 60000;
     if (isNaN(inicio.getTime()) || inicio.getTime() < minimo) { resultado = { ok: false, error: 'no_disponible' }; return; }
     // Solo dentro de la ventana de agenda (día de hoy + 2 hábiles, o la que se abrió por falta de
@@ -498,6 +501,22 @@ function agendar_(d) {
 
     // Empresas: la llamada es solo con el closer principal (Luciano).
     if (lead.linea === 'Empresas' && libres.indexOf(AG.prioritario) === -1) { resultado = { ok: false, error: 'no_disponible' }; return; }
+    if (vigente) {
+      if (libres.indexOf(lead.closer) === -1) { resultado = { ok: false, error: 'no_disponible' }; return; }
+      Calendar.Events.patch({
+        start: { dateTime: inicio.toISOString(), timeZone: AG.zona },
+        end: { dateTime: new Date(inicio.getTime() + AG.duracionMin * 60000).toISOString(), timeZone: AG.zona }
+      }, lead.closer, lead.evento_calendario, { sendUpdates: 'all' });
+      var cambio = {
+        cita: Utilities.formatDate(inicio, AG.zona, 'dd/MM/yyyy HH:mm'), cita_inicio: inicio.toISOString(),
+        recordatorio_24h: '', recordatorio_1h: ''
+      };
+      escribirFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email, cambio);
+      actualizarAgendado_(d.email, cambio);
+      CacheService.getScriptCache().removeAll(['horarios', 'horarios_prioridad', 'horarios_principal']);
+      Object.keys(cambio).forEach(function (k) { lead[k] = cambio[k]; });
+      resultado = Object.assign({ ok: true, cambiada: true, cita: citaDe_(lead) }, contacto); return;
+    }
     var closer = (lead.prioridad === 'Alta' || lead.linea === 'Empresas') && libres.indexOf(AG.prioritario) !== -1
       ? AG.closers.filter(function (c) { return c.email === AG.prioritario; })[0]
       : elegirCloser_(libres);
@@ -521,7 +540,8 @@ function agendar_(d) {
     };
     if (d.evento_meta) campos.eventos_meta_agregar = d.evento_meta;
     escribirFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email, campos);
-    ubicarEnPagina_(d.email, HOJA_AGENDADOS);
+    // ubicar_aparte: mover el lead de pestaña es lo más lento; se hace en "avisar_cita", ya respondido el lead.
+    if (!d.ubicar_aparte) ubicarEnPagina_(d.email, HOJA_AGENDADOS);
     CacheService.getScriptCache().removeAll(['horarios', 'horarios_prioridad', 'horarios_principal']);
     Object.keys(campos).forEach(function (k) { lead[k] = campos[k]; });
     resultado = Object.assign({ ok: true, cita: citaDe_(lead) }, contacto);
@@ -531,8 +551,20 @@ function agendar_(d) {
   return resultado;
 }
 
+// false solo si el evento ya no existe o se canceló en Google Calendar (la sincronización tarda hasta 15 min).
+function citaViva_(lead) {
+  if (!lead.evento_calendario || !lead.closer) return true;
+  try { return Calendar.Events.get(lead.closer, lead.evento_calendario).status !== 'cancelled'; }
+  catch (err) { return !/not found|deleted|404|410/i.test(String(err)); }
+}
+
 // Correos de la cita recién agendada (closer y lead). Va aparte para no hacer esperar al lead.
 function avisarCita_(d) {
+  // Si falla, lo corrige sincronizarCitas_ y el aviso sale igual.
+  try { if (d.ubicar) conLock_(function () {
+    var actual = leerFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email);
+    if (actual && actual.estado === 'Agendado') ubicarEnPagina_(d.email, HOJA_AGENDADOS);
+  }); } catch (err) { console.error('ubicar cita', err); }
   var lead = leerFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, d.email);
   if (!lead || lead.estado !== 'Agendado') return { ok: false, error: 'sin_cita' };
   var closer = AG.closers.filter(function (c) { return c.email === lead.closer; })[0];
@@ -642,11 +674,12 @@ function sincronizarCitas_() {
   var valores = hoja.getDataRange().getValues();
   var mapa = mapaColumnas_(valores[0], COLUMNAS_MAESTRO);
   var desde = Date.now() - 3600000; // solo citas que no han terminado
-  var cambios = [];
+  var cambios = [], sinUbicar = [], ubicados = correosEn_([HOJA_AGENDADOS, HOJA_EMP_AGENDADOS]);
   for (var i = 1; i < valores.length; i++) {
     var lead = objetoFila_(valores[i], mapa);
     if (lead.estado !== 'Agendado' || !lead.evento_calendario || !lead.closer || !lead.cita_inicio) continue;
     if (new Date(lead.cita_inicio).getTime() < desde) continue;
+    if (!ubicados[String(lead.email).trim().toLowerCase()]) sinUbicar.push(lead.email);
     var evento = null;
     try {
       evento = Calendar.Events.get(lead.closer, lead.evento_calendario);
@@ -662,6 +695,13 @@ function sincronizarCitas_() {
       cambios.push({ email: email, inicio: new Date(evento.start.dateTime), meet: evento.hangoutLink || lead.meet });
     }
   }
+  // Con cita pero fuera de "Agendados" (no alcanzó a correr "avisar_cita"): se ubica aquí.
+  sinUbicar.forEach(function (email) {
+    conLock_(function () {
+      var actual = leerFila_(HOJA_MAESTRO, COLUMNAS_MAESTRO, email);
+      if (actual && actual.estado === 'Agendado') ubicarEnPagina_(email, HOJA_AGENDADOS);
+    });
+  });
   cambios.forEach(function (c) {
     conLock_(function () {
       if (c.cancelada) {
@@ -682,6 +722,19 @@ function sincronizarCitas_() {
   });
   if (cambios.length) CacheService.getScriptCache().removeAll(['horarios', 'horarios_prioridad', 'horarios_principal']);
   console.log('Citas al día con el calendario: ' + cambios.length + ' cambios');
+}
+
+// { email: true } de los leads que están en esas pestañas.
+function correosEn_(nombres) {
+  var correos = {};
+  nombres.forEach(function (nombre) {
+    var hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(nombre);
+    if (!hoja || hoja.getLastRow() < 2) return;
+    var valores = hoja.getDataRange().getValues(), col = valores[0].indexOf('Email');
+    if (col === -1) return;
+    valores.slice(1).forEach(function (f) { correos[String(f[col]).trim().toLowerCase()] = true; });
+  });
+  return correos;
 }
 
 function activarRecordatorios() {

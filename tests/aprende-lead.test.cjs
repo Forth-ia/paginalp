@@ -157,6 +157,23 @@ test('books a qualified lead and sends Schedule with the same person data', asyn
   assert.deepEqual(res.meta[0].user_data.em, [sha('ana@example.com')]);
 });
 
+test('a lost reply from Google is checked again instead of failing, and still sends Schedule', async () => {
+  const cita = { inicio: '2026-11-02T16:00:00.000Z', meet: 'https://meet.google.com/abc', closer: 'Luciano' };
+  let n = 0;
+  const res = await run(agendaHandler, { method: 'POST', body: { ...contact, event_id: 'schedule-abc123', inicio: cita.inicio } },
+    action => action !== 'agendar' ? { ok: true } : ++n === 1 ? new Error('timeout') : { ok: true, ya_agendado: true, cita });
+  assert.deepEqual(res.body, { ok: true, cita });
+  assert.equal(n, 2);
+  assert.equal(res.meta[0].event_name, 'Schedule');
+});
+
+test('changing the time moves the booking without counting another Schedule', async () => {
+  const cita = { inicio: '2026-11-02T16:00:00.000Z', meet: 'https://meet.google.com/abc', closer: 'Luciano' };
+  const res = await run(agendaHandler, { method: 'POST', body: { ...contact, inicio: cita.inicio } }, () => ({ ok: true, cambiada: true, cita }));
+  assert.deepEqual(res.body, { ok: true, cambiada: true, cita });
+  assert.equal(res.meta.length, 0);
+});
+
 test('booking a taken slot answers 409 and sends nothing to Meta', async () => {
   const res = await run(agendaHandler, { method: 'POST', body: { ...contact, inicio: '2026-11-02T16:00:00.000Z' } }, () => ({ ok: false, error: 'no_disponible' }));
   assert.equal(res.statusCode, 409);

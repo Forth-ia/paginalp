@@ -339,7 +339,7 @@
     if (booking || !selectedSlot) return;
     booking = true;
     var button = $('[data-book]'), label = button.textContent, id = newId('schedule');
-    button.disabled = true; button.textContent = say('Confirmando tu llamada…', 'Confirmando…'); showError('');
+    button.disabled = true; button.textContent = say('Confirmando, unos segundos…', 'Confirmando, unos segundos…'); showError('');
     // Primero tiene que quedar guardada la calificación (normalmente ya terminó).
     // Si no se pudo guardar (sin conexión), se reintenta aquí.
     qualifyReq = (qualifyReq || Promise.resolve()).catch(function () { return retryQualify(); });
@@ -353,7 +353,7 @@
           return loadSlots(true, prioritySlots).then(renderSlots);
         }
         if (!r.body.ok) throw new Error('book');
-        pixel('track', 'Schedule', { content_name: CONTENT }, id);
+        if (!r.body.ya_agendado && !r.body.cambiada) pixel('track', 'Schedule', { content_name: CONTENT }, id);
         done(r.body.cita);
       })
       .catch(function () { funnel('ErrorAgendar'); showError(say('No pudimos confirmar tu llamada. Inténtalo de nuevo en unos segundos.', 'No pudimos confirmar la conversación. Inténtelo de nuevo en unos segundos.')); })

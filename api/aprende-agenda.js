@@ -36,10 +36,19 @@ module.exports = async function (req, res) {
   if (!lead) return res.status(400).json({ ok: false, error: directo ? 'link' : undefined });
   if (!inicio) return res.status(400).json({ ok: false });
 
+  // El script revisa que el lead esté calificado (o que venga con su link) y que el horario siga libre.
+  const pedido = { email: lead.email, inicio, evento_meta: 'Schedule', avisos_aparte: true, ubicar_aparte: true, cambiar_hora: true, directo };
   let result;
   try {
-    // El script revisa que el lead esté calificado (o que venga con su link) y que el horario siga libre.
-    result = await callAgenda('agendar', { email: lead.email, inicio, evento_meta: 'Schedule', avisos_aparte: true, directo }, 40000);
+    try {
+      result = await callAgenda('agendar', pedido, 20000);
+    } catch (error) {
+      // A veces la cita queda hecha pero la respuesta de Google no llega. Se pregunta otra vez:
+      // si ya estaba, el script contesta ya_agendado con esa misma hora (nunca crea dos).
+      console.warn('aprende_agenda_book_retry', { error: error.message });
+      result = await callAgenda('agendar', pedido, 35000);
+      if (result.ok && result.ya_agendado && result.cita && result.cita.inicio === inicio) delete result.ya_agendado;
+    }
   } catch (error) {
     console.error('aprende_agenda_book_failed', { error: error.message });
     return res.status(502).json({ ok: false });
@@ -52,16 +61,17 @@ module.exports = async function (req, res) {
   if (directo) { lead.nombre = result.nombre || ''; lead.telefonoMeta = phoneForMeta(result.telefono, result.pais); }
   const linea = !directo && data.linea === 'empresas' ? 'empresas' : '';
   // El lead ve su confirmación ya; Meta y los correos (closer y lead) salen justo después.
+  // Un cambio de hora no es otra reserva: no se manda Schedule de nuevo.
   const followUp = () => Promise.allSettled([
-    sendEvent({
+    result.cambiada ? null : sendEvent({
       name: 'Schedule', id: lead.event_id, req, url: lead.source_url,
       person: { email: lead.email, nombre: lead.nombre, telefonoMeta: lead.telefonoMeta, fbp: lead.fbp, fbc: lead.fbc },
       custom: { content_name: directo ? 'agendar' : linea || 'aprende' }, linea
     }).catch(error => console.error('aprende_agenda_meta_failed', { error: error.message })),
-    callAgenda('avisar_cita', { email: lead.email }).catch(error => console.error('aprende_agenda_mail_failed', { error: error.message }))
+    callAgenda('avisar_cita', { email: lead.email, ubicar: true }, 40000).catch(error => console.error('aprende_agenda_mail_failed', { error: error.message }))
   ]);
   if (!runAfterResponse(followUp)) await followUp();
-  return res.status(200).json({ ok: true, cita: result.cita, ...nombre });
+  return res.status(200).json({ ok: true, ...(result.cambiada ? { cambiada: true } : {}), cita: result.cita, ...nombre });
 };
 
 // El Sheets guarda el WhatsApp de /aprende sin indicativo (con su País) y el del pop-up con él.
