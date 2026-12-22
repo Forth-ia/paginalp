@@ -172,7 +172,8 @@
     if (more.hidden) { more.hidden = false; loadSlots(); }
     var a = answers();
     bad = QKEYS.filter(function (k) { return !a[k]; });
-    if (a.reto.length < 3) bad.push('reto');
+    // Empresas: la pregunta abierta es opcional.
+    if (LINEA !== 'empresas' && a.reto.length < 3) bad.push('reto');
     if (bad.length) {
       funnel('ErrorFormulario', { campos: bad.join(',') });
       mark(bad); showErr(say('Responde las preguntas marcadas para continuar.', 'Responda las preguntas marcadas para continuar.'));

@@ -85,8 +85,9 @@ function addAnswers(lead, data) {
   const { QUESTIONS } = rulesFor(lead.linea);
   Object.keys(QUESTIONS).forEach(key => { lead[key] = data[key]; });
   lead.reto = clip(data.reto, 1000);
+  // Empresas: la pregunta abierta es opcional (ahí se quedaban leads, dic 2026); el programa la pide.
   return Object.keys(QUESTIONS).every(key => Object.prototype.hasOwnProperty.call(QUESTIONS[key].options, lead[key])) &&
-    lead.reto.length >= 3;
+    (lead.linea === 'empresas' || lead.reto.length >= 3);
 }
 
 // Textos de las respuestas para el Sheets.

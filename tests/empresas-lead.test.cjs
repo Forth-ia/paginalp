@@ -108,3 +108,11 @@ test('without the Forth token configured, company events are not sent to the pro
     assert.equal(res.agenda[0].evento_meta, undefined);
   } finally { process.env.META_CAPI_TOKEN_EMPRESAS = saved.id; }
 });
+
+test('empresas: la pregunta abierta es opcional', async () => {
+  const res = await run({ ...contact, ...empresa, reto: '', linea: 'empresas', step: 'calificacion' });
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body, { ok: true, qualified: true });
+  const program = await run({ ...contact, aplica: 'dueno', inicio: 'ya', inversion: 'listo', reto: '', step: 'calificacion' });
+  assert.equal(program.statusCode, 400);
+});
