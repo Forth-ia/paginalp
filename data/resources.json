@@ -33,6 +33,52 @@
  },
  "resources": [
 {
+  "id": "robale-clientes-competencia-ia",
+  "slug": "robale-clientes-competencia-ia",
+  "title": "Róbale clientes a tu competencia con IA",
+  "category": "negocio",
+  "secondary": [
+    "claude"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Usa las peores reseñas de tu competencia para encontrar su principal problema, construye con Claude una plataforma que lo resuelve y sal a venderla. 5 pasos y 5 prompts listos para copiar.",
+  "what_you_get": [
+    "Qué necesitas: Claude, Google Maps y entre 3 y 5 competidores",
+    "Paso 1: recopila las peores reseñas de tu competencia",
+    "Paso 2: el prompt que agrupa las quejas y elige el problema a atacar",
+    "Paso 3 y 4: construye el prototipo y pásalo a una app real con Claude Code",
+    "Paso 5: frase de venta, guion, mensajes de WhatsApp y objeciones"
+  ],
+  "ideal_for": [
+    "Dueños de negocio que quieren quitarle clientes a la competencia resolviendo lo que ella no resuelve",
+    "Equipos que quieren validar una idea de producto antes de construirla"
+  ],
+  "includes": [
+    "5 pasos",
+    "5 prompts listos para copiar",
+    "Plan de la semana"
+  ],
+  "tools": [
+    "Claude",
+    "Google Maps",
+    "Claude Code",
+    "Supabase",
+    "Vercel"
+  ],
+  "words": 900,
+  "read_min": 5,
+  "related_tutorials": [],
+  "related_resources": [
+    "arm-crm-agente-ia",
+    "jefe-operaciones-ia"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "arm-crm-agente-ia",
   "slug": "arm-crm-agente-ia",
   "title": "ARM: un CRM con un agente de IA que lee tus chats y ordena tus leads solo",

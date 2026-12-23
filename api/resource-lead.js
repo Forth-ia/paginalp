@@ -2,6 +2,7 @@
 // Apps Script de agenda (apps-script-agenda.gs). URL y clave solo en Vercel.
 const { parseUtm } = require('./_lib/lead.js');
 const RESOURCES = new Map([
+  ['robale-clientes-competencia-ia', 'Róbale clientes a tu competencia con IA'],
   ['arm-crm-agente-ia', 'ARM: un CRM con un agente de IA que lee tus chats y ordena tus leads solo'],
   ['jefe-operaciones-ia', 'Construye tu jefe de operaciones con IA en Code'],
   ['sistema-operativo-agentes-ia', 'Cómo crear tu propio sistema operativo de agentes de IA (Content OS)'],
@@ -67,7 +68,7 @@ const PERFILES = {
   empresa: 'Trabajo en una empresa y quiero implementar IA en sus procesos',
   aprendiendo: 'Estoy aprendiendo IA', otro: 'Otro'
 };
-const PIDEN_PERFIL = new Set(['arm-crm-agente-ia', 'jefe-operaciones-ia', 'sistema-operativo-agentes-ia', 'ejercito-7-agentes-contenido', 'automatizar-trabajo-claude', 'editar-reels-claude', 'mapa-5-agentes-contenido', 'checklist-geo-chatgpt', 'agente-ia-whatsapp-prompt', 'servicio-con-ia-3-piezas', 'second-brain-obsidian-claude', 'empresa-agentes-ia-relay', '3-skills-diseno-web', 'claude-meetings-google-meet', 'instagram-agent-skill-claude', 'jarvis-claude-code']);
+const PIDEN_PERFIL = new Set(['robale-clientes-competencia-ia', 'arm-crm-agente-ia', 'jefe-operaciones-ia', 'sistema-operativo-agentes-ia', 'ejercito-7-agentes-contenido', 'automatizar-trabajo-claude', 'editar-reels-claude', 'mapa-5-agentes-contenido', 'checklist-geo-chatgpt', 'agente-ia-whatsapp-prompt', 'servicio-con-ia-3-piezas', 'second-brain-obsidian-claude', 'empresa-agentes-ia-relay', '3-skills-diseno-web', 'claude-meetings-google-meet', 'instagram-agent-skill-claude', 'jarvis-claude-code']);
 
 function collectorError(code) {
   const error = new Error(code);
