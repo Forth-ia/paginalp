@@ -33,6 +33,49 @@
  },
  "resources": [
 {
+  "id": "astra-vs-opus-comparaciones",
+  "slug": "astra-vs-opus-comparaciones",
+  "title": "Astra 6.3 vs. Opus 5.6: las comparaciones completas",
+  "category": "claude",
+  "secondary": [
+    "empezar"
+  ],
+  "type": "analisis-articulo",
+  "type_label": "Análisis",
+  "summary": "Astra 6.3 contra Opus 5.6 en videojuegos, simulaciones 3D, páginas web y diseño: tiempos, costos, benchmarks, cuál elegir por tarea y 3 prompts para hacer tu propia prueba.",
+  "what_you_get": [
+    "La respuesta corta: cuál elegir según la tarea",
+    "7 pruebas lado a lado: videojuego, agua y vidrio, tráiler 3D, pentágono y diseño",
+    "Precio por token, velocidad, costo por tarea y benchmarks",
+    "Cómo hacer tu propia comparación en 5 pasos",
+    "3 prompts listos para probar los dos modelos"
+  ],
+  "ideal_for": [
+    "Quienes dudan entre Opus 5.6 y Astra 6.3 para su trabajo",
+    "Equipos que pagan por uso en la API y quieren saber cuál sale más barato por tarea"
+  ],
+  "includes": [
+    "7 pruebas comparadas",
+    "Tabla de precios y benchmarks",
+    "3 prompts listos para copiar"
+  ],
+  "tools": [
+    "Claude Opus 5.6",
+    "GPT-6.3 Astra"
+  ],
+  "words": 800,
+  "read_min": 4,
+  "related_tutorials": [],
+  "related_resources": [
+    "robale-clientes-competencia-ia",
+    "3-skills-diseno-web"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "robale-clientes-competencia-ia",
   "slug": "robale-clientes-competencia-ia",
   "title": "Róbale clientes a tu competencia con IA",

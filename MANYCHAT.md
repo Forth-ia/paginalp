@@ -980,3 +980,23 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/robale-clientes-competencia-ia/
 
 La distinción depende de la URL enviada.
+
+
+## Astra 6.3 vs. Opus 5.6: las comparaciones completas
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/astra-vs-opus-comparaciones/
+
+Exige nombre, correo, celular y la pregunta "¿Quién eres?" (Dueño de negocio, Quiero
+emprender, Trabajo en una empresa y quiero implementar IA en sus procesos, Estoy
+aprendiendo IA u Otro). La respuesta queda en la columna "¿Quién eres?" de MAESTRO y de
+"ManyChat - Orgánicos". Muestra la guía de fondo sin permitir interactuar con ella ni
+cerrar el formulario. Solo redirige después de confirmar el guardado, con fuente
+`ManyChat · Astra 6.3 vs. Opus 5.6: las comparaciones completas`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/astra-vs-opus-comparaciones/
+
+La distinción depende de la URL enviada.
