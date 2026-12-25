@@ -1631,3 +1631,24 @@ test('Astra 6.3 vs. Opus 5.6 requires contact fields, a valid "¿Quién eres?" a
     assert.equal(success.body.redirect, '/recursos/astra-vs-opus-comparaciones/');
   } finally { global.fetch = original; }
 });
+
+test('El loop productivo requires contact fields, a valid "¿Quién eres?" answer and confirmed storage', async () => {
+  const original = global.fetch;
+  const sent = [];
+  global.fetch = async (_, options) => { sent.push(JSON.parse(options.body)); return { ok: true, json: async () => ({ ok: true }) }; };
+  try {
+    const body = { ...valid, resource: 'loop-productivo-panel-equipo', perfil: 'dueno' };
+    for (const field of ['nombre', 'email', 'telefono', 'perfil']) {
+      const res = response();
+      await handler({ method: 'POST', body: { ...body, [field]: '' } }, res);
+      assert.equal(res.statusCode, 400);
+    }
+    assert.equal(sent.length, 0);
+    const success = response();
+    await handler({ method: 'POST', body }, success);
+    assert.equal(success.statusCode, 200);
+    assert.equal(sent[0].fuente, 'ManyChat · El loop productivo: guía para montar el panel de tu equipo con Claude');
+    assert.equal(sent[0].perfil, 'Dueño de negocio');
+    assert.equal(success.body.redirect, '/recursos/loop-productivo-panel-equipo/');
+  } finally { global.fetch = original; }
+});

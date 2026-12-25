@@ -1000,3 +1000,23 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/astra-vs-opus-comparaciones/
 
 La distinción depende de la URL enviada.
+
+
+## El loop productivo: guía para montar el panel de tu equipo con Claude
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/loop-productivo-panel-equipo/
+
+Exige nombre, correo, celular y la pregunta "¿Quién eres?" (Dueño de negocio, Quiero
+emprender, Trabajo en una empresa y quiero implementar IA en sus procesos, Estoy
+aprendiendo IA u Otro). La respuesta queda en la columna "¿Quién eres?" de MAESTRO y de
+"ManyChat - Orgánicos". Muestra la guía de fondo sin permitir interactuar con ella ni
+cerrar el formulario. Solo redirige después de confirmar el guardado, con fuente
+`ManyChat · El loop productivo: guía para montar el panel de tu equipo con Claude`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/loop-productivo-panel-equipo/
+
+La distinción depende de la URL enviada.

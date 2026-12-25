@@ -33,6 +33,53 @@
  },
  "resources": [
 {
+  "id": "loop-productivo-panel-equipo",
+  "slug": "loop-productivo-panel-equipo",
+  "title": "El loop productivo: guía para montar el panel de tu equipo con Claude",
+  "category": "negocio",
+  "secondary": [
+    "claude"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Monta el panel de tu equipo con Claude en 4 pasos: objetivo, calidad, feedback y velocidad. Plantilla de OKRs, rúbrica, rutina semanal y 6 prompts listos para copiar.",
+  "what_you_get": [
+    "El loop en 4 pasos: objetivo, calidad, feedback y velocidad",
+    "Los 12 módulos del panel de Forth y tu versión simple de cada uno",
+    "Plantilla de OKRs y rúbrica de calidad de ejemplo",
+    "La rutina semanal mínima y los 2 números para medir la velocidad",
+    "6 prompts: OKRs, agente revisor, feedback semanal y 3 para construir la app con Claude Code"
+  ],
+  "ideal_for": [
+    "Dueños de negocio que quieren que su equipo sepa qué mover cada semana",
+    "Líderes que quieren dar feedback semanal sin depender de su opinión"
+  ],
+  "includes": [
+    "Plantilla de OKRs",
+    "Rúbrica de calidad",
+    "Plan de 4 semanas",
+    "6 prompts listos para copiar"
+  ],
+  "tools": [
+    "Claude",
+    "Claude Code",
+    "Next.js",
+    "Supabase",
+    "Vercel"
+  ],
+  "words": 1600,
+  "read_min": 8,
+  "related_tutorials": [],
+  "related_resources": [
+    "jefe-operaciones-ia",
+    "sistema-operativo-agentes-ia"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "astra-vs-opus-comparaciones",
   "slug": "astra-vs-opus-comparaciones",
   "title": "Astra 6.3 vs. Opus 5.6: las comparaciones completas",
