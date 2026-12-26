@@ -1652,3 +1652,24 @@ test('El loop productivo requires contact fields, a valid "¿Quién eres?" answe
     assert.equal(success.body.redirect, '/recursos/loop-productivo-panel-equipo/');
   } finally { global.fetch = original; }
 });
+
+test('Cómo dirigir un video con IA requires contact fields, a valid "¿Quién eres?" answer and confirmed storage', async () => {
+  const original = global.fetch;
+  const sent = [];
+  global.fetch = async (_, options) => { sent.push(JSON.parse(options.body)); return { ok: true, json: async () => ({ ok: true }) }; };
+  try {
+    const body = { ...valid, resource: 'dirigir-video-ia-astra-happywan', perfil: 'dueno' };
+    for (const field of ['nombre', 'email', 'telefono', 'perfil']) {
+      const res = response();
+      await handler({ method: 'POST', body: { ...body, [field]: '' } }, res);
+      assert.equal(res.statusCode, 400);
+    }
+    assert.equal(sent.length, 0);
+    const success = response();
+    await handler({ method: 'POST', body }, success);
+    assert.equal(success.statusCode, 200);
+    assert.equal(sent[0].fuente, 'ManyChat · Cómo dirigir un video con IA: Astra + C++ + HappyWan');
+    assert.equal(sent[0].perfil, 'Dueño de negocio');
+    assert.equal(success.body.redirect, '/recursos/dirigir-video-ia-astra-happywan/');
+  } finally { global.fetch = original; }
+});

@@ -1020,3 +1020,23 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/loop-productivo-panel-equipo/
 
 La distinción depende de la URL enviada.
+
+
+## Cómo dirigir un video con IA: Astra + C++ + HappyWan
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/dirigir-video-ia-astra-happywan/
+
+Exige nombre, correo, celular y la pregunta "¿Quién eres?" (Dueño de negocio, Quiero
+emprender, Trabajo en una empresa y quiero implementar IA en sus procesos, Estoy
+aprendiendo IA u Otro). La respuesta queda en la columna "¿Quién eres?" de MAESTRO y de
+"ManyChat - Orgánicos". Muestra la guía de fondo sin permitir interactuar con ella ni
+cerrar el formulario. Solo redirige después de confirmar el guardado, con fuente
+`ManyChat · Cómo dirigir un video con IA: Astra + C++ + HappyWan`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/dirigir-video-ia-astra-happywan/
+
+La distinción depende de la URL enviada.

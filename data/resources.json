@@ -33,6 +33,53 @@
  },
  "resources": [
 {
+  "id": "dirigir-video-ia-astra-happywan",
+  "slug": "dirigir-video-ia-astra-happywan",
+  "title": "Cómo dirigir un video con IA: Astra + C++ + HappyWan",
+  "category": "creativo",
+  "secondary": [
+    "claude"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Arma una guía 3D sencilla que fija cámara, cortes y tiempos, y conviértela en video cinematográfico con HappyWan. 5 pasos y 23 prompts listos para copiar.",
+  "what_you_get": [
+    "El método en 5 pasos, de la lista de tomas al video final",
+    "Prompts de instalación para Mac y Windows",
+    "Plantillas para la guía 3D, las imágenes de referencia y el video",
+    "El ejemplo completo de WHITEOUT: 25 segundos y 11 tomas",
+    "2 formas de corregir una sola toma sin repetir todo"
+  ],
+  "ideal_for": [
+    "Creadores que quieren controlar cámara y cortes en sus videos con IA",
+    "Equipos creativos que necesitan coherencia entre tomas"
+  ],
+  "includes": [
+    "23 prompts listos para copiar",
+    "Lista de tomas de ejemplo",
+    "9 prompts de imágenes de referencia"
+  ],
+  "tools": [
+    "Astra",
+    "Codex",
+    "Claude Code",
+    "C++",
+    "HappyWan",
+    "Higgsfield"
+  ],
+  "words": 8145,
+  "read_min": 12,
+  "related_tutorials": [],
+  "related_resources": [
+    "higgsfield-codex-cli",
+    "video-explicativo-hyperframes"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "loop-productivo-panel-equipo",
   "slug": "loop-productivo-panel-equipo",
   "title": "El loop productivo: guía para montar el panel de tu equipo con Claude",
