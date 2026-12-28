@@ -59,7 +59,28 @@
   function newId(prefix) { return prefix + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
   function firstName() { return contact.nombre.split(' ')[0]; }
   function names(root) { root.querySelectorAll('[data-name]').forEach(function (x) { x.textContent = firstName(); }); }
+  /* ---------- Embudo fino de la agenda (solo PostHog y solo empresas; Meta no los recibe) ----------
+     FormularioVisto, CampoLleno {campo}, PreguntasVistas, PreguntaRespondida {pregunta} y, al irse,
+     SalidaAgenda {ultimo_paso, campos, preguntas}: en qué paso exacto se fue cada persona. */
+  var PASOS = ['vio_formulario', 'empezo', 'datos_completos', 'respondiendo', 'termino', 'vio_horarios', 'eligio_horario'];
+  var PASO_DE = { FormularioTocado: 'empezo', FormularioIniciado: 'datos_completos', Lead: 'termino', HorariosVistos: 'vio_horarios', HorarioElegido: 'eligio_horario' };
+  var CONTACTO = ['telefono', 'nombre', 'apellido', 'email'];
+  var paso = 'llego', cerrado = false, phSent = {};
+  function ph(name, params, beacon) {
+    var key = name + JSON.stringify(params || {});
+    if (LINEA !== 'empresas' || phSent[key] || !(w.posthog && w.posthog.capture)) return;
+    phSent[key] = true;
+    try { w.posthog.capture(name, params || {}, beacon ? { transport: 'sendBeacon' } : undefined); } catch (err) {}
+  }
+  function avanzar(p) { if (PASOS.indexOf(p) > PASOS.indexOf(paso)) paso = p; }
+  // No calificar o agendar cierra el recorrido: ya no es una salida a mitad de camino.
+  function seguir(name) {
+    if (PASO_DE[name]) avanzar(PASO_DE[name]);
+    if (name === 'LeadNoCalificado' || name === 'Schedule') cerrado = true;
+  }
+
   function pixel(kind, name, params, id) {
+    seguir(name);
     // Los mismos pasos van a PostHog (solo getforth.ai lo carga), para el embudo por versión.
     if (w.posthog && w.posthog.capture) try { w.posthog.capture(name, params || {}); } catch (err) {}
     if (typeof w.fbq !== 'function') return;
@@ -120,8 +141,10 @@
   function reveal() {
     if (!more.hidden || contactErrors().length) return;
     more.hidden = false;
+    preguntasVistas();
     loadSlots();
   }
+  function preguntasVistas() { avanzar('datos_completos'); ph('PreguntasVistas'); }
   // FormularioIniciado + guardado en MAESTRO, una vez por cada contacto distinto.
   function saveContact() {
     if (contactErrors().length) return;
@@ -157,6 +180,39 @@
     reveal();
     if (more.contains(e.target)) prefetchPriority();
   });
+  // Embudo fino: cada dato de contacto bien escrito y cada pregunta respondida, una vez.
+  function llenos() {
+    var bad = contactErrors();
+    return CONTACTO.filter(function (k) { return el[k].value.trim() && bad.indexOf(k) === -1; });
+  }
+  function respondidas() {
+    var a = answers();
+    return QKEYS.filter(function (k) { return a[k]; }).concat(a.reto.length >= 3 ? ['reto'] : []);
+  }
+  function medirCampo(e) {
+    var name = e.target && e.target.name;
+    if (CONTACTO.indexOf(name) !== -1 && llenos().indexOf(name) !== -1) ph('CampoLleno', { campo: name });
+    if ((QKEYS.indexOf(name) !== -1 || name === 'reto') && respondidas().indexOf(name) !== -1) {
+      avanzar('respondiendo'); ph('PreguntaRespondida', { pregunta: name });
+    }
+  }
+  form.addEventListener('change', medirCampo);
+  form.addEventListener('focusout', medirCampo);
+  if ('IntersectionObserver' in w) {
+    var visto = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (x) { return x.isIntersecting; })) return;
+      visto.disconnect(); avanzar('vio_formulario'); ph('FormularioVisto');
+    }, { threshold: 0.3 });
+    visto.observe(form);
+  } else { avanzar('vio_formulario'); ph('FormularioVisto'); }
+  // Al salir (cerrar, cambiar de app o de pestaña) queda el último paso; si vuelve y avanza, se manda el nuevo.
+  function salida() {
+    if (cerrado || d.visibilityState === 'visible') return;
+    ph('SalidaAgenda', { ultimo_paso: paso, campos: llenos().length, preguntas: respondidas().length }, true);
+  }
+  d.addEventListener('visibilitychange', salida);
+  w.addEventListener('pagehide', function () { if (!cerrado) ph('SalidaAgenda', { ultimo_paso: paso, campos: llenos().length, preguntas: respondidas().length }, true); });
+
   // Al pasar a las preguntas (o salir del contacto ya completo) queda guardado el contacto.
   form.addEventListener('focusout', function () {
     setTimeout(function () { if (!more.hidden) saveContact(); }, 0);
@@ -169,7 +225,7 @@
     fixCountry();
     var bad = contactErrors();
     if (bad.length) { funnel('ErrorFormulario', { campos: bad.join(',') }); mark(bad); showErr(say('Revisa los campos marcados.', 'Revise los campos marcados.')); return; }
-    if (more.hidden) { more.hidden = false; loadSlots(); }
+    if (more.hidden) { more.hidden = false; preguntasVistas(); loadSlots(); }
     var a = answers();
     bad = QKEYS.filter(function (k) { return !a[k]; });
     // Empresas: la pregunta abierta es opcional.
