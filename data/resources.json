@@ -33,6 +33,50 @@
  },
  "resources": [
 {
+  "id": "widget-claude",
+  "slug": "widget-claude",
+  "title": "Cómo crear tu propio widget con Claude",
+  "category": "claude",
+  "secondary": [
+    "empezar"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Crea widgets para la pantalla de tu celular describiéndolos en un chat, sin programar. Paso a paso para iPhone y Android, con una fórmula y 6 prompts listos para copiar.",
+  "what_you_get": [
+    "Los requisitos para iPhone y Android",
+    "Una fórmula para describir tu widget",
+    "El paso a paso para ponerlo en tu pantalla",
+    "6 prompts listos para copiar",
+    "Límites de uso y soluciones si algo no funciona"
+  ],
+  "ideal_for": [
+    "Personas que quieren tener su información clave a la vista en el celular",
+    "Usuarios de Claude que quieren crear algo útil sin programar"
+  ],
+  "includes": [
+    "Fórmula para describir tu widget",
+    "6 prompts listos para copiar",
+    "Tabla de problemas y soluciones"
+  ],
+  "tools": [
+    "Claude",
+    "iPhone",
+    "Android"
+  ],
+  "words": 1010,
+  "read_min": 5,
+  "related_tutorials": [],
+  "related_resources": [
+    "5-trucos-ocultos-claude",
+    "automatizar-trabajo-claude"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "dirigir-video-ia-astra-happywan",
   "slug": "dirigir-video-ia-astra-happywan",
   "title": "Cómo dirigir un video con IA: Astra + C++ + HappyWan",
