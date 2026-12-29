@@ -33,6 +33,50 @@
  },
  "resources": [
 {
+  "id": "astra-demos-prompts",
+  "slug": "astra-demos-prompts",
+  "title": "Astra 6.3: las demos y los prompts para empezar",
+  "category": "empezar",
+  "secondary": [
+    "creativo",
+    "negocio"
+  ],
+  "type": "prompts",
+  "type_label": "Prompts",
+  "summary": "Juega y prueba lo que ya se ha creado con Astra 6.3, copia el prompt original de Black Rain y usa 4 prompts para tu empresa.",
+  "what_you_get": [
+    "4 demos para jugar, probar y ver",
+    "El prompt original de Black Rain en inglés y español",
+    "4 prompts para tu empresa",
+    "5 consejos para sacarle más a Astra 6.3"
+  ],
+  "ideal_for": [
+    "Personas que quieren ver qué se puede crear con Astra 6.3",
+    "Dueños de negocio que buscan un primer proyecto con IA"
+  ],
+  "includes": [
+    "Enlaces a las demos",
+    "Prompt de Black Rain en dos idiomas",
+    "4 prompts listos para copiar"
+  ],
+  "tools": [
+    "ChatGPT",
+    "Codex",
+    "Astra 6.3"
+  ],
+  "words": 705,
+  "read_min": 4,
+  "related_tutorials": [],
+  "related_resources": [
+    "astra-vs-opus-comparaciones",
+    "dirigir-video-ia-astra-happywan"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "widget-claude",
   "slug": "widget-claude",
   "title": "Cómo crear tu propio widget con Claude",

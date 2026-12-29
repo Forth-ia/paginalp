@@ -1060,3 +1060,24 @@ Acceso público del catálogo, sin formulario ni popup opcional:
 https://www.lucianomusella.com/recursos/widget-claude/
 
 La distinción depende de la URL enviada.
+
+
+
+## Astra 6.3: las demos y los prompts para empezar
+
+Enlace para ManyChat:
+
+https://www.lucianomusella.com/acceso/astra-demos-prompts/
+
+Exige nombre, correo, celular y la pregunta "¿Quién eres?" (Dueño de negocio, Quiero
+emprender, Trabajo en una empresa y quiero implementar IA en sus procesos, Estoy
+aprendiendo IA u Otro). La respuesta queda en la columna "¿Quién eres?" de MAESTRO y de
+"ManyChat - Orgánicos". Muestra la guía de fondo sin permitir interactuar con ella ni
+cerrar el formulario. Solo redirige después de confirmar el guardado, con fuente
+`ManyChat · Astra 6.3: las demos y los prompts para empezar`.
+
+Acceso público del catálogo, sin formulario ni popup opcional:
+
+https://www.lucianomusella.com/recursos/astra-demos-prompts/
+
+La distinción depende de la URL enviada.
