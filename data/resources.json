@@ -33,6 +33,50 @@
  },
  "resources": [
 {
+  "id": "mejorar-app-claude",
+  "slug": "mejorar-app-claude",
+  "title": "Cómo hacer mejor tu propia app con Claude",
+  "category": "claude",
+  "secondary": [
+    "herramientas",
+    "productividad"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Deja que Claude revise tu código, abra el PR, arregle las pruebas y resuelva los conflictos. Con /code-review, /ship y /steward, 4 plantillas y un prompt listo para copiar.",
+  "what_you_get": [
+    "Cuándo usar /code-review, /ship y /steward",
+    "Los frenos de la vigilancia y lo que no cubren",
+    "4 plantillas: REVIEW.md, verify, steward y approvals.yml",
+    "Un plan de tres pasos para esta semana"
+  ],
+  "ideal_for": [
+    "Personas que construyen su propia app con Claude Code",
+    "Equipos que revisan código en GitHub"
+  ],
+  "includes": [
+    "Comandos listos para copiar",
+    "4 plantillas",
+    "1 prompt para crear tu skill de verificación"
+  ],
+  "tools": [
+    "Claude Code",
+    "GitHub",
+    "Claude Ship"
+  ],
+  "words": 1723,
+  "read_min": 9,
+  "related_tutorials": [],
+  "related_resources": [
+    "github-primer-repo",
+    "mods-claude-code"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "astra-demos-prompts",
   "slug": "astra-demos-prompts",
   "title": "Astra 6.3: las demos y los prompts para empezar",

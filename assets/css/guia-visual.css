@@ -172,3 +172,7 @@
 .gv-ex[open]{padding-bottom:18px}
 .gv-ex>p{margin:0;font-size:13.5px;line-height:1.65;color:#4A4966}
 .gv-lic{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;line-height:1.6;color:#4A4966}
+/* Lista con viñetas (usado por /recursos/mejorar-app-claude/) */
+.gv-dots{margin:16px 0 0;padding:0 0 0 18px;list-style:disc;display:grid;gap:8px;font-size:14px;line-height:1.6;color:#12112E}
+.gv-dots li::marker{color:#FF5A1F}
+.gv-note .gv-dots{margin-top:8px;font-size:13.5px}
