@@ -33,6 +33,50 @@
  },
  "resources": [
 {
+  "id": "claude-duet",
+  "slug": "claude-duet",
+  "title": "Claude Duet: guía completa para instalarlo y ponerlo a trabajar",
+  "category": "claude",
+  "secondary": [
+    "productividad",
+    "agentes"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Claude te escribe primero: revisa tu correo y tu calendario, te manda un resumen cada mañana y avanza tareas mientras haces otras cosas. Instálalo, configúralo y dale su primera tarea real con 17 prompts para copiar.",
+  "what_you_get": [
+    "Cómo instalarlo en web, celular y Mac",
+    "17 prompts para configurarlo y darle tareas",
+    "Rutinas, reglas fijas y permisos explicados",
+    "Cómo cuidar tu límite semanal y tu privacidad"
+  ],
+  "ideal_for": [
+    "Personas que quieren delegar correo, calendario y pendientes",
+    "Principiantes: no hay que programar"
+  ],
+  "includes": [
+    "17 prompts listos para copiar",
+    "Pasos de instalación",
+    "Cinco errores comunes"
+  ],
+  "tools": [
+    "Claude Duet",
+    "Gmail",
+    "Google Calendar"
+  ],
+  "words": 3235,
+  "read_min": 16,
+  "related_tutorials": [],
+  "related_resources": [
+    "widget-claude",
+    "automatizar-trabajo-claude"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "mejorar-app-claude",
   "slug": "mejorar-app-claude",
   "title": "Cómo hacer mejor tu propia app con Claude",
