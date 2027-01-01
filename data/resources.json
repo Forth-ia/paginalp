@@ -33,6 +33,52 @@
  },
  "resources": [
 {
+  "id": "vender-mas-claude",
+  "slug": "vender-mas-claude",
+  "title": "Cómo vender más utilizando Claude",
+  "category": "negocio",
+  "secondary": [
+    "claude",
+    "productividad"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Prepara tus llamadas de ventas, llega con las preguntas correctas y no dejes ningún seguimiento pendiente. 4 pasos y 3 prompts listos para copiar, con Calendar, Gmail, Fathom y LinkedIn.",
+  "what_you_get": [
+    "Cómo conectar Calendar, Gmail, Fathom y LinkedIn con Claude",
+    "Un expediente de cada persona antes de la llamada",
+    "Seguimientos pendientes y borradores de mensajes",
+    "Cómo dejarlo en automático con dos tareas programadas"
+  ],
+  "ideal_for": [
+    "Dueños de negocio que hacen sus propias llamadas de ventas",
+    "Equipos comerciales que usan Google Calendar, Gmail y Fathom"
+  ],
+  "includes": [
+    "4 pasos, más la conexión inicial",
+    "3 prompts listos para copiar"
+  ],
+  "tools": [
+    "Claude",
+    "Google Calendar",
+    "Gmail",
+    "Fathom",
+    "Claude in Chrome",
+    "LinkedIn"
+  ],
+  "words": 557,
+  "read_min": 3,
+  "related_tutorials": [],
+  "related_resources": [
+    "seguimiento-leads-ia",
+    "sales-coach-assistant"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "claude-duet",
   "slug": "claude-duet",
   "title": "Claude Duet: guía completa para instalarlo y ponerlo a trabajar",

@@ -2,6 +2,7 @@
 // Apps Script de agenda (apps-script-agenda.gs). URL y clave solo en Vercel.
 const { parseUtm } = require('./_lib/lead.js');
 const RESOURCES = new Map([
+  ['vender-mas-claude', 'Cómo vender más utilizando Claude'],
   ['claude-duet', 'Claude Duet: guía completa para instalarlo y ponerlo a trabajar'],
   ['mejorar-app-claude', 'Cómo hacer mejor tu propia app con Claude'],
   ['astra-demos-prompts', 'Astra 6.3: las demos y los prompts para empezar'],
@@ -75,7 +76,7 @@ const PERFILES = {
   empresa: 'Trabajo en una empresa y quiero implementar IA en sus procesos',
   aprendiendo: 'Estoy aprendiendo IA', otro: 'Otro'
 };
-const PIDEN_PERFIL = new Set(['claude-duet', 'mejorar-app-claude', 'astra-demos-prompts', 'widget-claude', 'dirigir-video-ia-astra-happywan', 'loop-productivo-panel-equipo', 'astra-vs-opus-comparaciones', 'robale-clientes-competencia-ia', 'arm-crm-agente-ia', 'jefe-operaciones-ia', 'sistema-operativo-agentes-ia', 'ejercito-7-agentes-contenido', 'automatizar-trabajo-claude', 'editar-reels-claude', 'mapa-5-agentes-contenido', 'checklist-geo-chatgpt', 'agente-ia-whatsapp-prompt', 'servicio-con-ia-3-piezas', 'second-brain-obsidian-claude', 'empresa-agentes-ia-relay', '3-skills-diseno-web', 'claude-meetings-google-meet', 'instagram-agent-skill-claude', 'jarvis-claude-code']);
+const PIDEN_PERFIL = new Set(['vender-mas-claude', 'claude-duet', 'mejorar-app-claude', 'astra-demos-prompts', 'widget-claude', 'dirigir-video-ia-astra-happywan', 'loop-productivo-panel-equipo', 'astra-vs-opus-comparaciones', 'robale-clientes-competencia-ia', 'arm-crm-agente-ia', 'jefe-operaciones-ia', 'sistema-operativo-agentes-ia', 'ejercito-7-agentes-contenido', 'automatizar-trabajo-claude', 'editar-reels-claude', 'mapa-5-agentes-contenido', 'checklist-geo-chatgpt', 'agente-ia-whatsapp-prompt', 'servicio-con-ia-3-piezas', 'second-brain-obsidian-claude', 'empresa-agentes-ia-relay', '3-skills-diseno-web', 'claude-meetings-google-meet', 'instagram-agent-skill-claude', 'jarvis-claude-code']);
 
 function collectorError(code) {
   const error = new Error(code);
