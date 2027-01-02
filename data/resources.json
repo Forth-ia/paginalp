@@ -33,6 +33,52 @@
  },
  "resources": [
 {
+  "id": "chatgpt-skydive",
+  "slug": "chatgpt-skydive",
+  "title": "ChatGPT Skydive: qué es, cómo activarlo y qué pedirle para tu negocio",
+  "category": "agentes",
+  "secondary": [
+    "negocio",
+    "productividad"
+  ],
+  "type": "guia-paso-a-paso",
+  "type_label": "Guía paso a paso",
+  "summary": "Skydive ve tu pantalla, mueve el mouse y escribe dentro de tus programas mientras tú le hablas o le escribes. Actívalo en 5 pasos y ponlo a trabajar con 4 prompts para tu negocio.",
+  "what_you_get": [
+    "Qué es Skydive y qué necesitas para usarlo",
+    "Cómo activarlo, abrirlo rápido y detenerlo",
+    "Una primera prueba sin que haga clics",
+    "Una fórmula para pedirle cualquier cosa",
+    "Qué cuidar antes de usarlo en tu empresa"
+  ],
+  "ideal_for": [
+    "Dueños de negocio que trabajan en Excel, un CRM o Instagram",
+    "Equipos con ChatGPT Pro o Business Premium"
+  ],
+  "includes": [
+    "5 pasos para activarlo",
+    "4 prompts listos para copiar, más uno de prueba",
+    "Demostraciones y documentación oficial"
+  ],
+  "tools": [
+    "ChatGPT",
+    "Excel",
+    "CRM",
+    "Instagram"
+  ],
+  "words": 768,
+  "read_min": 4,
+  "related_tutorials": [],
+  "related_resources": [
+    "chatgpt-dots",
+    "astra-demos-prompts"
+  ],
+  "collection": null,
+  "featured": false,
+  "notion_url": null,
+  "status": "preview"
+},
+{
   "id": "vender-mas-claude",
   "slug": "vender-mas-claude",
   "title": "Cómo vender más utilizando Claude",
